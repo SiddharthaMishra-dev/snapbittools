@@ -39,6 +39,7 @@ import { Route as WrapCompressPngOnlineRouteImport } from './routes/_wrap.compre
 import { Route as WrapCsvToJsonRouteImport } from './routes/_wrap.csv-to-json'
 import { Route as WrapCsvXlsxConverterRouteImport } from './routes/_wrap.csv-xlsx-converter'
 import { Route as WrapDiffCheckerRouteImport } from './routes/_wrap.diff-checker'
+import { Route as WrapFaviconGeneratorRouteImport } from './routes/_wrap.favicon-generator'
 import { Route as WrapFormatJsonOnlineRouteImport } from './routes/_wrap.format-json-online'
 import { Route as WrapFreePdfToolsOfflineMergeSplitCompressRouteImport } from './routes/_wrap.free-pdf-tools-offline-merge-split-compress'
 import { Route as WrapHashGeneratorRouteImport } from './routes/_wrap.hash-generator'
@@ -237,6 +238,11 @@ const WrapCsvXlsxConverterRoute = WrapCsvXlsxConverterRouteImport.update({
 const WrapDiffCheckerRoute = WrapDiffCheckerRouteImport.update({
   id: '/diff-checker',
   path: '/diff-checker',
+  getParentRoute: () => WrapRoute,
+} as any)
+const WrapFaviconGeneratorRoute = WrapFaviconGeneratorRouteImport.update({
+  id: '/favicon-generator',
+  path: '/favicon-generator',
   getParentRoute: () => WrapRoute,
 } as any)
 const WrapFormatJsonOnlineRoute = WrapFormatJsonOnlineRouteImport.update({
@@ -487,6 +493,7 @@ export interface FileRoutesByFullPath {
   '/csv-to-json': typeof WrapCsvToJsonRoute
   '/csv-xlsx-converter': typeof WrapCsvXlsxConverterRoute
   '/diff-checker': typeof WrapDiffCheckerRoute
+  '/favicon-generator': typeof WrapFaviconGeneratorRoute
   '/format-json-online': typeof WrapFormatJsonOnlineRoute
   '/free-pdf-tools-offline-merge-split-compress': typeof WrapFreePdfToolsOfflineMergeSplitCompressRoute
   '/hash-generator': typeof WrapHashGeneratorRoute
@@ -560,6 +567,7 @@ export interface FileRoutesByTo {
   '/csv-to-json': typeof WrapCsvToJsonRoute
   '/csv-xlsx-converter': typeof WrapCsvXlsxConverterRoute
   '/diff-checker': typeof WrapDiffCheckerRoute
+  '/favicon-generator': typeof WrapFaviconGeneratorRoute
   '/format-json-online': typeof WrapFormatJsonOnlineRoute
   '/free-pdf-tools-offline-merge-split-compress': typeof WrapFreePdfToolsOfflineMergeSplitCompressRoute
   '/hash-generator': typeof WrapHashGeneratorRoute
@@ -635,6 +643,7 @@ export interface FileRoutesById {
   '/_wrap/csv-to-json': typeof WrapCsvToJsonRoute
   '/_wrap/csv-xlsx-converter': typeof WrapCsvXlsxConverterRoute
   '/_wrap/diff-checker': typeof WrapDiffCheckerRoute
+  '/_wrap/favicon-generator': typeof WrapFaviconGeneratorRoute
   '/_wrap/format-json-online': typeof WrapFormatJsonOnlineRoute
   '/_wrap/free-pdf-tools-offline-merge-split-compress': typeof WrapFreePdfToolsOfflineMergeSplitCompressRoute
   '/_wrap/hash-generator': typeof WrapHashGeneratorRoute
@@ -710,6 +719,7 @@ export interface FileRouteTypes {
     | '/csv-to-json'
     | '/csv-xlsx-converter'
     | '/diff-checker'
+    | '/favicon-generator'
     | '/format-json-online'
     | '/free-pdf-tools-offline-merge-split-compress'
     | '/hash-generator'
@@ -783,6 +793,7 @@ export interface FileRouteTypes {
     | '/csv-to-json'
     | '/csv-xlsx-converter'
     | '/diff-checker'
+    | '/favicon-generator'
     | '/format-json-online'
     | '/free-pdf-tools-offline-merge-split-compress'
     | '/hash-generator'
@@ -857,6 +868,7 @@ export interface FileRouteTypes {
     | '/_wrap/csv-to-json'
     | '/_wrap/csv-xlsx-converter'
     | '/_wrap/diff-checker'
+    | '/_wrap/favicon-generator'
     | '/_wrap/format-json-online'
     | '/_wrap/free-pdf-tools-offline-merge-split-compress'
     | '/_wrap/hash-generator'
@@ -1126,6 +1138,13 @@ declare module '@tanstack/react-router' {
       path: '/diff-checker'
       fullPath: '/diff-checker'
       preLoaderRoute: typeof WrapDiffCheckerRouteImport
+      parentRoute: typeof WrapRoute
+    }
+    '/_wrap/favicon-generator': {
+      id: '/_wrap/favicon-generator'
+      path: '/favicon-generator'
+      fullPath: '/favicon-generator'
+      preLoaderRoute: typeof WrapFaviconGeneratorRouteImport
       parentRoute: typeof WrapRoute
     }
     '/_wrap/format-json-online': {
@@ -1444,6 +1463,7 @@ interface WrapRouteChildren {
   WrapCsvToJsonRoute: typeof WrapCsvToJsonRoute
   WrapCsvXlsxConverterRoute: typeof WrapCsvXlsxConverterRoute
   WrapDiffCheckerRoute: typeof WrapDiffCheckerRoute
+  WrapFaviconGeneratorRoute: typeof WrapFaviconGeneratorRoute
   WrapFormatJsonOnlineRoute: typeof WrapFormatJsonOnlineRoute
   WrapFreePdfToolsOfflineMergeSplitCompressRoute: typeof WrapFreePdfToolsOfflineMergeSplitCompressRoute
   WrapHashGeneratorRoute: typeof WrapHashGeneratorRoute
@@ -1509,6 +1529,7 @@ const WrapRouteChildren: WrapRouteChildren = {
   WrapCsvToJsonRoute: WrapCsvToJsonRoute,
   WrapCsvXlsxConverterRoute: WrapCsvXlsxConverterRoute,
   WrapDiffCheckerRoute: WrapDiffCheckerRoute,
+  WrapFaviconGeneratorRoute: WrapFaviconGeneratorRoute,
   WrapFormatJsonOnlineRoute: WrapFormatJsonOnlineRoute,
   WrapFreePdfToolsOfflineMergeSplitCompressRoute:
     WrapFreePdfToolsOfflineMergeSplitCompressRoute,

@@ -258,6 +258,37 @@ Whether you're a developer optimizing front-end assets, a content creator prepar
     ],
   },
 
+  "favicon-generator": {
+    slug: "favicon-generator",
+    title: "Free Favicon Generator - Create favicon.ico, Apple & PWA Icons",
+    intro: `Create a complete favicon set for your website in seconds. Upload a logo, or type a letter or emoji, and SnapBit's Favicon Generator builds favicon.ico, PNG favicons, an Apple touch icon, Android and PWA icons, and a site.webmanifest, plus the HTML tags to paste into your page's head. Everything is drawn in your browser, so your logo is never uploaded.
+
+A favicon is the small icon shown in browser tabs, bookmarks, history, and search results. Different places need different sizes: browsers look for a 16px and 32px icon, Windows and older browsers want a multi-size .ico file, iPhones and iPads use a 180px apple-touch-icon, and Android and installable web apps use 192px and 512px icons listed in a web app manifest. Making each of these by hand is tedious and easy to get wrong.
+
+This tool renders every size from one source. Big images are scaled down in steps so 16px and 32px icons stay sharp instead of turning into a blur. You can choose a square, rounded, or circle shape, keep a transparent background or fill it with a brand color, and add padding so your logo isn't cramped against the edges. The Apple icon automatically gets a solid square background, because iOS rounds the corners itself and shows transparent areas as black.
+
+No logo yet? Switch to text mode and make a clean letter favicon or emoji favicon with your own colors and font. A live preview shows the icon in a light and dark browser tab, so you can check it is readable at real size before downloading.
+
+When you are done, download the ZIP, put the files in your site's root folder, and copy the generated link tags into your HTML head.`,
+    benefits: [
+      "favicon.ico with 16, 32, and 48px images in one file",
+      "PNG favicons, Apple touch icon, and 192/512px PWA icons",
+      "Ready-to-use site.webmanifest and HTML head snippet",
+      "Make favicons from text or emoji, no logo needed",
+      "Square, rounded, or circle shapes with padding control",
+      "Live preview in light and dark browser tabs",
+      "Runs in your browser: your logo is never uploaded",
+    ],
+    useCases: [
+      "Adding a favicon to a new website or landing page",
+      "Converting a PNG or SVG logo to favicon.ico",
+      "Creating Apple touch and Android icons for a web app",
+      "Generating icons and a manifest for a PWA",
+      "Making a quick letter or emoji favicon for side projects",
+      "Replacing a blurry or missing favicon on WordPress, Shopify, or static sites",
+    ],
+  },
+
   "pdf-compressor": {
     slug: "pdf-compressor",
     title: "Free PDF Compressor - Compress PDF Online Without Uploading",
