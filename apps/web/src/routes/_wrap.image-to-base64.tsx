@@ -132,8 +132,10 @@ function RouteComponent() {
                 <h3 className="text-xl font-semibold text-theme-heading">Base64 Data URI</h3>
                 <button
                   onClick={copyToClipboard}
-                  className={`px-4 py-2 rounded-lg font-medium transition-all duration-200 ${
-                    copySuccess ? "bg-green-800 text-green-200" : "bg-blue-700 text-blue-100 hover:bg-blue-600 shadow-md hover:shadow-lg"
+                  className={`px-4 py-2 rounded-lg font-medium transition-all duration-300 cursor-pointer ${
+                    copySuccess
+                      ? "bg-linear-to-b from-green-800 to-green-700 ring-2 ring-green-800/80 shadow-lg text-green-200"
+                      : "bg-linear-to-b from-blue-700 to-blue-600 ring-2 ring-blue-700/80 shadow-lg hover:from-blue-800 hover:to-blue-700 hover:shadow-xl text-blue-100"
                   }`}
                 >
                   {copySuccess ? (

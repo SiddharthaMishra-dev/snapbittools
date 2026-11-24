@@ -1,14 +1,26 @@
 import type { ReactNode } from "react";
 
-import { IconArrowRight, IconBolt, IconBrandGithub, IconCheck, IconChevronRight, IconLock } from "@tabler/icons-react";
+import {
+  IconArrowRight,
+  IconBolt,
+  IconBrandGithub,
+  IconCheck,
+  IconChevronRight,
+  IconLock,
+} from "@tabler/icons-react";
 import { Link, createFileRoute, createLink } from "@tanstack/react-router";
-import { AnimatePresence, easeInOut, motion } from "motion/react";
 
 import { tools } from "@/data/tools";
 
 import PageShell from "@/components/PageShell";
+import { HeroCategoryIcon } from "@/components/HeroCategoryIcon";
 import { ProcessedCount } from "@/components/ProcessedCount";
-import { HERO_IMAGE_SIZES, HERO_LCP_IMAGE, HERO_LCP_SRCSET, HeroScreenshotCanvas } from "@/components/HeroScreenshotCanvas";
+import {
+  HERO_IMAGE_SIZES,
+  HERO_LCP_IMAGE,
+  HERO_LCP_SRCSET,
+  HeroScreenshotCanvas,
+} from "@/components/HeroScreenshotCanvas";
 import { getSeoMetadata } from "@/lib/seo";
 import { toSnapshot } from "@/lib/processedCount";
 import { getProcessedCount } from "@/server/processedCount";
@@ -17,7 +29,10 @@ import Button from "@/components/ui/button";
 import { Button as MagneticButton } from "@/components/Magnetic-button";
 
 const jsonToCsvTool = tools.find((tool) => tool.slug === "json-to-csv");
-const featuredTools = [...(jsonToCsvTool ? [jsonToCsvTool] : []), ...tools.filter((tool) => tool.slug !== "json-to-csv")].slice(0, 6);
+const featuredTools = [
+  ...(jsonToCsvTool ? [jsonToCsvTool] : []),
+  ...tools.filter((tool) => tool.slug !== "json-to-csv"),
+].slice(0, 6);
 
 export const Route = createFileRoute("/")({
   loader: async () => {
@@ -76,42 +91,28 @@ export const Route = createFileRoute("/")({
 function App() {
   const { processedCount } = Route.useLoaderData();
   const ButtonLink = createLink(Button);
-  const rotatingWords = ["Free", "Private", "Fast"];
-  const widthSafetyBuffer = 24;
-  const wordMeasureRefs = React.useRef<Array<HTMLSpanElement | null>>([]);
-
-  const [active, setActive] = React.useState(0);
-  const [wordWidth, setWordWidth] = React.useState<number | null>(null);
+  const [tick, setTick] = React.useState(0);
 
   React.useEffect(() => {
-    const interval = setInterval(() => setActive((p) => (p + 1) % 3), 4000);
+    const interval = setInterval(() => setTick((t) => t + 1), 3000);
     return () => clearInterval(interval);
   }, []);
 
-  const measureLongestWord = React.useCallback(() => {
-    const widths = wordMeasureRefs.current.map((el) => el?.offsetWidth ?? 0);
-    const longest = Math.max(0, ...widths);
-    if (longest > 0) setWordWidth(longest);
-  }, []);
-
-  React.useLayoutEffect(() => {
-    measureLongestWord();
-  }, [measureLongestWord]);
-
-  React.useEffect(() => {
-    window.addEventListener("resize", measureLongestWord);
-    return () => window.removeEventListener("resize", measureLongestWord);
-  }, [measureLongestWord]);
-
   return (
-    <PageShell withDotGrid={false} className="bg-theme-page">
-      <div className="theme-dot-grid pointer-events-none fixed inset-0 z-0" aria-hidden="true" />
+    <PageShell
+      withDotGrid={false}
+      className="bg-theme-page"
+    >
+      <div
+        className="theme-dot-grid pointer-events-none fixed inset-0 z-0"
+        aria-hidden="true"
+      />
 
       {/* ════════════════════════════════
           HERO
       ════════════════════════════════ */}
-      <section className="relative z-10 pt-28 pb-0 px-4 flex flex-col items-center text-center bg-theme-page">
-        <div className="max-w-4xl mx-auto space-y-6 flex flex-col items-center">
+      <section className="relative z-10 pt-28 sm:pt-0 pb-0 px-4 flex flex-col items-center text-center bg-theme-page">
+        <div className="max-w-4xl sm:h-screen  mx-auto space-y-6 flex flex-col items-center sm:justify-center">
           {/* Open-source pill */}
           <a
             href="https://github.com/SiddharthaMishra-dev/js-dev-tools"
@@ -124,52 +125,42 @@ function App() {
             <IconArrowRight className="h-3 w-3 text-brand-primary" />
           </a>
 
-          {/* Headline: one static H1 for crawlers/AT; cycling badges are decorative */}
-          <div className="relative">
-            <h1 className="sr-only">Free, Private & Fast Image & Data Tools.</h1>
-            <h1
-              aria-hidden="true"
-              className="text-4xl md:text-4xl lg:text-4xl font-bold text-theme-heading leading-[1.08] tracking-tighter"
-            >
-              <motion.span
-                animate={{ width: wordWidth ? wordWidth + widthSafetyBuffer : "auto" }}
-                transition={{ duration: 0.45, ease: easeInOut }}
-                className="inline-flex min-w-[7.5rem] overflow-hidden text-brand-primary bg-theme-icon-bg border border-[var(--theme-pseo-accent-border)] px-3 py-1 rounded-xl mr-2 align-middle justify-center"
-              >
-                <AnimatePresence mode="wait" initial={false}>
-                  <motion.span
-                    key={rotatingWords[active]}
-                    initial={{ opacity: 0, y: 8, filter: "blur(4px)" }}
-                    animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-                    exit={{ opacity: 0, y: -6, filter: "blur(3px)" }}
-                    transition={{ duration: 0.45, ease: easeInOut }}
-                    className="inline-block whitespace-nowrap"
-                  >
-                    {rotatingWords[active]}
-                  </motion.span>
-                </AnimatePresence>
-              </motion.span>
-              Image, PDF &amp; Data Tools.
-            </h1>
-            <span className="pointer-events-none absolute -z-10 opacity-0 font-extrabold" aria-hidden="true">
-              {rotatingWords.map((word, idx) => (
-                <span
-                  key={`measure-${word}`}
-                  ref={(el) => {
-                    wordMeasureRefs.current[idx] = el;
-                  }}
-                  className="inline-block whitespace-nowrap text-4xl md:text-4xl lg:text-4xl"
-                >
-                  {word}
-                </span>
-              ))}
-            </span>
+          {/* Headline: static H1 for crawlers/AT; cycling category icons are decorative */}
+          <h1 className="sr-only">Image, PDF &amp; data tools that stay on your device.</h1>
+          <div
+            aria-hidden="true"
+            className="text-[2.6rem] sm:text-6xl lg:text-7xl font-bold text-theme-heading leading-[1.08] tracking-tighter text-balance"
+          >
+            Image
+            <HeroCategoryIcon
+              category="Images"
+              tick={tick}
+              colorOffset={0}
+            />
+            PDF
+            <HeroCategoryIcon
+              category="PDF"
+              tick={tick}
+              colorOffset={3}
+              delay={0.15}
+            />
+            <br />
+            &amp; data
+            <HeroCategoryIcon
+              category="Data"
+              tick={tick}
+              colorOffset={5}
+              delay={0.3}
+            />
+            tools that
+            <br />
+            stay on your device.
           </div>
 
           {/* Subheadline */}
           <p className="text-base md:text-lg text-theme-muted max-w-2xl leading-relaxed">
-            Professional browser tools for developers and designers. Convert, compress, format, and transform files — entirely on your
-            device. No uploads. No accounts. Always free.
+            Professional browser tools for developers and designers. Convert, compress, format, and
+            transform files — entirely on your device. No uploads. No accounts. Always free.
           </p>
 
           {/* CTA row */}
@@ -178,7 +169,7 @@ function App() {
               <ButtonLink
                 to="/tools"
                 preload="intent"
-                className="inline-flex items-center gap-2 px-6 py-2.5 bg-brand-primary text-white rounded-xl text-sm font-semibold shadow-md hover:bg-brand-hover transition-all duration-200"
+                className="inline-flex items-center gap-2 px-6 py-2.5 bg-linear-to-b from-brand-primary to-blue-500 ring-2 ring-brand-primary/80 shadow-lg hover:from-brand-hover hover:to-brand-primary hover:shadow-xl text-white rounded-xl text-sm font-semibold transition-all duration-300"
               >
                 Browse all tools
                 <IconChevronRight className="h-4 w-4" />
@@ -190,19 +181,24 @@ function App() {
 
           {/* Trust badges */}
           <div className="hidden sm:flex flex-wrap justify-center gap-x-6 gap-y-1.5 text-xs text-theme-muted font-medium pt-1">
-            {["100% Browser-Based", "No File Uploads", "Complete Privacy", "Free Forever"].map((badge) => (
-              <span key={badge} className="flex items-center gap-1.5">
-                <IconCheck className="h-3.5 w-3.5 text-green-500 shrink-0" />
-                {badge}
-              </span>
-            ))}
+            {["100% Browser-Based", "No File Uploads", "Complete Privacy", "Free Forever"].map(
+              (badge) => (
+                <span
+                  key={badge}
+                  className="flex items-center gap-1.5"
+                >
+                  <IconCheck className="h-3.5 w-3.5 text-green-500 shrink-0" />
+                  {badge}
+                </span>
+              ),
+            )}
           </div>
         </div>
 
         {/* ── App screenshot with frame ── */}
         <div className="relative mt-14 w-full max-w-5xl mx-auto">
           <div className="hero-preview-wrap pb-8">
-            <div className="hero-preview-frame" >
+            <div className="hero-preview-frame">
               <div className="hero-preview-frame-inner">
                 {/* browser top bar */}
                 {/* <div className="bg-[#f5f5f7] dark:bg-theme-surface-muted border-b border-theme-border/80 px-4 py-3 flex items-center gap-3">
@@ -229,13 +225,21 @@ function App() {
       {/* ════════════════════════════════
           MAIN CONTENT  (light)
       ════════════════════════════════ */}
-      <main className="flex-1 px-4 pb-16 relative z-10 bg-theme-page" id="tools">
+      <main
+        className="flex-1 px-4 pb-16 relative z-10 bg-theme-page"
+        id="tools"
+      >
         {/* Featured tools */}
-        <section className="max-w-7xl mx-auto pt-16 pb-16 fadeElement" id="tools">
+        <section
+          className="max-w-7xl mx-auto pt-16 pb-16 fadeElement"
+          id="tools"
+        >
           <div className="flex items-center justify-between gap-4 mb-8 flex-wrap">
             <div>
               <h2 className="text-2xl font-bold text-theme-heading">Most Used Tools</h2>
-              <p className="text-sm text-theme-muted mt-1">Click any tool to open it instantly — no signup needed.</p>
+              <p className="text-sm text-theme-muted mt-1">
+                Click any tool to open it instantly — no signup needed.
+              </p>
             </div>
             <Link
               to="/tools"
@@ -256,7 +260,10 @@ function App() {
                   className="group relative flex items-start gap-4 p-5 rounded-xl border border-theme-border bg-theme-card hover:border-brand-primary/40 hover:shadow-md hover:shadow-blue-50 transition-all duration-200 no-underline"
                 >
                   <div className="w-11 h-11 rounded-lg bg-linear-to-b from-brand-primary to-brand-hover  ring-2 ring-brand-primary/80 shadow-lg flex items-center justify-center shrink-0 group-hover:bg-brand-hover transition-colors">
-                    <Icon className="text-white" size={24} />
+                    <Icon
+                      className="text-white"
+                      size={24}
+                    />
                   </div>
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2">
@@ -264,10 +271,14 @@ function App() {
                         {tool.name}
                       </h3>
                       {tool.isNew && (
-                        <span className="shrink-0 text-[10px] font-bold bg-brand-primary text-white px-1.5 py-0.5 rounded-full">NEW</span>
+                        <span className="shrink-0 text-[10px] font-bold bg-brand-primary text-white px-1.5 py-0.5 rounded-full">
+                          NEW
+                        </span>
                       )}
                     </div>
-                    <p className="text-xs text-theme-muted mt-0.5 leading-relaxed line-clamp-2">{tool.description}</p>
+                    <p className="text-xs text-theme-muted mt-0.5 leading-relaxed line-clamp-2">
+                      {tool.description}
+                    </p>
                     <span className="mt-2 inline-flex items-center text-xs text-brand-primary font-medium gap-0.5">
                       Try it
                       <IconChevronRight className="h-3.5 w-3.5 opacity-0 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all" />
@@ -305,7 +316,9 @@ function App() {
 
         {/* Who uses it */}
         <section className="max-w-7xl mx-auto py-16 border-t border-gray-100 fadeElement">
-          <h2 className="text-2xl font-bold text-theme-heading mb-10 text-center">Built for Everyone</h2>
+          <h2 className="text-2xl font-bold text-theme-heading mb-10 text-center">
+            Built for Everyone
+          </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {[
               {
@@ -342,15 +355,17 @@ function App() {
 
         {/* Bottom CTA */}
         <section className="max-w-4xl mx-auto py-16 text-center border-t border-gray-100 fadeElement">
-          <h3 className="text-2xl font-bold text-theme-heading mb-3">Everything you need, right in the browser</h3>
+          <h3 className="text-2xl font-bold text-theme-heading mb-3">
+            Everything you need, right in the browser
+          </h3>
           <p className="text-theme-muted text-sm max-w-xl mx-auto mb-8 leading-relaxed">
-            From Base64 encoding to image compression, JSON formatting to spreadsheet conversion — our suite covers the daily file tasks
-            that slow developers and designers down.
+            From Base64 encoding to image compression, JSON formatting to spreadsheet conversion —
+            our suite covers the daily file tasks that slow developers and designers down.
           </p>
           <div className="flex flex-col sm:flex-row justify-center gap-3">
             <ButtonLink
               to="/tools"
-              className="px-6 py-2.5 bg-brand-primary text-white rounded-xl text-sm font-semibold shadow hover:bg-brand-hover transition-colors"
+              className="px-6 py-2.5 bg-linear-to-b from-brand-primary to-blue-500 ring-2 ring-brand-primary/80 shadow-lg hover:from-brand-hover hover:to-brand-primary hover:shadow-xl text-white rounded-xl text-sm font-semibold transition-all duration-300"
             >
               Go to all tools
             </ButtonLink>
@@ -358,7 +373,7 @@ function App() {
               href="https://github.com/SiddharthaMishra-dev/js-dev-tools"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 px-6 py-2.5 border border-theme-border bg-theme-surface text-theme-body rounded-xl text-sm font-semibold hover:bg-theme-surface-muted transition-colors no-underline"
+              className="inline-flex items-center justify-center gap-2 px-6 py-2.5 bg-linear-to-b from-theme-surface to-theme-surface-muted ring-2 ring-theme-border/80 shadow-lg hover:from-theme-surface-muted hover:to-theme-surface hover:shadow-xl text-theme-body rounded-xl text-sm font-semibold transition-all duration-300 no-underline"
             >
               <IconBrandGithub className="h-4 w-4" />
               Star on GitHub
@@ -370,7 +385,15 @@ function App() {
   );
 }
 
-function LightFeatureCard({ icon, title, description }: { icon: ReactNode; title: string; description: string }) {
+function LightFeatureCard({
+  icon,
+  title,
+  description,
+}: {
+  icon: ReactNode;
+  title: string;
+  description: string;
+}) {
   return (
     <div className="flex flex-col gap-3 p-6 rounded-xl border border-theme-border bg-theme-card hover:border-brand-primary/30 hover:shadow-sm transition-all">
       <div className="w-9 h-9 rounded-lg bg-linear-to-b from-red-500 to-red-600 flex items-center justify-center shadow-lg ring-2 ring-red-500/80">

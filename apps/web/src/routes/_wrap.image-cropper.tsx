@@ -570,7 +570,7 @@ function RouteComponent() {
                     <button
                       onClick={downloadCroppedImage}
                       disabled={!isCrop}
-                      className={cn(tc.btnSuccess, "px-6 py-2 shadow-md hover:shadow-lg")}
+                      className={cn(tc.btnSuccess, "px-6 py-2")}
                     >
                       <IconDownload className="w-4 h-4" />
                       <span>Download Cropped Image</span>

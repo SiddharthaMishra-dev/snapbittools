@@ -337,7 +337,7 @@ export function ImageCompressorTool() {
                     onClick={downloadAllAsZip}
                     disabled={isDownloadingZip}
                     data-ga-download
-                    className="px-4 py-2 text-sm bg-green-700 text-green-100 rounded-lg hover:bg-green-600 disabled:opacity-50 disabled:cursor-not-allowed transition-colors duration-200 font-medium shadow-md hover:shadow-lg flex items-center space-x-2"
+                    className="px-4 py-2 text-sm bg-linear-to-b from-green-700 to-green-600 ring-2 ring-green-700/80 shadow-lg hover:from-green-800 hover:to-green-700 hover:shadow-xl text-green-100 rounded-lg disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-300 font-medium cursor-pointer flex items-center space-x-2"
                   >
                     {isDownloadingZip ? (
                       <>

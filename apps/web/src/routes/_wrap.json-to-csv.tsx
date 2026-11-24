@@ -242,7 +242,7 @@ function RouteComponent() {
               <div className="flex flex-wrap gap-3 justify-center items-center">
                 <button
                   onClick={loadSampleData}
-                  className="inline-flex items-center gap-2 px-4 py-2 dark:bg-gray-700 bg-gray-200 text-theme-heading rounded-lg hover:bg-gray-300 dark:hover:bg-gray-600 transition-colors duration-200 font-medium text-sm"
+                  className="inline-flex items-center gap-2 px-4 py-2 bg-linear-to-b from-gray-200 to-gray-100 ring-2 ring-gray-200/80 shadow-lg hover:from-gray-300 hover:to-gray-200 dark:from-gray-700 dark:to-gray-600 dark:ring-gray-700/80 dark:hover:from-gray-800 dark:hover:to-gray-700 hover:shadow-xl text-theme-heading rounded-lg transition-all duration-300 font-medium text-sm cursor-pointer"
                 >
                   <IconTable className="w-4 h-4" />
                   <span>Sample Data</span>
@@ -262,7 +262,7 @@ function RouteComponent() {
                 <button
                   onClick={downloadCSV}
                   disabled={!csvOutput}
-                  className="inline-flex items-center gap-2 px-4 py-2 bg-brand-primary text-white rounded-lg hover:bg-brand-hover transition-colors duration-200 font-medium disabled:opacity-50 disabled:cursor-not-allowed ml-auto"
+                  className="inline-flex items-center gap-2 px-4 py-2 bg-linear-to-b from-brand-primary to-blue-500 ring-2 ring-brand-primary/80 shadow-lg hover:from-brand-hover hover:to-brand-primary hover:shadow-xl text-white rounded-lg transition-all duration-300 font-medium cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed ml-auto"
                 >
                   <IconDownload className="w-4 h-4" />
                   <span>Download CSV</span>
@@ -271,10 +271,10 @@ function RouteComponent() {
                 <button
                   onClick={copyToClipboard}
                   disabled={!csvOutput}
-                  className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg font-medium transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed ${
+                  className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg font-medium transition-all duration-300 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed ${
                     copySuccess
-                      ? "bg-green-800 text-green-200"
-                      : "dark:bg-gray-700 bg-gray-300 text-theme-heading hover:bg-gray-600 dark:hover:bg-gray-600"
+                      ? "bg-linear-to-b from-green-800 to-green-700 ring-2 ring-green-800/80 shadow-lg text-green-200"
+                      : "bg-linear-to-b from-gray-300 to-gray-200 ring-2 ring-gray-300/80 shadow-lg hover:from-gray-400 hover:to-gray-300 dark:from-gray-700 dark:to-gray-600 dark:ring-gray-700/80 dark:hover:from-gray-800 dark:hover:to-gray-700 hover:shadow-xl text-theme-heading"
                   }`}
                 >
                   {copySuccess ? (
@@ -296,7 +296,7 @@ function RouteComponent() {
                     setError(null);
                   }}
                   disabled={!input}
-                  className="inline-flex items-center gap-2 px-4 py-2 bg-red-900/50 text-red-200 rounded-lg hover:bg-red-800/70 transition-colors duration-200 font-medium disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="inline-flex items-center gap-2 px-4 py-2 bg-linear-to-b from-red-900/50 to-red-800/50 ring-2 ring-red-900/40 shadow-lg hover:from-red-900/70 hover:to-red-900/50 hover:shadow-xl text-red-200 rounded-lg transition-all duration-300 font-medium cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   <IconTrash className="w-4 h-4" />
                 </button>

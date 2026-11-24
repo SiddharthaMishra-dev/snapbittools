@@ -407,37 +407,61 @@ code {
     @apply inline-flex items-center justify-center gap-2 rounded-lg font-medium transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed;
   }
 
+  /*
+   * Raised button look (matches the FileDropzone "Select" button):
+   * vertical gradient from the base color to a slightly lighter tint,
+   * a 2px ring of the base color at 80%, and shadow-lg → shadow-xl on hover.
+   * Hover shifts the gradient one step darker (hover color → base color).
+   */
+  .theme-btn-primary,
+  .theme-btn-secondary,
+  .theme-btn-success,
+  .theme-btn-danger {
+    --btn-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+    --btn-shadow-hover: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+    background-color: var(--btn-bg);
+    background-image: linear-gradient(to bottom, var(--btn-bg), color-mix(in oklab, var(--btn-bg), white 12%));
+    box-shadow:
+      0 0 0 2px color-mix(in oklab, var(--btn-ring, var(--btn-bg)) 80%, transparent),
+      var(--btn-shadow);
+    transition-property: color, background-color, border-color, box-shadow, transform;
+    transition-duration: 300ms;
+  }
+
+  .theme-btn-primary:hover:not(:disabled),
+  .theme-btn-secondary:hover:not(:disabled),
+  .theme-btn-success:hover:not(:disabled),
+  .theme-btn-danger:hover:not(:disabled) {
+    background-color: var(--btn-bg-hover);
+    background-image: linear-gradient(to bottom, var(--btn-bg-hover), var(--btn-bg));
+    box-shadow:
+      0 0 0 2px color-mix(in oklab, var(--btn-ring, var(--btn-bg)) 80%, transparent),
+      var(--btn-shadow-hover);
+  }
+
   .theme-btn-primary {
-    background-color: var(--theme-btn-primary-bg);
+    --btn-bg: var(--theme-btn-primary-bg);
+    --btn-bg-hover: var(--theme-btn-primary-hover);
     color: var(--theme-btn-primary-text);
   }
 
-  .theme-btn-primary:hover:not(:disabled) {
-    background-color: var(--theme-btn-primary-hover);
-  }
-
   .theme-btn-secondary {
-    background-color: var(--theme-btn-secondary-bg);
+    --btn-bg: var(--theme-btn-secondary-bg);
+    --btn-bg-hover: var(--theme-btn-secondary-hover);
+    --btn-ring: var(--theme-btn-secondary-border);
     color: var(--theme-btn-secondary-text);
-    border: 1px solid var(--theme-btn-secondary-border);
-  }
-
-  .theme-btn-secondary:hover:not(:disabled) {
-    background-color: var(--theme-btn-secondary-hover);
   }
 
   .theme-btn-success {
-    background-color: var(--theme-btn-success-bg);
+    --btn-bg: var(--theme-btn-success-bg);
+    --btn-bg-hover: color-mix(in oklab, var(--theme-btn-success-bg), black 10%);
     color: var(--theme-btn-success-text);
   }
 
   .theme-btn-danger {
-    background-color: var(--theme-btn-danger-bg);
+    --btn-bg: var(--theme-btn-danger-bg);
+    --btn-bg-hover: var(--theme-btn-danger-hover);
     color: var(--theme-btn-danger-text);
-  }
-
-  .theme-btn-danger:hover:not(:disabled) {
-    background-color: var(--theme-btn-danger-hover);
   }
 
   .theme-field {

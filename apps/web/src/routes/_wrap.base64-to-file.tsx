@@ -294,14 +294,14 @@ function RouteComponent() {
                 <button
                   type="button"
                   onClick={handleDecode}
-                  className="px-4 py-2 bg-brand-primary text-white rounded-lg hover:bg-brand-hover transition-colors duration-200 font-medium"
+                  className="px-4 py-2 bg-linear-to-b from-brand-primary to-blue-500 ring-2 ring-brand-primary/80 shadow-lg hover:from-brand-hover hover:to-brand-primary hover:shadow-xl text-white rounded-lg transition-all duration-300 font-medium cursor-pointer"
                 >
                   Decode Base64
                 </button>
                 <button
                   type="button"
                   onClick={handleClear}
-                  className="px-4 py-2 bg-gray-700 text-gray-200 rounded-lg hover:bg-gray-600 transition-colors duration-200 font-medium"
+                  className="px-4 py-2 bg-linear-to-b from-gray-700 to-gray-600 ring-2 ring-gray-700/80 shadow-lg hover:from-gray-800 hover:to-gray-700 hover:shadow-xl text-gray-200 rounded-lg transition-all duration-300 font-medium cursor-pointer"
                 >
                   Clear
                 </button>
@@ -318,7 +318,7 @@ function RouteComponent() {
                   <button
                     type="button"
                     onClick={handleDownload}
-                    className="inline-flex items-center justify-center gap-2 px-4 py-2 bg-green-700 text-green-100 rounded-lg hover:bg-green-600 transition-colors duration-200 font-medium"
+                    className="inline-flex items-center justify-center gap-2 px-4 py-2 bg-linear-to-b from-green-700 to-green-600 ring-2 ring-green-700/80 shadow-lg hover:from-green-800 hover:to-green-700 hover:shadow-xl text-green-100 rounded-lg transition-all duration-300 font-medium cursor-pointer"
                   >
                     <IconDownload className="w-4 h-4" />
                     Download file
