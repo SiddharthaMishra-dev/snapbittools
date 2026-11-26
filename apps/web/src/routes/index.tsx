@@ -14,6 +14,7 @@ import { tools } from "@/data/tools";
 
 import PageShell from "@/components/PageShell";
 import { HeroCategoryIcon } from "@/components/HeroCategoryIcon";
+import { MorphingToolIcon } from "@/components/MorphingToolIcon";
 import { ProcessedCount } from "@/components/ProcessedCount";
 import {
   HERO_IMAGE_SIZES,
@@ -354,30 +355,41 @@ function App() {
         </section>
 
         {/* Bottom CTA */}
-        <section className="max-w-4xl mx-auto py-16 text-center border-t border-gray-100 fadeElement">
-          <h3 className="text-2xl font-bold text-theme-heading mb-3">
-            Everything you need, right in the browser
-          </h3>
-          <p className="text-theme-muted text-sm max-w-xl mx-auto mb-8 leading-relaxed">
-            From Base64 encoding to image compression, JSON formatting to spreadsheet conversion —
-            our suite covers the daily file tasks that slow developers and designers down.
-          </p>
-          <div className="flex flex-col sm:flex-row justify-center gap-3">
-            <ButtonLink
-              to="/tools"
-              className="px-6 py-2.5 bg-linear-to-b from-brand-primary to-blue-500 ring-2 ring-brand-primary/80 shadow-lg hover:from-brand-hover hover:to-brand-primary hover:shadow-xl text-white rounded-xl text-sm font-semibold transition-all duration-300"
-            >
-              Go to all tools
-            </ButtonLink>
-            <a
-              href="https://github.com/SiddharthaMishra-dev/js-dev-tools"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 px-6 py-2.5 bg-linear-to-b from-theme-surface to-theme-surface-muted ring-2 ring-theme-border/80 shadow-lg hover:from-theme-surface-muted hover:to-theme-surface hover:shadow-xl text-theme-body rounded-xl text-sm font-semibold transition-all duration-300 no-underline"
-            >
-              <IconBrandGithub className="h-4 w-4" />
-              Star on GitHub
-            </a>
+        <section className="max-w-7xl mx-auto py-16 fadeElement">
+          <div className="relative overflow-hidden rounded-3xl  bg-theme-surface-muted/60 px-6 py-12 sm:px-12 md:px-16 md:py-16">
+            <div className="grid items-center gap-12 md:grid-cols-2">
+              <div className="text-center md:text-left">
+                <h3 className="text-3xl sm:text-4xl font-bold tracking-tight text-theme-heading mb-4">
+                  Everything you need, right in the browser
+                </h3>
+                <p className="text-theme-muted text-base max-w-md mx-auto md:mx-0 mb-8 leading-relaxed">
+                  From Base64 encoding to image compression, JSON formatting to spreadsheet
+                  conversion — our suite covers the daily file tasks that slow developers and
+                  designers down.
+                </p>
+                <div className="flex flex-col sm:flex-row justify-center md:justify-start gap-3">
+                  <ButtonLink
+                    to="/tools"
+                    className="px-6 py-2.5 bg-linear-to-b from-brand-primary to-blue-500 ring-2 ring-brand-primary/80 shadow-lg hover:from-brand-hover hover:to-brand-primary hover:shadow-xl text-white rounded-xl text-sm font-semibold transition-all duration-300"
+                  >
+                    Go to all tools
+                  </ButtonLink>
+                  <a
+                    href="https://github.com/SiddharthaMishra-dev/js-dev-tools"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-2 px-6 py-2.5 bg-linear-to-b from-theme-surface to-theme-surface-muted ring-2 ring-theme-border/80 shadow-lg hover:from-theme-surface-muted hover:to-theme-surface hover:shadow-xl text-theme-body rounded-xl text-sm font-semibold transition-all duration-300 no-underline"
+                  >
+                    <IconBrandGithub className="h-4 w-4" />
+                    Star on GitHub
+                  </a>
+                </div>
+              </div>
+
+              <div className="flex justify-center">
+                <MorphingToolIcon />
+              </div>
+            </div>
           </div>
         </section>
       </main>

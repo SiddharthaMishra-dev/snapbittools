@@ -727,3 +727,19 @@ code {
 .feature {
   @apply mb-4;
 }
+
+@keyframes morph-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(2deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-\[morph-float_6s_ease-in-out_infinite\] {
+    animation: none;
+  }
+}
