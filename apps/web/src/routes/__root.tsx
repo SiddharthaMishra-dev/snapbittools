@@ -9,8 +9,6 @@ import { getOrganizationSchema } from "../lib/seo";
 import { ThemeProvider, themeInitScript } from "../lib/theme";
 
 import appCss from "../styles.css?inline";
-import geistLatin from "@fontsource-variable/geist/files/geist-latin-wght-normal.woff2?url";
-import interLatin from "@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url";
 import { useEffect } from "react";
 
 export const Route = createRootRoute({
@@ -124,14 +122,7 @@ export const Route = createRootRoute({
       },
       {
         rel: "preload",
-        href: geistLatin,
-        as: "font",
-        type: "font/woff2",
-        crossOrigin: "anonymous",
-      },
-      {
-        rel: "preload",
-        href: interLatin,
+        href: "/fonts/woff2/Roobert-Variable.woff2",
         as: "font",
         type: "font/woff2",
         crossOrigin: "anonymous",

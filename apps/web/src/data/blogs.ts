@@ -1,5 +1,14 @@
 export const blogPosts = [
   {
+    title: "How OCR Works in the Browser: Frontend Text Recognition Explained (2026)",
+    description:
+      "How OCR works in the frontend: image decoding, preprocessing, text detection, and recognition with WebAssembly, Web Workers, and on-device AI. No upload needed.",
+    href: "/how-ocr-works-in-the-browser",
+    category: "Developer Guides",
+    publishedAt: "November 27, 2026",
+    readTime: "10 min read",
+  },
+  {
     title: "PDF to JPG Without Upload: Convert Pages Privately in Your Browser (2026)",
     description:
       "Convert PDF to JPG without uploading. Turn PDF pages into JPG or PNG images privately in your browser, with no account, no watermark, and no server.",

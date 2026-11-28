@@ -44,6 +44,7 @@ import { Route as WrapFormatJsonOnlineRouteImport } from './routes/_wrap.format-
 import { Route as WrapFreePdfToolsOfflineMergeSplitCompressRouteImport } from './routes/_wrap.free-pdf-tools-offline-merge-split-compress'
 import { Route as WrapHashGeneratorRouteImport } from './routes/_wrap.hash-generator'
 import { Route as WrapHeicToJpgRouteImport } from './routes/_wrap.heic-to-jpg'
+import { Route as WrapHowOcrWorksInTheBrowserRouteImport } from './routes/_wrap.how-ocr-works-in-the-browser'
 import { Route as WrapHtmlMinifierRouteImport } from './routes/_wrap.html-minifier'
 import { Route as WrapImageBackgroundRemoverRouteImport } from './routes/_wrap.image-background-remover'
 import { Route as WrapImageCompressorRouteImport } from './routes/_wrap.image-compressor'
@@ -266,6 +267,12 @@ const WrapHeicToJpgRoute = WrapHeicToJpgRouteImport.update({
   path: '/heic-to-jpg',
   getParentRoute: () => WrapRoute,
 } as any)
+const WrapHowOcrWorksInTheBrowserRoute =
+  WrapHowOcrWorksInTheBrowserRouteImport.update({
+    id: '/how-ocr-works-in-the-browser',
+    path: '/how-ocr-works-in-the-browser',
+    getParentRoute: () => WrapRoute,
+  } as any)
 const WrapHtmlMinifierRoute = WrapHtmlMinifierRouteImport.update({
   id: '/html-minifier',
   path: '/html-minifier',
@@ -498,6 +505,7 @@ export interface FileRoutesByFullPath {
   '/free-pdf-tools-offline-merge-split-compress': typeof WrapFreePdfToolsOfflineMergeSplitCompressRoute
   '/hash-generator': typeof WrapHashGeneratorRoute
   '/heic-to-jpg': typeof WrapHeicToJpgRoute
+  '/how-ocr-works-in-the-browser': typeof WrapHowOcrWorksInTheBrowserRoute
   '/html-minifier': typeof WrapHtmlMinifierRoute
   '/image-background-remover': typeof WrapImageBackgroundRemoverRoute
   '/image-compressor': typeof WrapImageCompressorRoute
@@ -572,6 +580,7 @@ export interface FileRoutesByTo {
   '/free-pdf-tools-offline-merge-split-compress': typeof WrapFreePdfToolsOfflineMergeSplitCompressRoute
   '/hash-generator': typeof WrapHashGeneratorRoute
   '/heic-to-jpg': typeof WrapHeicToJpgRoute
+  '/how-ocr-works-in-the-browser': typeof WrapHowOcrWorksInTheBrowserRoute
   '/html-minifier': typeof WrapHtmlMinifierRoute
   '/image-background-remover': typeof WrapImageBackgroundRemoverRoute
   '/image-compressor': typeof WrapImageCompressorRoute
@@ -648,6 +657,7 @@ export interface FileRoutesById {
   '/_wrap/free-pdf-tools-offline-merge-split-compress': typeof WrapFreePdfToolsOfflineMergeSplitCompressRoute
   '/_wrap/hash-generator': typeof WrapHashGeneratorRoute
   '/_wrap/heic-to-jpg': typeof WrapHeicToJpgRoute
+  '/_wrap/how-ocr-works-in-the-browser': typeof WrapHowOcrWorksInTheBrowserRoute
   '/_wrap/html-minifier': typeof WrapHtmlMinifierRoute
   '/_wrap/image-background-remover': typeof WrapImageBackgroundRemoverRoute
   '/_wrap/image-compressor': typeof WrapImageCompressorRoute
@@ -724,6 +734,7 @@ export interface FileRouteTypes {
     | '/free-pdf-tools-offline-merge-split-compress'
     | '/hash-generator'
     | '/heic-to-jpg'
+    | '/how-ocr-works-in-the-browser'
     | '/html-minifier'
     | '/image-background-remover'
     | '/image-compressor'
@@ -798,6 +809,7 @@ export interface FileRouteTypes {
     | '/free-pdf-tools-offline-merge-split-compress'
     | '/hash-generator'
     | '/heic-to-jpg'
+    | '/how-ocr-works-in-the-browser'
     | '/html-minifier'
     | '/image-background-remover'
     | '/image-compressor'
@@ -873,6 +885,7 @@ export interface FileRouteTypes {
     | '/_wrap/free-pdf-tools-offline-merge-split-compress'
     | '/_wrap/hash-generator'
     | '/_wrap/heic-to-jpg'
+    | '/_wrap/how-ocr-works-in-the-browser'
     | '/_wrap/html-minifier'
     | '/_wrap/image-background-remover'
     | '/_wrap/image-compressor'
@@ -1175,6 +1188,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WrapHeicToJpgRouteImport
       parentRoute: typeof WrapRoute
     }
+    '/_wrap/how-ocr-works-in-the-browser': {
+      id: '/_wrap/how-ocr-works-in-the-browser'
+      path: '/how-ocr-works-in-the-browser'
+      fullPath: '/how-ocr-works-in-the-browser'
+      preLoaderRoute: typeof WrapHowOcrWorksInTheBrowserRouteImport
+      parentRoute: typeof WrapRoute
+    }
     '/_wrap/html-minifier': {
       id: '/_wrap/html-minifier'
       path: '/html-minifier'
@@ -1468,6 +1488,7 @@ interface WrapRouteChildren {
   WrapFreePdfToolsOfflineMergeSplitCompressRoute: typeof WrapFreePdfToolsOfflineMergeSplitCompressRoute
   WrapHashGeneratorRoute: typeof WrapHashGeneratorRoute
   WrapHeicToJpgRoute: typeof WrapHeicToJpgRoute
+  WrapHowOcrWorksInTheBrowserRoute: typeof WrapHowOcrWorksInTheBrowserRoute
   WrapHtmlMinifierRoute: typeof WrapHtmlMinifierRoute
   WrapImageBackgroundRemoverRoute: typeof WrapImageBackgroundRemoverRoute
   WrapImageCompressorRoute: typeof WrapImageCompressorRoute
@@ -1535,6 +1556,7 @@ const WrapRouteChildren: WrapRouteChildren = {
     WrapFreePdfToolsOfflineMergeSplitCompressRoute,
   WrapHashGeneratorRoute: WrapHashGeneratorRoute,
   WrapHeicToJpgRoute: WrapHeicToJpgRoute,
+  WrapHowOcrWorksInTheBrowserRoute: WrapHowOcrWorksInTheBrowserRoute,
   WrapHtmlMinifierRoute: WrapHtmlMinifierRoute,
   WrapImageBackgroundRemoverRoute: WrapImageBackgroundRemoverRoute,
   WrapImageCompressorRoute: WrapImageCompressorRoute,

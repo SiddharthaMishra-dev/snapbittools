@@ -1,13 +1,78 @@
 @import "tailwindcss";
 @import "tw-animate-css";
-@import "@fontsource-variable/geist/wght.css";
-@import "@fontsource-variable/inter/wght.css";
+
+/* Roobert: one variable file for all upright weights, static files for italics. */
+@font-face {
+  font-family: "Roobert";
+  src: url("/fonts/woff2/Roobert-Variable.woff2") format("woff2-variations"),
+    url("/fonts/woff2/Roobert-Variable.woff2") format("woff2");
+  font-weight: 300 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Roobert";
+  src: url("/fonts/woff2/Roobert-RegularItalic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Roobert";
+  src: url("/fonts/woff2/Roobert-MediumItalic.woff2") format("woff2");
+  font-weight: 500;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Roobert";
+  src: url("/fonts/woff2/Roobert-SemiBoldItalic.woff2") format("woff2");
+  font-weight: 600;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Roobert";
+  src: url("/fonts/woff2/Roobert-BoldItalic.woff2") format("woff2");
+  font-weight: 700 900;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Roobert Mono";
+  src: url("/fonts/woff2/RoobertMono-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Roobert Mono";
+  src: url("/fonts/woff2/RoobertMono-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Roobert Mono";
+  src: url("/fonts/woff2/RoobertMono-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Roobert Mono";
+  src: url("/fonts/woff2/RoobertMono-Bold.woff2") format("woff2");
+  font-weight: 700 900;
+  font-style: normal;
+  font-display: swap;
+}
 
 @custom-variant dark (&:is(.dark *));
 
 @theme {
-  --font-sans: "Geist Variable", sans-serif;
-  --font-heading: "Inter Variable", sans-serif;
+  --font-sans: "Roobert", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: "Roobert", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Roobert Mono", ui-monospace, Menlo, Monaco, Consolas, monospace;
   --color-brand-primary: var(--brand-primary);
   --color-brand-hover: var(--brand-hover);
   --color-brand-light: var(--brand-light);
@@ -149,7 +214,7 @@ body {
 }
 
 code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, "Courier New", monospace;
+  font-family: var(--font-mono);
 }
 
 @theme inline {

@@ -108,29 +108,33 @@ Whether you're a web developer optimizing images for faster loading times, a des
 
   "image-to-text": {
     slug: "image-to-text",
-    title: "Free Image to Text (OCR) - Extract Text from Images Privately",
-    intro: `Extract text from photos, scans, and screenshots for free with SnapBit's Image to Text tool. Drop or paste an image and get editable text in reading order, with every line boxed on the image and scored for confidence. Nothing is uploaded: the OCR runs on your device.
+    title: "Free Image to Text Converter: Extract & Copy Text from Image Online",
+    intro: `Need the text from an image? SnapBit's free image to text converter lets you extract text from image files, photos, scans, and screenshots in seconds. Drop or paste an image and get editable text in reading order, with every line boxed on the image and scored for confidence. Then copy text from the image with one click, or save it as a TXT file. Nothing is uploaded: the OCR runs on your device.
 
-Most online OCR services send your image to a remote server. That is a poor fit for receipts, contracts, ID documents, and internal screenshots. This tool runs Mirage, an open-source 51M-parameter vision model from Cactus Compute, on the Cactus WebAssembly engine inside a Web Worker in your browser. The model (about 21 MB) downloads once from Hugging Face and is cached, so later runs work offline.
+How to extract text from an image: 1) drop, choose, or paste (Ctrl+V) a JPG, PNG, or WebP image; 2) wait a few seconds while the text extractor reads it; 3) fix any mistakes in the text box; 4) copy the text or download it.
 
-Mirage does more than read text. Switch to Describe & detect to get a scene summary, a list of objects with bounding boxes, segmentation masks and attributes such as colour and shape, and the relations between them, in seven languages. Use Ask questions to fill a small form about the image: choose between labels you supply, count things within a range, or read a short field, each with its probabilities.
+Most online text from image extractors send your picture to a remote server. That is a poor fit for receipts, contracts, ID documents, and internal screenshots. This tool runs Mirage, an open-source 51M-parameter vision model from Cactus Compute, on the Cactus WebAssembly engine inside a Web Worker in your browser. The model (about 21 MB) downloads once from Hugging Face and is cached, so later runs work offline.
+
+Mirage can also explain an image, not just read it. Switch to Describe & detect for an AI summary of the scene, the reasoning behind it, a list of objects with bounding boxes, segmentation masks and attributes such as colour and shape, and the relations between them, in seven languages. Use Ask questions to fill a small form about the image: choose between labels you supply, count things within a range, or read a short field, each with its probabilities.
 
 Mirage reads Latin-script text, which covers English, German, French, Spanish, Italian, Dutch, Polish, and many other languages. Clear printed text gives the best results. Small, blurry, or stylised text can be misread, so you can edit the result before copying it.`,
     benefits: [
+      "Extract text from image files free, with no account or watermark",
       "OCR that runs entirely in your browser, with no uploads",
-      "Paste screenshots straight from the clipboard",
-      "Editable text in reading order, ready to copy or save as TXT",
+      "Paste screenshots straight from the clipboard for screenshot to text",
+      "Copy text from image in reading order, or save it as TXT",
       "Line-by-line confidence scores and boxes on the image",
-      "Scene description, object detection, and segmentation masks",
-      "Ask questions about an image and get answers with probabilities",
+      "AI scene summary that explains what an image shows",
+      "Object detection, segmentation masks, and questions with probabilities",
       "Works offline after the one-time 21 MB model download",
     ],
     useCases: [
       "Copying text from screenshots, slides, and error dialogs",
+      "Photo to text: reading signs, labels, menus, and packaging",
       "Digitising receipts and printed notes without a cloud service",
-      "Reading text from photos of signs, labels, and packaging",
       "Pulling quotes from scanned pages and book photos",
-      "Describing images and generating alt text drafts",
+      "Picture to text for notes, whiteboards, and handouts",
+      "Explaining images and drafting alt text",
       "Sorting images by type, such as receipt, letter, or photo",
       "Privacy-sensitive OCR for documents that must stay on your device",
     ],
