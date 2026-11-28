@@ -16,12 +16,7 @@ import PageShell from "@/components/PageShell";
 import { HeroCategoryIcon } from "@/components/HeroCategoryIcon";
 import { MorphingToolIcon } from "@/components/MorphingToolIcon";
 import { ProcessedCount } from "@/components/ProcessedCount";
-import {
-  HERO_IMAGE_SIZES,
-  HERO_LCP_IMAGE,
-  HERO_LCP_SRCSET,
-  HeroScreenshotCanvas,
-} from "@/components/HeroScreenshotCanvas";
+import { HeroBento } from "@/components/HeroBento";
 import { getSeoMetadata } from "@/lib/seo";
 import { toSnapshot } from "@/lib/processedCount";
 import { getProcessedCount } from "@/server/processedCount";
@@ -46,8 +41,8 @@ export const Route = createFileRoute("/")({
   headers: () => ({
     "cache-control": "private, no-cache",
   }),
-  head: () => {
-    const seo = getSeoMetadata({
+  head: () =>
+    getSeoMetadata({
       title: "Free Private Image, PDF & Data Tools | SnapBit Tools",
       description:
         "Convert, compress, and edit images, PDFs, and data files entirely in your browser. No uploads, no accounts. Fast, free, and private tools for developers and creators.",
@@ -70,22 +65,7 @@ export const Route = createFileRoute("/")({
         "secure online tools",
       ],
       url: "/",
-    });
-    return {
-      ...seo,
-      links: [
-        {
-          rel: "preload",
-          as: "image",
-          href: HERO_LCP_IMAGE,
-          imageSrcSet: HERO_LCP_SRCSET,
-          imageSizes: HERO_IMAGE_SIZES,
-          fetchPriority: "high",
-        },
-        ...(seo.links ?? []),
-      ],
-    };
-  },
+    }),
   component: App,
 });
 
@@ -196,30 +176,10 @@ function App() {
           </div>
         </div>
 
-        {/* ── App screenshot with frame ── */}
-        <div className="relative mt-14 w-full max-w-5xl mx-auto">
-          <div className="hero-preview-wrap pb-8">
-            <div className="hero-preview-frame">
-              <div className="hero-preview-frame-inner">
-                {/* browser top bar */}
-                {/* <div className="bg-[#f5f5f7] dark:bg-theme-surface-muted border-b border-theme-border/80 px-4 py-3 flex items-center gap-3">
-                  <div className="flex items-center gap-1.5">
-                    <div className="w-3 h-3 rounded-full bg-[#ff5f57]" />
-                    <div className="w-3 h-3 rounded-full bg-[#ffbd2e]" />
-                    <div className="w-3 h-3 rounded-full bg-[#28c840]" />
-                  </div>
-                  <div className="flex-1 flex justify-center">
-                    <div className="bg-theme-surface border border-theme-border rounded-md px-4 py-1 text-xs text-theme-muted font-mono w-56 text-center">
-                      snapbittools.com/tools
-                    </div>
-                  </div>
-                  <div className="w-12" />
-                </div> */}
-
-                <HeroScreenshotCanvas />
-              </div>
-            </div>
-          </div>
+        {/* ── Tool bento ── */}
+        <div className="relative mt-14 mb-8 w-full max-w-5xl mx-auto">
+          <h2 className="sr-only">What you can do with SnapBit Tools</h2>
+          <HeroBento />
         </div>
       </section>
 

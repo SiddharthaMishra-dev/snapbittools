@@ -162,7 +162,6 @@ function RootDocument({ children }: { children: React.ReactNode }) {
     <html lang="en" suppressHydrationWarning>
       <head>
         <HeadContent />
-        <link rel="preload" as="image" href="/bg.jpg" fetchPriority="high" />
         <style dangerouslySetInnerHTML={{ __html: appCss.replace(/<\/style/gi, "<\\/style") }} />
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
