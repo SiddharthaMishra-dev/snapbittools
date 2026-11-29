@@ -19,9 +19,9 @@ export type SeoMetadata = {
 
 export const SITE_ORIGIN = "https://snapbittools.com";
 /** Square mark that actually exists in /public. There is no logo.png. */
-export const SITE_LOGO_URL = `${SITE_ORIGIN}/logo512.png`;
-/** 1200×630 social card. og.png is the same frame as a 1.3 MB PNG; crawlers get this JPEG. */
-export const SITE_SOCIAL_IMAGE_URL = `${SITE_ORIGIN}/og.png`;
+export const SITE_LOGO_URL = `${SITE_ORIGIN}/android-chrome-512x512.png`;
+/** 1200×630 social card. og.webp is the same frame as a 1.3 MB PNG; crawlers get this JPEG. */
+export const SITE_SOCIAL_IMAGE_URL = `${SITE_ORIGIN}/og.webp`;
 
 /**
  * Near-duplicate pSEO landers. Keep the URLs live for users, but tell crawlers

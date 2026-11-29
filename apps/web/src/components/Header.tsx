@@ -16,7 +16,12 @@ import { easeInOut, motion } from "motion/react";
 
 import ThemeToggle from "@/components/ThemeToggle";
 import { ToolSearch } from "@/components/ToolSearch";
-import { TOOL_CATEGORY_ORDER, getToolsByCategory, toolCategories, type ToolCategory } from "@/data/tools";
+import {
+  TOOL_CATEGORY_ORDER,
+  getToolsByCategory,
+  toolCategories,
+  type ToolCategory,
+} from "@/data/tools";
 import { cn } from "@/lib/utils";
 
 const categoryIcons = {
@@ -64,7 +69,11 @@ function CategoryMenu({
   const active = pathname === meta.href || categoryTools.some((tool) => pathname === tool.href);
 
   return (
-    <div className="relative" onMouseEnter={onOpen} onMouseLeave={onClose}>
+    <div
+      className="relative"
+      onMouseEnter={onOpen}
+      onMouseLeave={onClose}
+    >
       <Link
         to={meta.href}
         className={cn(linkCls, (active || open) && activeCls)}
@@ -86,7 +95,8 @@ function CategoryMenu({
                     to={tool.href}
                     className={cn(
                       "mx-2 flex items-center gap-3 rounded-lg px-3 py-2.5 text-base text-theme-body no-underline hover:bg-theme-surface-muted",
-                      current && "bg-[#dbeafe] font-medium text-[#1d4ed8] dark:bg-[#1e3a8a]/40 dark:text-[#bfdbfe]",
+                      current &&
+                        "bg-[#dbeafe] font-medium text-[#1d4ed8] dark:bg-[#1e3a8a]/40 dark:text-[#bfdbfe]",
                     )}
                     aria-current={current ? "page" : undefined}
                   >
@@ -96,7 +106,10 @@ function CategoryMenu({
                         categoryIconTile[category],
                       )}
                     >
-                      <ToolIcon size={20} stroke={1.75} />
+                      <ToolIcon
+                        size={20}
+                        stroke={1.75}
+                      />
                     </span>
                     <span>{tool.name}</span>
                   </Link>
@@ -179,10 +192,12 @@ const Header: React.FC = () => {
           isScrolled ? "border-theme-nav-border" : "border-transparent",
         )}
       >
-        <Link to="/" className="col-start-1 flex w-fit items-center gap-2 justify-self-start whitespace-nowrap no-underline">
+        <Link
+          to="/"
+          className="col-start-1 flex w-fit items-center gap-2 justify-self-start whitespace-nowrap no-underline"
+        >
           <img
-            src="/logo-56.webp"
-            srcSet="/logo-28.webp 1x, /logo-56.webp 2x"
+            src="/logo-56px.webp"
             alt=""
             width={28}
             height={28}
@@ -191,7 +206,10 @@ const Header: React.FC = () => {
           <span className="text-sm font-bold text-theme-heading">SnapBit Tools</span>
         </Link>
 
-        <nav aria-label="Tools" className="hidden items-center gap-0.5 lg:col-start-2 lg:flex">
+        <nav
+          aria-label="Tools"
+          className="hidden items-center gap-0.5 lg:col-start-2 lg:flex"
+        >
           {TOOL_CATEGORY_ORDER.map((category) => (
             <CategoryMenu
               key={category}
@@ -202,11 +220,17 @@ const Header: React.FC = () => {
               onClose={() => setOpenCategory((current) => (current === category ? null : current))}
             />
           ))}
-          <Link to="/tools" className={cn(linkCls, pathname === "/tools" && activeCls)}>
+          <Link
+            to="/tools"
+            className={cn(linkCls, pathname === "/tools" && activeCls)}
+          >
             <IconApps size={18} />
             <span>All</span>
           </Link>
-          <Link to="/blogs" className={cn(linkCls, pathname === "/blogs" && activeCls)}>
+          <Link
+            to="/blogs"
+            className={cn(linkCls, pathname === "/blogs" && activeCls)}
+          >
             <IconArticle size={18} />
             <span>Blogs</span>
           </Link>
@@ -240,7 +264,8 @@ const Header: React.FC = () => {
               const categoryTools = getToolsByCategory(category);
               const Icon = categoryIcons[category];
               const expanded = mobileCategory === category;
-              const active = pathname === meta.href || categoryTools.some((tool) => pathname === tool.href);
+              const active =
+                pathname === meta.href || categoryTools.some((tool) => pathname === tool.href);
               return (
                 <li key={category}>
                   <button
@@ -250,11 +275,16 @@ const Header: React.FC = () => {
                       (active || expanded) && activeCls,
                     )}
                     aria-expanded={expanded}
-                    onClick={() => setMobileCategory((current) => (current === category ? null : category))}
+                    onClick={() =>
+                      setMobileCategory((current) => (current === category ? null : category))
+                    }
                   >
                     <Icon size={18} />
                     <span className="flex-1">{meta.navLabel}</span>
-                    <IconChevronDown size={16} className={cn("transition-transform", expanded && "rotate-180")} />
+                    <IconChevronDown
+                      size={16}
+                      className={cn("transition-transform", expanded && "rotate-180")}
+                    />
                   </button>
                   {expanded && (
                     <ul className="mb-1 ml-3 space-y-0.5 border-l border-theme-border pl-2">
@@ -267,18 +297,26 @@ const Header: React.FC = () => {
                               to={tool.href}
                               className={cn(
                                 "flex items-center gap-2.5 rounded-md px-2.5 py-2 text-sm text-theme-body no-underline hover:bg-theme-surface-muted",
-                                current && "bg-[#dbeafe] font-medium text-[#1d4ed8] dark:bg-[#1e3a8a]/40 dark:text-[#bfdbfe]",
+                                current &&
+                                  "bg-[#dbeafe] font-medium text-[#1d4ed8] dark:bg-[#1e3a8a]/40 dark:text-[#bfdbfe]",
                               )}
                               aria-current={current ? "page" : undefined}
                             >
-                              <ToolIcon size={18} stroke={1.75} className={cn("shrink-0", categoryIconColor[category])} />
+                              <ToolIcon
+                                size={18}
+                                stroke={1.75}
+                                className={cn("shrink-0", categoryIconColor[category])}
+                              />
                               <span>{tool.name}</span>
                             </Link>
                           </li>
                         );
                       })}
                       <li>
-                        <Link to={meta.href} className="block rounded-md px-2.5 py-2 text-sm font-medium text-brand-primary no-underline">
+                        <Link
+                          to={meta.href}
+                          className="block rounded-md px-2.5 py-2 text-sm font-medium text-brand-primary no-underline"
+                        >
                           All {meta.navLabel.toLowerCase()} tools
                         </Link>
                       </li>
@@ -288,13 +326,19 @@ const Header: React.FC = () => {
               );
             })}
             <li>
-              <Link to="/tools" className={cn(linkCls, "px-3 py-2.5", pathname === "/tools" && activeCls)}>
+              <Link
+                to="/tools"
+                className={cn(linkCls, "px-3 py-2.5", pathname === "/tools" && activeCls)}
+              >
                 <IconApps size={18} />
                 All tools
               </Link>
             </li>
             <li>
-              <Link to="/blogs" className={cn(linkCls, "px-3 py-2.5", pathname === "/blogs" && activeCls)}>
+              <Link
+                to="/blogs"
+                className={cn(linkCls, "px-3 py-2.5", pathname === "/blogs" && activeCls)}
+              >
                 <IconArticle size={18} />
                 Blogs
               </Link>

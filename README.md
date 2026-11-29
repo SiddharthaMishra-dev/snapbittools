@@ -57,6 +57,7 @@ All tools run in the browser. Nothing is uploaded.
 
 ### Utility
 
+- [QR Code Generator](https://snapbittools.com/qr-code-generator) — Make QR codes for links, Wi-Fi, contacts, and more. Add a logo and colors, download PNG or SVG. Never expires.
 - [Bulk File Renamer](https://snapbittools.com/bulk-file-renamer) — Rename multiple files at once with pattern matching like `file-[1,2,3...]`. Works offline with zero uploads.
 - [Color Palette](https://snapbittools.com/color-palette-generator) — Generate color palettes using color theory. Complementary, triadic, shades, brand, and more. Export as CSS, JSON, or Tailwind.
 - [Word Counter](https://snapbittools.com/word-counter) — Count words, characters, and sentences in real time with reading time estimation.

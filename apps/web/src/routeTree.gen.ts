@@ -72,6 +72,7 @@ import { Route as WrapPdfToJpgWithoutUploadRouteImport } from './routes/_wrap.pd
 import { Route as WrapPngToJpgRouteImport } from './routes/_wrap.png-to-jpg'
 import { Route as WrapPngToWebpRouteImport } from './routes/_wrap.png-to-webp'
 import { Route as WrapPrivacyFirstToolsRouteImport } from './routes/_wrap.privacy-first-tools'
+import { Route as WrapQrCodeGeneratorRouteImport } from './routes/_wrap.qr-code-generator'
 import { Route as WrapReduceImageFileSizeRouteImport } from './routes/_wrap.reduce-image-file-size'
 import { Route as WrapReduceJpgSizeRouteImport } from './routes/_wrap.reduce-jpg-size'
 import { Route as WrapReducePngSizeRouteImport } from './routes/_wrap.reduce-png-size'
@@ -412,6 +413,11 @@ const WrapPrivacyFirstToolsRoute = WrapPrivacyFirstToolsRouteImport.update({
   path: '/privacy-first-tools',
   getParentRoute: () => WrapRoute,
 } as any)
+const WrapQrCodeGeneratorRoute = WrapQrCodeGeneratorRouteImport.update({
+  id: '/qr-code-generator',
+  path: '/qr-code-generator',
+  getParentRoute: () => WrapRoute,
+} as any)
 const WrapReduceImageFileSizeRoute = WrapReduceImageFileSizeRouteImport.update({
   id: '/reduce-image-file-size',
   path: '/reduce-image-file-size',
@@ -533,6 +539,7 @@ export interface FileRoutesByFullPath {
   '/png-to-jpg': typeof WrapPngToJpgRoute
   '/png-to-webp': typeof WrapPngToWebpRoute
   '/privacy-first-tools': typeof WrapPrivacyFirstToolsRoute
+  '/qr-code-generator': typeof WrapQrCodeGeneratorRoute
   '/reduce-image-file-size': typeof WrapReduceImageFileSizeRoute
   '/reduce-jpg-size': typeof WrapReduceJpgSizeRoute
   '/reduce-png-size': typeof WrapReducePngSizeRoute
@@ -608,6 +615,7 @@ export interface FileRoutesByTo {
   '/png-to-jpg': typeof WrapPngToJpgRoute
   '/png-to-webp': typeof WrapPngToWebpRoute
   '/privacy-first-tools': typeof WrapPrivacyFirstToolsRoute
+  '/qr-code-generator': typeof WrapQrCodeGeneratorRoute
   '/reduce-image-file-size': typeof WrapReduceImageFileSizeRoute
   '/reduce-jpg-size': typeof WrapReduceJpgSizeRoute
   '/reduce-png-size': typeof WrapReducePngSizeRoute
@@ -685,6 +693,7 @@ export interface FileRoutesById {
   '/_wrap/png-to-jpg': typeof WrapPngToJpgRoute
   '/_wrap/png-to-webp': typeof WrapPngToWebpRoute
   '/_wrap/privacy-first-tools': typeof WrapPrivacyFirstToolsRoute
+  '/_wrap/qr-code-generator': typeof WrapQrCodeGeneratorRoute
   '/_wrap/reduce-image-file-size': typeof WrapReduceImageFileSizeRoute
   '/_wrap/reduce-jpg-size': typeof WrapReduceJpgSizeRoute
   '/_wrap/reduce-png-size': typeof WrapReducePngSizeRoute
@@ -762,6 +771,7 @@ export interface FileRouteTypes {
     | '/png-to-jpg'
     | '/png-to-webp'
     | '/privacy-first-tools'
+    | '/qr-code-generator'
     | '/reduce-image-file-size'
     | '/reduce-jpg-size'
     | '/reduce-png-size'
@@ -837,6 +847,7 @@ export interface FileRouteTypes {
     | '/png-to-jpg'
     | '/png-to-webp'
     | '/privacy-first-tools'
+    | '/qr-code-generator'
     | '/reduce-image-file-size'
     | '/reduce-jpg-size'
     | '/reduce-png-size'
@@ -913,6 +924,7 @@ export interface FileRouteTypes {
     | '/_wrap/png-to-jpg'
     | '/_wrap/png-to-webp'
     | '/_wrap/privacy-first-tools'
+    | '/_wrap/qr-code-generator'
     | '/_wrap/reduce-image-file-size'
     | '/_wrap/reduce-jpg-size'
     | '/_wrap/reduce-png-size'
@@ -1384,6 +1396,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WrapPrivacyFirstToolsRouteImport
       parentRoute: typeof WrapRoute
     }
+    '/_wrap/qr-code-generator': {
+      id: '/_wrap/qr-code-generator'
+      path: '/qr-code-generator'
+      fullPath: '/qr-code-generator'
+      preLoaderRoute: typeof WrapQrCodeGeneratorRouteImport
+      parentRoute: typeof WrapRoute
+    }
     '/_wrap/reduce-image-file-size': {
       id: '/_wrap/reduce-image-file-size'
       path: '/reduce-image-file-size'
@@ -1516,6 +1535,7 @@ interface WrapRouteChildren {
   WrapPngToJpgRoute: typeof WrapPngToJpgRoute
   WrapPngToWebpRoute: typeof WrapPngToWebpRoute
   WrapPrivacyFirstToolsRoute: typeof WrapPrivacyFirstToolsRoute
+  WrapQrCodeGeneratorRoute: typeof WrapQrCodeGeneratorRoute
   WrapReduceImageFileSizeRoute: typeof WrapReduceImageFileSizeRoute
   WrapReduceJpgSizeRoute: typeof WrapReduceJpgSizeRoute
   WrapReducePngSizeRoute: typeof WrapReducePngSizeRoute
@@ -1584,6 +1604,7 @@ const WrapRouteChildren: WrapRouteChildren = {
   WrapPngToJpgRoute: WrapPngToJpgRoute,
   WrapPngToWebpRoute: WrapPngToWebpRoute,
   WrapPrivacyFirstToolsRoute: WrapPrivacyFirstToolsRoute,
+  WrapQrCodeGeneratorRoute: WrapQrCodeGeneratorRoute,
   WrapReduceImageFileSizeRoute: WrapReduceImageFileSizeRoute,
   WrapReduceJpgSizeRoute: WrapReduceJpgSizeRoute,
   WrapReducePngSizeRoute: WrapReducePngSizeRoute,

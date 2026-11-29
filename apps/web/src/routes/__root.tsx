@@ -15,7 +15,8 @@ export const Route = createRootRoute({
   head: () => ({
     meta: [
       {
-        title: "SnapBit Tools: Free Privacy-First Image Compressor & Data Converter | No Uploads Needed",
+        title:
+          "SnapBit Tools: Free Privacy-First Image Compressor & Data Converter | No Uploads Needed",
       },
       {
         charSet: "utf-8",
@@ -44,7 +45,8 @@ export const Route = createRootRoute({
       },
       {
         property: "og:title",
-        content: "SnapBit Tools: Free Privacy-First Image Compressor & Data Converter | No Uploads Needed",
+        content:
+          "SnapBit Tools: Free Privacy-First Image Compressor & Data Converter | No Uploads Needed",
       },
       {
         property: "og:description",
@@ -53,7 +55,7 @@ export const Route = createRootRoute({
       },
       {
         property: "og:image",
-        content: "https://snapbittools.com/og.png",
+        content: "https://snapbittools.com/og.webp",
       },
       {
         property: "og:image:width",
@@ -73,7 +75,8 @@ export const Route = createRootRoute({
       },
       {
         name: "twitter:title",
-        content: "SnapBit Tools: Free Privacy-First Image Compressor & Data Converter | No Uploads Needed",
+        content:
+          "SnapBit Tools: Free Privacy-First Image Compressor & Data Converter | No Uploads Needed",
       },
       {
         name: "twitter:description",
@@ -82,7 +85,7 @@ export const Route = createRootRoute({
       },
       {
         name: "twitter:image",
-        content: "https://snapbittools.com/og.png",
+        content: "https://snapbittools.com/og.webp",
       },
       {
         name: "theme-color",
@@ -108,7 +111,7 @@ export const Route = createRootRoute({
       {
         rel: "icon",
         type: "image/png",
-        href: "/logo192.png",
+        href: "/android-chrome-192x192.png",
         sizes: "192x192",
       },
       {
@@ -159,7 +162,10 @@ function RootDocument({ children }: { children: React.ReactNode }) {
   }, [page.href, page.title]);
 
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html
+      lang="en"
+      suppressHydrationWarning
+    >
       <head>
         <HeadContent />
         <style dangerouslySetInnerHTML={{ __html: appCss.replace(/<\/style/gi, "<\\/style") }} />

@@ -224,20 +224,22 @@ export const Route = createFileRoute("/_wrap/pdf-to-jpg-without-upload")({
           "@type": "Organization",
           name: "SnapBit Tools",
           url: SITE,
-          logo: { "@type": "ImageObject", url: `${SITE}/logo512.png` },
+          logo: { "@type": "ImageObject", url: `${SITE}/android-chrome-512x512.png` },
         },
-        image: `${SITE}/og.png`,
+        image: `${SITE}/og.webp`,
         mainEntityOfPage: {
           "@type": "WebPage",
           "@id": `${SITE}${PATH}`,
         },
-        keywords: "pdf to jpg without upload, convert pdf to jpg privately, pdf to jpg in browser, pdf to png without upload",
+        keywords:
+          "pdf to jpg without upload, convert pdf to jpg privately, pdf to jpg in browser, pdf to png without upload",
         articleSection: "PDF Tools",
         inLanguage: "en-US",
         about: {
           "@type": "Thing",
           name: "PDF to JPG conversion",
-          description: "Converting PDF pages to JPG or PNG images in the browser without uploading the file",
+          description:
+            "Converting PDF pages to JPG or PNG images in the browser without uploading the file",
         },
       },
     }),
@@ -275,7 +277,10 @@ function BlogPage() {
               PDF Tools
             </span>
             <span className="text-theme-body">·</span>
-            <time dateTime={PUBLISHED_DATE} className="text-theme-muted text-xs">
+            <time
+              dateTime={PUBLISHED_DATE}
+              className="text-theme-muted text-xs"
+            >
               November 18, 2026
             </time>
             <span className="text-theme-body">·</span>
@@ -287,9 +292,13 @@ function BlogPage() {
           </h1>
 
           <p className="text-lg text-theme-muted leading-relaxed">
-            You need one page of a PDF as an image. Maybe it is a slide for a deck, a flyer for Instagram, or a signed form a portal will
-            only take as a JPG. Most converters solve that by taking your whole document first. This guide shows how to{" "}
-            <strong className="text-theme-heading font-medium">convert PDF to JPG without uploading</strong> anything.
+            You need one page of a PDF as an image. Maybe it is a slide for a deck, a flyer for
+            Instagram, or a signed form a portal will only take as a JPG. Most converters solve that
+            by taking your whole document first. This guide shows how to{" "}
+            <strong className="text-theme-heading font-medium">
+              convert PDF to JPG without uploading
+            </strong>{" "}
+            anything.
           </p>
 
           <div className="mt-6 flex items-center gap-3">
@@ -299,7 +308,10 @@ function BlogPage() {
             <div>
               <p className="text-sm font-medium text-theme-heading">Siddhartha Mishra</p>
               <p className="text-xs text-theme-muted">
-                <a href={SITE} className="hover:text-brand-primary transition-colors">
+                <a
+                  href={SITE}
+                  className="hover:text-brand-primary transition-colors"
+                >
                   SnapBit Tools
                 </a>
               </p>
@@ -309,21 +321,39 @@ function BlogPage() {
 
         <div className="mb-10 p-5 bg-brand-primary/10 border border-brand-primary/30 rounded-lg flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <p className="text-sm text-theme-body leading-relaxed">
-            Short on time? Open the converter, drop in a PDF, and download JPGs. The file never leaves your device.
+            Short on time? Open the converter, drop in a PDF, and download JPGs. The file never
+            leaves your device.
           </p>
-          <Link to="/pdf-to-jpg" className={cn(tc.btnPrimary, "inline-flex items-center gap-2 font-semibold px-4 py-2.5 shrink-0")}>
+          <Link
+            to="/pdf-to-jpg"
+            className={cn(
+              tc.btnPrimary,
+              "inline-flex items-center gap-2 font-semibold px-4 py-2.5 shrink-0",
+            )}
+          >
             Convert PDF to JPG
             <IconChevronRight className="w-4 h-4" />
           </Link>
         </div>
 
-        <nav className="mb-14 p-6 bg-theme-surface/50 border border-theme-border rounded-lg" aria-label="Article contents">
-          <h2 className="text-xs font-semibold text-theme-muted uppercase tracking-wider mb-4">Table of Contents</h2>
+        <nav
+          className="mb-14 p-6 bg-theme-surface/50 border border-theme-border rounded-lg"
+          aria-label="Article contents"
+        >
+          <h2 className="text-xs font-semibold text-theme-muted uppercase tracking-wider mb-4">
+            Table of Contents
+          </h2>
           <ol className="space-y-2.5 text-sm">
             {tocItems.map(([href, text]) => (
-              <li key={href} className="flex items-center gap-1.5">
+              <li
+                key={href}
+                className="flex items-center gap-1.5"
+              >
                 <IconChevronRight className="w-3.5 h-3.5 text-theme-body shrink-0" />
-                <a href={href} className="text-brand-primary hover:text-brand-hover hover:underline transition-colors">
+                <a
+                  href={href}
+                  className="text-brand-primary hover:text-brand-hover hover:underline transition-colors"
+                >
                   {text}
                 </a>
               </li>
@@ -333,109 +363,163 @@ function BlogPage() {
 
         <article className="space-y-20">
           <section className="scroll-mt-24">
-            <h2 className="text-2xl sm:text-3xl font-bold text-theme-heading mb-5">The problem with most PDF to JPG converters</h2>
+            <h2 className="text-2xl sm:text-3xl font-bold text-theme-heading mb-5">
+              The problem with most PDF to JPG converters
+            </h2>
             <p className="text-theme-body leading-relaxed mb-4">
-              Search for “PDF to JPG” and nearly every result works the same way. You upload the PDF. Their server renders the pages. You
-              wait, then download a ZIP from their site.
+              Search for “PDF to JPG” and nearly every result works the same way. You upload the
+              PDF. Their server renders the pages. You wait, then download a ZIP from their site.
             </p>
             <p className="text-theme-body leading-relaxed mb-4">
-              That is fine for a restaurant menu. It is not fine for a bank statement, a contract, a passport scan, or a client’s
-              unreleased pitch deck. Once the file is uploaded, you are trusting a stranger’s retention policy, their security, and
-              whatever “deleted after one hour” really means.
+              That is fine for a restaurant menu. It is not fine for a bank statement, a contract, a
+              passport scan, or a client’s unreleased pitch deck. Once the file is uploaded, you are
+              trusting a stranger’s retention policy, their security, and whatever “deleted after
+              one hour” really means.
             </p>
             <p className="text-theme-body leading-relaxed">
-              There is a simpler way. Modern browsers can open and render PDFs on their own. A browser-based converter uses that ability
-              to draw each page and save it as an image, right in the tab. No server ever sees the document. That is how the{" "}
-              <Link to="/pdf-to-jpg" className={linkClass}>
+              There is a simpler way. Modern browsers can open and render PDFs on their own. A
+              browser-based converter uses that ability to draw each page and save it as an image,
+              right in the tab. No server ever sees the document. That is how the{" "}
+              <Link
+                to="/pdf-to-jpg"
+                className={linkClass}
+              >
                 SnapBit PDF to JPG converter
               </Link>{" "}
               works.
             </p>
           </section>
 
-          <section id="why-no-upload" className="scroll-mt-24">
-            <h2 className="text-2xl sm:text-3xl font-bold text-theme-heading mb-5">Why convert PDF to JPG without uploading?</h2>
+          <section
+            id="why-no-upload"
+            className="scroll-mt-24"
+          >
+            <h2 className="text-2xl sm:text-3xl font-bold text-theme-heading mb-5">
+              Why convert PDF to JPG without uploading?
+            </h2>
             <p className="text-theme-body leading-relaxed mb-6">
               “No upload” is not just a privacy feature. It changes how the whole job feels.
             </p>
             <div className="grid sm:grid-cols-2 gap-4 mb-6">
               {reasons.map(({ title, desc }) => (
-                <div key={title} className="p-5 bg-theme-surface border border-theme-border rounded-lg">
+                <div
+                  key={title}
+                  className="p-5 bg-theme-surface border border-theme-border rounded-lg"
+                >
                   <h3 className="font-semibold text-theme-heading mb-2">{title}</h3>
                   <p className="text-sm text-theme-muted leading-relaxed">{desc}</p>
                 </div>
               ))}
             </div>
             <p className="text-theme-body leading-relaxed mb-4">
-              A note on “offline,” because it gets used loosely. SnapBit is a website, not an installed app. You load the page while
-              online, the same as any site. After that, your PDF is processed entirely on your device. Nothing about your file travels over
-              the network.
+              A note on “offline,” because it gets used loosely. SnapBit is a website, not an
+              installed app. You load the page while online, the same as any site. After that, your
+              PDF is processed entirely on your device. Nothing about your file travels over the
+              network.
             </p>
             <p className="text-theme-body leading-relaxed">
-              A quick way to tell the difference on any site: a true browser-based tool never shows an “Uploading…” bar. The progress you
-              see is your own device counting through the pages.
+              A quick way to tell the difference on any site: a true browser-based tool never shows
+              an “Uploading…” bar. The progress you see is your own device counting through the
+              pages.
             </p>
           </section>
 
-          <section id="how-to" className="scroll-mt-24">
+          <section
+            id="how-to"
+            className="scroll-mt-24"
+          >
             <h2 className="text-2xl sm:text-3xl font-bold text-theme-heading mb-5">
               How to convert PDF to JPG privately, step by step
             </h2>
             <p className="text-theme-body leading-relaxed mb-8">
               This uses{" "}
-              <Link to="/pdf-to-jpg" className={linkClass}>
+              <Link
+                to="/pdf-to-jpg"
+                className={linkClass}
+              >
                 SnapBit Tools’ PDF to JPG
               </Link>
-              . It is free, works in Chrome, Edge, Firefox, and Safari, and takes about a minute the first time.
+              . It is free, works in Chrome, Edge, Firefox, and Safari, and takes about a minute the
+              first time.
             </p>
             <div className="mb-8">
               <StepList items={steps} />
             </div>
             <p className="text-theme-body leading-relaxed mb-4">
-              The downloaded files are named after your PDF, so <code className="text-sm">report.pdf</code> becomes{" "}
-              <code className="text-sm">report-page-1.jpg</code>, <code className="text-sm">report-page-2.jpg</code>, and so on, inside{" "}
-              <code className="text-sm">report-pages.zip</code>. A one-page PDF downloads as a single image instead of a ZIP.
+              The downloaded files are named after your PDF, so{" "}
+              <code className="text-sm">report.pdf</code> becomes{" "}
+              <code className="text-sm">report-page-1.jpg</code>,{" "}
+              <code className="text-sm">report-page-2.jpg</code>, and so on, inside{" "}
+              <code className="text-sm">report-pages.zip</code>. A one-page PDF downloads as a
+              single image instead of a ZIP.
             </p>
             <div className="p-5 bg-theme-surface border border-theme-border rounded-lg mb-8">
-              <h3 className="font-semibold text-theme-heading mb-2">Which settings should you start with?</h3>
+              <h3 className="font-semibold text-theme-heading mb-2">
+                Which settings should you start with?
+              </h3>
               <ul className="space-y-2 text-sm text-theme-muted leading-relaxed list-disc list-inside">
                 <li>
-                  <strong className="text-theme-heading font-medium">Sharing in chat or email:</strong> JPG, Web (72 DPI), 75–85% quality.
+                  <strong className="text-theme-heading font-medium">
+                    Sharing in chat or email:
+                  </strong>{" "}
+                  JPG, Web (72 DPI), 75–85% quality.
                 </li>
                 <li>
-                  <strong className="text-theme-heading font-medium">Slides, websites, social posts:</strong> JPG, Screen (150 DPI), 85%
-                  quality.
+                  <strong className="text-theme-heading font-medium">
+                    Slides, websites, social posts:
+                  </strong>{" "}
+                  JPG, Screen (150 DPI), 85% quality.
                 </li>
                 <li>
-                  <strong className="text-theme-heading font-medium">Printing or zooming in:</strong> Print (300 DPI), JPG at 90–95%, or
-                  PNG.
+                  <strong className="text-theme-heading font-medium">
+                    Printing or zooming in:
+                  </strong>{" "}
+                  Print (300 DPI), JPG at 90–95%, or PNG.
                 </li>
                 <li>
-                  <strong className="text-theme-heading font-medium">Text-heavy pages and diagrams:</strong> PNG at 150 DPI.
+                  <strong className="text-theme-heading font-medium">
+                    Text-heavy pages and diagrams:
+                  </strong>{" "}
+                  PNG at 150 DPI.
                 </li>
               </ul>
             </div>
             <p className="text-theme-body leading-relaxed mb-6">
-              Changed your mind about a setting after converting? Adjust it and click Convert again. The previous results are cleared so
-              you never mix two sets of images.
+              Changed your mind about a setting after converting? Adjust it and click Convert again.
+              The previous results are cleared so you never mix two sets of images.
             </p>
-            <Link to="/pdf-to-jpg" className={cn(tc.btnPrimary, "inline-flex items-center gap-2 font-semibold px-6 py-3 group")}>
+            <Link
+              to="/pdf-to-jpg"
+              className={cn(
+                tc.btnPrimary,
+                "inline-flex items-center gap-2 font-semibold px-6 py-3 group",
+              )}
+            >
               Open PDF to JPG
               <IconChevronRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
             </Link>
           </section>
 
-          <section id="jpg-vs-png" className="scroll-mt-24">
-            <h2 className="text-2xl sm:text-3xl font-bold text-theme-heading mb-5">PDF to JPG vs PDF to PNG</h2>
+          <section
+            id="jpg-vs-png"
+            className="scroll-mt-24"
+          >
+            <h2 className="text-2xl sm:text-3xl font-bold text-theme-heading mb-5">
+              PDF to JPG vs PDF to PNG
+            </h2>
             <p className="text-theme-body leading-relaxed mb-6">
-              Both formats come out of the same tool. The right one depends on what is on the page and where the image is going.
+              Both formats come out of the same tool. The right one depends on what is on the page
+              and where the image is going.
             </p>
             <div className="overflow-x-auto rounded-lg border border-theme-border mb-6">
               <table className="w-full text-sm min-w-[560px]">
                 <thead className="bg-theme-surface">
                   <tr className="border-b border-theme-border">
                     {["", "JPG", "PNG"].map((heading) => (
-                      <th key={heading} className="text-left py-3 px-3 text-theme-muted font-medium text-xs uppercase tracking-wide">
+                      <th
+                        key={heading}
+                        className="text-left py-3 px-3 text-theme-muted font-medium text-xs uppercase tracking-wide"
+                      >
                         {heading}
                       </th>
                     ))}
@@ -453,19 +537,29 @@ function BlogPage() {
               </table>
             </div>
             <p className="text-theme-body leading-relaxed">
-              Rule of thumb: if the page looks like a photo or a scan, use JPG. If it looks like a spreadsheet, a slide full of small
-              type, or a technical drawing, use PNG. JPG and JPEG are the same format; only the extension differs.
+              Rule of thumb: if the page looks like a photo or a scan, use JPG. If it looks like a
+              spreadsheet, a slide full of small type, or a technical drawing, use PNG. JPG and JPEG
+              are the same format; only the extension differs.
             </p>
           </section>
 
-          <section id="use-cases" className="scroll-mt-24">
-            <h2 className="text-2xl sm:text-3xl font-bold text-theme-heading mb-5">Common use cases</h2>
+          <section
+            id="use-cases"
+            className="scroll-mt-24"
+          >
+            <h2 className="text-2xl sm:text-3xl font-bold text-theme-heading mb-5">
+              Common use cases
+            </h2>
             <p className="text-theme-body leading-relaxed mb-6">
-              Most people convert PDF pages to images because the place they are sending them does not accept PDFs, or shows them badly.
+              Most people convert PDF pages to images because the place they are sending them does
+              not accept PDFs, or shows them badly.
             </p>
             <div className="grid sm:grid-cols-2 gap-4">
               {useCases.map(({ title, desc }) => (
-                <div key={title} className="p-5 bg-theme-surface border border-theme-border rounded-lg">
+                <div
+                  key={title}
+                  className="p-5 bg-theme-surface border border-theme-border rounded-lg"
+                >
                   <h3 className="font-semibold text-theme-heading mb-2">{title}</h3>
                   <p className="text-sm text-theme-muted leading-relaxed">{desc}</p>
                 </div>
@@ -473,14 +567,22 @@ function BlogPage() {
             </div>
           </section>
 
-          <section id="limitations" className="scroll-mt-24">
-            <h2 className="text-2xl sm:text-3xl font-bold text-theme-heading mb-5">Limitations of browser-based conversion</h2>
+          <section
+            id="limitations"
+            className="scroll-mt-24"
+          >
+            <h2 className="text-2xl sm:text-3xl font-bold text-theme-heading mb-5">
+              Limitations of browser-based conversion
+            </h2>
             <p className="text-theme-body leading-relaxed mb-6">
               Doing the work on your device is the point, but it comes with a few honest trade-offs.
             </p>
             <div className="space-y-3">
               {limitations.map(({ title, desc }) => (
-                <div key={title} className="p-5 border border-theme-border rounded-lg bg-theme-surface">
+                <div
+                  key={title}
+                  className="p-5 border border-theme-border rounded-lg bg-theme-surface"
+                >
                   <h3 className="font-semibold text-theme-heading text-sm mb-1.5">{title}</h3>
                   <p className="text-sm text-theme-muted leading-relaxed">{desc}</p>
                 </div>
@@ -488,32 +590,51 @@ function BlogPage() {
             </div>
           </section>
 
-          <section id="related-tools" className="scroll-mt-24">
-            <h2 className="text-2xl sm:text-3xl font-bold text-theme-heading mb-5">Related free PDF tools</h2>
+          <section
+            id="related-tools"
+            className="scroll-mt-24"
+          >
+            <h2 className="text-2xl sm:text-3xl font-bold text-theme-heading mb-5">
+              Related free PDF tools
+            </h2>
             <p className="text-theme-body leading-relaxed mb-6">
-              PDF to JPG is often one step in a bigger job. These tools work the same way: in the browser, free, with no upload.
+              PDF to JPG is often one step in a bigger job. These tools work the same way: in the
+              browser, free, with no upload.
             </p>
             <ul className="space-y-4 text-theme-body leading-relaxed mb-6">
               <li>
-                <Link to="/pdf-to-jpg" className={cn(linkClass, "font-medium")}>
+                <Link
+                  to="/pdf-to-jpg"
+                  className={cn(linkClass, "font-medium")}
+                >
                   PDF to JPG
                 </Link>{" "}
                 turns every page into a JPG or PNG, with DPI and quality controls.
               </li>
               <li>
-                <Link to="/split-pdf" className={cn(linkClass, "font-medium")}>
+                <Link
+                  to="/split-pdf"
+                  className={cn(linkClass, "font-medium")}
+                >
                   Split PDF
                 </Link>{" "}
-                saves each page as its own PDF or cuts the file in two. Use it first when you only want a few pages as images.
+                saves each page as its own PDF or cuts the file in two. Use it first when you only
+                want a few pages as images.
               </li>
               <li>
-                <Link to="/merge-pdf" className={cn(linkClass, "font-medium")}>
+                <Link
+                  to="/merge-pdf"
+                  className={cn(linkClass, "font-medium")}
+                >
                   Merge PDF
                 </Link>{" "}
                 combines several PDFs into one, so you can convert a whole packet in a single pass.
               </li>
               <li>
-                <Link to="/pdf-compressor" className={cn(linkClass, "font-medium")}>
+                <Link
+                  to="/pdf-compressor"
+                  className={cn(linkClass, "font-medium")}
+                >
                   PDF Compressor
                 </Link>{" "}
                 shrinks a PDF for email when you need to keep it as a PDF rather than images.
@@ -521,15 +642,23 @@ function BlogPage() {
             </ul>
             <p className="text-theme-body leading-relaxed">
               For the full private workflow, including the order to use these in, read{" "}
-              <Link to="/free-pdf-tools-offline-merge-split-compress" className={linkClass}>
+              <Link
+                to="/free-pdf-tools-offline-merge-split-compress"
+                className={linkClass}
+              >
                 Free PDF Tools That Work Offline: Merge, Split &amp; Compress Without Upload
               </Link>
               .
             </p>
           </section>
 
-          <section id="faqs" className="scroll-mt-24">
-            <h2 className="text-2xl sm:text-3xl font-bold text-theme-heading mb-8">Frequently asked questions</h2>
+          <section
+            id="faqs"
+            className="scroll-mt-24"
+          >
+            <h2 className="text-2xl sm:text-3xl font-bold text-theme-heading mb-8">
+              Frequently asked questions
+            </h2>
             <div className="space-y-4">
               {faqs.map((faq) => (
                 <details
@@ -549,22 +678,38 @@ function BlogPage() {
           <section>
             <h2 className="text-2xl sm:text-3xl font-bold text-theme-heading mb-5">Conclusion</h2>
             <p className="text-theme-body leading-relaxed mb-4">
-              Turning a PDF page into an image should not mean handing the whole document to a server. A browser-based converter does
-              the same job on your own device: pick JPG or PNG, choose a resolution, and download the pages one by one or as a ZIP.
+              Turning a PDF page into an image should not mean handing the whole document to a
+              server. A browser-based converter does the same job on your own device: pick JPG or
+              PNG, choose a resolution, and download the pages one by one or as a ZIP.
             </p>
             <p className="text-theme-body leading-relaxed mb-8">
-              It is free, needs no account, adds no watermark, and works on desktop and mobile. Your file stays yours.
+              It is free, needs no account, adds no watermark, and works on desktop and mobile. Your
+              file stays yours.
             </p>
             <div className="p-6 bg-brand-primary/10 border border-brand-primary/30 rounded-lg text-center">
-              <h2 className="text-lg sm:text-xl font-bold text-theme-heading mb-3">Convert PDF to JPG without uploading it</h2>
+              <h2 className="text-lg sm:text-xl font-bold text-theme-heading mb-3">
+                Convert PDF to JPG without uploading it
+              </h2>
               <p className="text-theme-muted mb-5 text-sm max-w-lg mx-auto leading-relaxed">
                 Drop in a PDF and get JPG or PNG pages in seconds, all inside your browser.
               </p>
               <div className="flex flex-wrap justify-center gap-3">
-                <Link to="/pdf-to-jpg" className={cn(tc.btnPrimary, "inline-flex items-center gap-2 font-semibold px-6 py-3")}>
+                <Link
+                  to="/pdf-to-jpg"
+                  className={cn(
+                    tc.btnPrimary,
+                    "inline-flex items-center gap-2 font-semibold px-6 py-3",
+                  )}
+                >
                   Try PDF to JPG
                 </Link>
-                <Link to="/pdf-tools" className={cn(tc.btnSecondary, "inline-flex items-center gap-2 font-semibold px-6 py-3")}>
+                <Link
+                  to="/pdf-tools"
+                  className={cn(
+                    tc.btnSecondary,
+                    "inline-flex items-center gap-2 font-semibold px-6 py-3",
+                  )}
+                >
                   All PDF tools
                 </Link>
               </div>
@@ -573,7 +718,11 @@ function BlogPage() {
         </article>
 
         <div className="mt-20">
-          <RelatedTools currentToolSlug="pdf-to-jpg" category="PDF" maxTools={6} />
+          <RelatedTools
+            currentToolSlug="pdf-to-jpg"
+            category="PDF"
+            maxTools={6}
+          />
         </div>
       </div>
     </div>

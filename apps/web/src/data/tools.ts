@@ -23,6 +23,7 @@ import {
   IconScissors,
   IconStack2,
   IconBrowser,
+  IconQrcode,
 } from "@tabler/icons-react";
 import type React from "react";
 
@@ -118,11 +119,11 @@ export const toolCategories: Record<ToolCategory, ToolCategoryMeta> = {
     href: "/utility-tools",
     navLabel: "Utility",
     heading: "Utility tools",
-    description: "Word count, diffs, lorem ipsum, bulk rename, and color palettes — all client-side.",
+    description: "QR codes, word count, diffs, lorem ipsum, bulk rename, and color palettes — all client-side.",
     seoTitle: "Utility Tools | Word Counter, Diff, Rename | SnapBit Tools",
     seoDescription:
-      "Free utility tools in your browser. Count words, compare text, generate lorem ipsum, rename files, and build color palettes.",
-    keywords: ["word counter", "diff checker", "lorem ipsum", "bulk rename", "color palette", "online utilities"],
+      "Free utility tools in your browser. Make QR codes, count words, compare text, generate lorem ipsum, rename files, and build color palettes.",
+    keywords: ["qr code generator", "word counter", "diff checker", "lorem ipsum", "bulk rename", "color palette", "online utilities"],
   },
 };
 
@@ -380,6 +381,33 @@ export const tools: ToolDefinition[] = [
     icon: IconFileTypePdf,
     category: "PDF",
     keywords: ["compress pdf", "pdf compressor", "reduce pdf size", "shrink pdf", "pdf optimizer"],
+    isNew: true,
+  },
+  {
+    slug: "qr-code-generator",
+    name: "QR Code Generator",
+    href: "/qr-code-generator",
+    description: "Make QR codes for links, Wi-Fi, contacts, and more. Add a logo and colors, download PNG or SVG. Never expires.",
+    icon: IconQrcode,
+    category: "Utility",
+    keywords: [
+      "qr code",
+      "qr code generator",
+      "qr code maker",
+      "free qr code",
+      "qr code with logo",
+      "custom qr code",
+      "wifi qr code",
+      "vcard qr code",
+      "contact qr code",
+      "url to qr code",
+      "link to qr code",
+      "qr code svg",
+      "qr code png",
+      "static qr code",
+      "qr code no expiry",
+      "barcode",
+    ],
     isNew: true,
   },
   {
