@@ -79,13 +79,13 @@ function MergeArt() {
           <span className="text-[11px] text-theme-muted">report.pdf</span>
         </div>
         <div className="mt-2 text-[13px] font-medium leading-snug text-theme-heading">Q3 Report</div>
-        <div className="mt-2.5 space-y-[7px]">
+        <div className="mt-2.5 space-y-1.75">
           <Bar w={118} />
           <Bar w={96} />
           <Bar w={108} />
         </div>
       </div>
-      <span className="absolute -right-4 bottom-3 rotate-[-3deg] rounded-md bg-theme-heading px-2.5 py-1 text-[11px] font-medium text-theme-page shadow-md">
+      <span className="absolute -right-4 bottom-3 -rotate-3 rounded-md bg-theme-heading px-2.5 py-1 text-[11px] font-medium text-theme-page shadow-md">
         3 files → 1
       </span>
     </div>
@@ -93,23 +93,24 @@ function MergeArt() {
 }
 
 function FormatArt() {
-  const chip = "inline-flex items-center gap-1.5 rounded-full border border-theme-border bg-theme-surface px-3 py-1 text-xs font-medium shadow-sm";
+  const chip = "inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium shadow-sm";
+  const quiet = "border-theme-border bg-theme-surface";
   return (
     <div className="flex flex-col items-center gap-2.5">
       <div className="flex items-center gap-2">
-        <span className={`${chip} text-theme-body`}>
+        <span className={`${chip} ${quiet} text-theme-body`}>
           <span className="size-1.5 rounded-full bg-amber-500" />
           PNG
         </span>
         <IconArrowRight size={14} className="text-theme-subtle" />
-        <span className={`${chip} border-brand-primary/30 bg-brand-primary text-white`}>
+        <span className={`${chip} border-brand-primary bg-brand-primary text-white`}>
           <IconCheck size={12} stroke={3} />
           WebP
         </span>
       </div>
       <div className="flex items-center gap-2">
         {["JPEG", "AVIF", "HEIC"].map((label) => (
-          <span key={label} className={`${chip} text-theme-muted`}>
+          <span key={label} className={`${chip} ${quiet} text-theme-muted`}>
             <span className="text-theme-subtle">#</span>
             {label}
           </span>
@@ -181,7 +182,7 @@ function OcrArt() {
   return (
     <div className="relative">
       <motion.div {...inView} className={`${card} relative w-44 overflow-hidden p-3 text-left`}>
-        <div className="space-y-[7px]">
+        <div className="space-y-1.75">
           <Bar w={72} className="bg-theme-subtle/60" />
           <Bar w={128} />
           <Bar w={104} />
@@ -189,7 +190,7 @@ function OcrArt() {
         <div className="-mx-1 mt-2.5 rounded-sm px-1 py-0.5 ring-1 ring-brand-primary">
           <Bar w={140} className="bg-theme-subtle/70" />
         </div>
-        <div className="mt-2.5 space-y-[7px]">
+        <div className="mt-2.5 space-y-1.75">
           <Bar w={92} />
           <Bar w={116} />
         </div>
@@ -199,7 +200,7 @@ function OcrArt() {
           className="pointer-events-none absolute inset-x-0 top-0 h-px bg-brand-primary shadow-[0_0_8px_var(--brand-primary)]"
         />
       </motion.div>
-      <span className="absolute -right-10 top-[46px] whitespace-nowrap rounded-md bg-theme-heading px-2.5 py-1 text-[11px] font-medium text-theme-page shadow-md">
+      <span className="absolute -right-10 top-11.5 whitespace-nowrap rounded-md bg-theme-heading px-2.5 py-1 text-[11px] font-medium text-theme-page shadow-md">
         Total: $48.20
       </span>
     </div>
@@ -235,7 +236,7 @@ function SheetArt() {
           </div>
         ))}
       </div>
-      <span className="absolute -right-5 -top-3 inline-flex items-center gap-1 rounded-full border border-theme-border bg-theme-surface px-2.5 py-1 text-[11px] font-medium text-theme-body shadow-sm">
+      <span className="absolute -bottom-3 -right-6 inline-flex items-center gap-1 rounded-full border border-theme-border bg-theme-surface px-2.5 py-1 text-[11px] font-medium text-theme-body shadow-sm">
         <IconFileSpreadsheet size={13} className="text-emerald-600 dark:text-emerald-400" />
         CSV → XLSX
       </span>
@@ -344,7 +345,7 @@ export function HeroBento() {
               to={tile.to}
               className="group flex h-full flex-col rounded-2xl bg-theme-surface-muted/70 p-5 no-underline ring-1 ring-transparent transition hover:ring-brand-primary/30"
             >
-              <div aria-hidden="true" className="pointer-events-none flex h-52 select-none items-center justify-center">
+              <div aria-hidden="true" className="pointer-events-none flex h-44 md:h-52 select-none items-center justify-center">
                 {tile.art}
               </div>
               <h3 className="mt-4 text-lg font-medium text-theme-heading">{tile.title}</h3>

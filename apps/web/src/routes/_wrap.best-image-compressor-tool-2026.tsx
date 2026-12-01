@@ -188,14 +188,15 @@ export const Route = createFileRoute("/_wrap/best-image-compressor-tool-2026")({
           "@type": "Organization",
           name: "SnapBit Tools",
           url: SITE,
-          logo: { "@type": "ImageObject", url: `${SITE}/logo512.png` },
+          logo: { "@type": "ImageObject", url: `${SITE}/android-chrome-512x512.png` },
         },
-        image: `${SITE}/og.png`,
+        image: `${SITE}/og.webp`,
         mainEntityOfPage: {
           "@type": "WebPage",
           "@id": `${SITE}/best-image-compressor-tool-2026`,
         },
-        keywords: "best image compressor, TinyPNG alternative, compress images online, client-side compression, snapbittools",
+        keywords:
+          "best image compressor, TinyPNG alternative, compress images online, client-side compression, snapbittools",
         articleSection: "Image Optimization",
         inLanguage: "en-US",
         wordCount: 2200,
@@ -214,7 +215,10 @@ function BlogPage() {
               Image Optimization
             </span>
             <span className="text-theme-body">·</span>
-            <time dateTime={PUBLISHED_DATE} className="text-theme-muted text-xs">
+            <time
+              dateTime={PUBLISHED_DATE}
+              className="text-theme-muted text-xs"
+            >
               June 10, 2026
             </time>
             <span className="text-theme-body">·</span>
@@ -226,12 +230,16 @@ function BlogPage() {
           </h1>
 
           <p className="text-lg text-theme-muted leading-relaxed">
-            Looking for the best free image compressor that won't upload your photos to a stranger's server? We compared{" "}
-            <a href={`${SITE}/image-compressor`} className="text-brand-primary hover:text-brand-hover hover:underline">
+            Looking for the best free image compressor that won't upload your photos to a stranger's
+            server? We compared{" "}
+            <a
+              href={`${SITE}/image-compressor`}
+              className="text-brand-primary hover:text-brand-hover hover:underline"
+            >
               SnapBit Tools
             </a>
-            , TinyPNG, Squoosh, Compressor.io, iLoveIMG, and Kraken.io on privacy, batch support, format coverage, and real-world
-            compression results.
+            , TinyPNG, Squoosh, Compressor.io, iLoveIMG, and Kraken.io on privacy, batch support,
+            format coverage, and real-world compression results.
           </p>
 
           <div className="mt-6 flex items-center gap-3">
@@ -241,7 +249,10 @@ function BlogPage() {
             <div>
               <p className="text-sm font-medium text-theme-heading">Siddhartha Mishra</p>
               <p className="text-xs text-theme-muted">
-                <a href={SITE} className="hover:text-brand-primary transition-colors">
+                <a
+                  href={SITE}
+                  className="hover:text-brand-primary transition-colors"
+                >
                   SnapBit Tools
                 </a>
               </p>
@@ -249,13 +260,24 @@ function BlogPage() {
           </div>
         </header>
 
-        <nav className="mb-14 p-6 bg-theme-surface/50 border border-theme-border rounded-lg" aria-label="Article contents">
-          <h2 className="text-xs font-semibold text-theme-muted uppercase tracking-wider mb-4">Table of Contents</h2>
+        <nav
+          className="mb-14 p-6 bg-theme-surface/50 border border-theme-border rounded-lg"
+          aria-label="Article contents"
+        >
+          <h2 className="text-xs font-semibold text-theme-muted uppercase tracking-wider mb-4">
+            Table of Contents
+          </h2>
           <ol className="space-y-2.5 text-sm">
             {tocItems.map(([href, text]) => (
-              <li key={href} className="flex items-center gap-1.5">
+              <li
+                key={href}
+                className="flex items-center gap-1.5"
+              >
                 <IconChevronRight className="w-3.5 h-3.5 text-theme-body shrink-0" />
-                <a href={href} className="text-brand-primary hover:text-brand-hover hover:underline transition-colors">
+                <a
+                  href={href}
+                  className="text-brand-primary hover:text-brand-hover hover:underline transition-colors"
+                >
                   {text}
                 </a>
               </li>
@@ -264,26 +286,42 @@ function BlogPage() {
         </nav>
 
         <article className="space-y-20">
-          <section id="why-compress" className="scroll-mt-24">
-            <h2 className="text-2xl sm:text-3xl font-bold text-theme-heading mb-5">Why Image Compression Still Matters in 2026</h2>
+          <section
+            id="why-compress"
+            className="scroll-mt-24"
+          >
+            <h2 className="text-2xl sm:text-3xl font-bold text-theme-heading mb-5">
+              Why Image Compression Still Matters in 2026
+            </h2>
             <p className="text-theme-body leading-relaxed mb-4">
-              Images remain the heaviest assets on most websites — often 50–70% of total page weight. Every kilobyte you shave off improves
-              Core Web Vitals, SEO rankings, mobile data usage, and conversion rates. The right{" "}
-              <strong className="text-theme-heading">online image compressor</strong> should be fast, free, and safe enough for client
-              deliverables.
+              Images remain the heaviest assets on most websites — often 50–70% of total page
+              weight. Every kilobyte you shave off improves Core Web Vitals, SEO rankings, mobile
+              data usage, and conversion rates. The right{" "}
+              <strong className="text-theme-heading">online image compressor</strong> should be
+              fast, free, and safe enough for client deliverables.
             </p>
             <p className="text-theme-body leading-relaxed">
-              In 2026, the dividing line is clear: <strong className="text-theme-heading">client-side compressors</strong> (like{" "}
-              <Link to="/image-compressor" className="text-brand-primary hover:text-brand-hover hover:underline">
+              In 2026, the dividing line is clear:{" "}
+              <strong className="text-theme-heading">client-side compressors</strong> (like{" "}
+              <Link
+                to="/image-compressor"
+                className="text-brand-primary hover:text-brand-hover hover:underline"
+              >
                 snapbittools.com/image-compressor
               </Link>
-              ) process files in your browser, while legacy tools upload to remote servers. For photographers, agencies, and developers
-              handling NDA assets, that difference is non-negotiable.
+              ) process files in your browser, while legacy tools upload to remote servers. For
+              photographers, agencies, and developers handling NDA assets, that difference is
+              non-negotiable.
             </p>
           </section>
 
-          <section id="what-to-look-for" className="scroll-mt-24">
-            <h2 className="text-2xl sm:text-3xl font-bold text-theme-heading mb-5">What to Look For in an Image Compressor</h2>
+          <section
+            id="what-to-look-for"
+            className="scroll-mt-24"
+          >
+            <h2 className="text-2xl sm:text-3xl font-bold text-theme-heading mb-5">
+              What to Look For in an Image Compressor
+            </h2>
             <div className="grid sm:grid-cols-2 gap-4">
               {[
                 {
@@ -303,7 +341,10 @@ function BlogPage() {
                   desc: "A visible quality slider lets you hit target file sizes (e.g. 100 KB) without guesswork.",
                 },
               ].map(({ title, desc }) => (
-                <div key={title} className="p-5 bg-theme-surface border border-theme-border rounded-lg">
+                <div
+                  key={title}
+                  className="p-5 bg-theme-surface border border-theme-border rounded-lg"
+                >
                   <h3 className="font-semibold text-theme-heading mb-2">{title}</h3>
                   <p className="text-sm text-theme-muted leading-relaxed">{desc}</p>
                 </div>
@@ -311,19 +352,35 @@ function BlogPage() {
             </div>
           </section>
 
-          <section id="comparison" className="scroll-mt-24">
-            <h2 className="text-2xl sm:text-3xl font-bold text-theme-heading mb-5">Best Image Compressor Tools Compared</h2>
+          <section
+            id="comparison"
+            className="scroll-mt-24"
+          >
+            <h2 className="text-2xl sm:text-3xl font-bold text-theme-heading mb-5">
+              Best Image Compressor Tools Compared
+            </h2>
             <p className="text-theme-body leading-relaxed mb-6">
-              Side-by-side comparison of the most searched <strong className="text-theme-heading">free image compressor</strong> options in
-              2026:
+              Side-by-side comparison of the most searched{" "}
+              <strong className="text-theme-heading">free image compressor</strong> options in 2026:
             </p>
 
             <div className="overflow-x-auto rounded-lg border border-theme-border">
               <table className="w-full text-sm min-w-[720px]">
                 <thead className="bg-theme-surface">
                   <tr className="border-b border-theme-border">
-                    {["Tool", "Privacy", "Upload?", "Batch", "Free limits", "Formats", "Best for"].map((h) => (
-                      <th key={h} className="text-left py-3 px-3 text-theme-muted font-medium text-xs uppercase tracking-wide">
+                    {[
+                      "Tool",
+                      "Privacy",
+                      "Upload?",
+                      "Batch",
+                      "Free limits",
+                      "Formats",
+                      "Best for",
+                    ].map((h) => (
+                      <th
+                        key={h}
+                        className="text-left py-3 px-3 text-theme-muted font-medium text-xs uppercase tracking-wide"
+                      >
                         {h}
                       </th>
                     ))}
@@ -333,11 +390,23 @@ function BlogPage() {
                   {competitorRows.map((row) => (
                     <tr
                       key={row.tool}
-                      className={cn("hover:bg-theme-surface-muted/20 transition-colors", row.highlight && "bg-brand-primary/5")}
+                      className={cn(
+                        "hover:bg-theme-surface-muted/20 transition-colors",
+                        row.highlight && "bg-brand-primary/5",
+                      )}
                     >
-                      <td className={cn("py-3 px-3 font-medium text-xs", row.highlight ? "text-brand-primary" : "text-theme-heading")}>
+                      <td
+                        className={cn(
+                          "py-3 px-3 font-medium text-xs",
+                          row.highlight ? "text-brand-primary" : "text-theme-heading",
+                        )}
+                      >
                         {row.tool}
-                        {row.highlight && <span className="ml-1.5 text-[10px] uppercase tracking-wide text-brand-primary">★ Pick</span>}
+                        {row.highlight && (
+                          <span className="ml-1.5 text-[10px] uppercase tracking-wide text-brand-primary">
+                            ★ Pick
+                          </span>
+                        )}
                       </td>
                       <td className="py-3 px-3 text-theme-body text-xs">{row.privacy}</td>
                       <td className="py-3 px-3 text-theme-muted text-xs">{row.upload}</td>
@@ -351,23 +420,34 @@ function BlogPage() {
               </table>
             </div>
             <p className="text-xs text-theme-muted mt-3">
-              * Competitor limits based on publicly listed free tiers as of June 2026. Verify on each provider's site for current quotas.
+              * Competitor limits based on publicly listed free tiers as of June 2026. Verify on
+              each provider's site for current quotas.
             </p>
           </section>
 
-          <section id="snapbit-review" className="scroll-mt-24">
-            <h2 className="text-2xl sm:text-3xl font-bold text-theme-heading mb-5">Why We Recommend SnapBit Tools</h2>
+          <section
+            id="snapbit-review"
+            className="scroll-mt-24"
+          >
+            <h2 className="text-2xl sm:text-3xl font-bold text-theme-heading mb-5">
+              Why We Recommend SnapBit Tools
+            </h2>
             <p className="text-theme-body leading-relaxed mb-6">
               Among every tool we tested,{" "}
-              <a href={`${SITE}/image-compressor`} className="text-brand-primary hover:text-brand-hover hover:underline font-medium">
+              <a
+                href={`${SITE}/image-compressor`}
+                className="text-brand-primary hover:text-brand-hover hover:underline font-medium"
+              >
                 SnapBit Tools Image Compressor
               </a>{" "}
-              is the only one that combines unlimited free batch compression, WebP/AVIF support, ZIP export, and true zero-upload privacy in
-              a single interface.
+              is the only one that combines unlimited free batch compression, WebP/AVIF support, ZIP
+              export, and true zero-upload privacy in a single interface.
             </p>
 
             <div className={cn(tc.diffAdded, "p-6 border border-theme-border rounded-lg mb-6")}>
-              <h3 className="font-semibold text-[var(--theme-diff-added-text)] mb-4">SnapBit Tools advantages</h3>
+              <h3 className="font-semibold text-[var(--theme-diff-added-text)] mb-4">
+                SnapBit Tools advantages
+              </h3>
               <ul className="space-y-2.5 text-sm text-theme-body">
                 {[
                   "100% browser-based — files never touch snapbittools.com servers",
@@ -376,7 +456,10 @@ function BlogPage() {
                   "Open source and free forever at snapbittools.com",
                   "Pairs with format converters and other dev tools in one suite",
                 ].map((item) => (
-                  <li key={item} className="flex items-start gap-2">
+                  <li
+                    key={item}
+                    className="flex items-start gap-2"
+                  >
                     <span className="text-[var(--theme-diff-added-text)] shrink-0">✓</span>
                     <span>{item}</span>
                   </li>
@@ -385,14 +468,20 @@ function BlogPage() {
             </div>
 
             <p className="text-theme-body leading-relaxed">
-              <strong className="text-theme-heading">When to use a competitor instead:</strong> Squoosh is excellent if you need deep codec
-              experimentation on a single file. TinyPNG is fine for a quick one-off PNG if you don't mind uploading. Kraken.io fits teams
+              <strong className="text-theme-heading">When to use a competitor instead:</strong>{" "}
+              Squoosh is excellent if you need deep codec experimentation on a single file. TinyPNG
+              is fine for a quick one-off PNG if you don't mind uploading. Kraken.io fits teams
               already on their WordPress plugin or API.
             </p>
           </section>
 
-          <section id="how-to-use" className="scroll-mt-24">
-            <h2 className="text-2xl sm:text-3xl font-bold text-theme-heading mb-5">How to Compress Images with SnapBit Tools</h2>
+          <section
+            id="how-to-use"
+            className="scroll-mt-24"
+          >
+            <h2 className="text-2xl sm:text-3xl font-bold text-theme-heading mb-5">
+              How to Compress Images with SnapBit Tools
+            </h2>
             <div className="space-y-4 mb-8">
               {steps.map(({ step, title, desc }) => (
                 <div
@@ -409,24 +498,41 @@ function BlogPage() {
                 </div>
               ))}
             </div>
-            <Link to="/image-compressor" className={cn(tc.btnPrimary, "inline-flex items-center gap-2 font-semibold px-6 py-3 group")}>
+            <Link
+              to="/image-compressor"
+              className={cn(
+                tc.btnPrimary,
+                "inline-flex items-center gap-2 font-semibold px-6 py-3 group",
+              )}
+            >
               Try SnapBit Image Compressor — Free
               <IconChevronRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
             </Link>
             <p className="text-sm text-theme-muted mt-6">
               Related:{" "}
-              <Link to="/reduce-your-image-size-for-free" className="text-brand-primary hover:text-brand-hover hover:underline">
+              <Link
+                to="/reduce-your-image-size-for-free"
+                className="text-brand-primary hover:text-brand-hover hover:underline"
+              >
                 Why image compression matters for SEO
               </Link>
               {" · "}
-              <Link to="/best-image-converter-tool-2026" className="text-brand-primary hover:text-brand-hover hover:underline">
+              <Link
+                to="/best-image-converter-tool-2026"
+                className="text-brand-primary hover:text-brand-hover hover:underline"
+              >
                 Best image converter tool 2026
               </Link>
             </p>
           </section>
 
-          <section id="faqs" className="scroll-mt-24">
-            <h2 className="text-2xl sm:text-3xl font-bold text-theme-heading mb-8">Frequently Asked Questions</h2>
+          <section
+            id="faqs"
+            className="scroll-mt-24"
+          >
+            <h2 className="text-2xl sm:text-3xl font-bold text-theme-heading mb-8">
+              Frequently Asked Questions
+            </h2>
             <div className="space-y-4">
               {faqs.map((faq, index) => (
                 <details
@@ -445,15 +551,26 @@ function BlogPage() {
 
           <section>
             <div className="p-6 bg-brand-primary/10 border border-brand-primary/30 rounded-lg text-center">
-              <h2 className="text-lg font-bold text-theme-heading mb-3">Compress Images Free — No Upload</h2>
+              <h2 className="text-lg font-bold text-theme-heading mb-3">
+                Compress Images Free — No Upload
+              </h2>
               <p className="text-theme-muted mb-5 text-sm max-w-md mx-auto">
                 Join thousands of developers and designers using{" "}
-                <a href={SITE} className="text-brand-primary hover:underline">
+                <a
+                  href={SITE}
+                  className="text-brand-primary hover:underline"
+                >
                   snapbittools.com
                 </a>{" "}
                 for private, unlimited image compression.
               </p>
-              <Link to="/image-compressor" className={cn(tc.btnPrimary, "inline-flex items-center gap-2 font-semibold px-8 py-3 group")}>
+              <Link
+                to="/image-compressor"
+                className={cn(
+                  tc.btnPrimary,
+                  "inline-flex items-center gap-2 font-semibold px-8 py-3 group",
+                )}
+              >
                 Open Image Compressor
                 <IconChevronRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
               </Link>
@@ -462,7 +579,11 @@ function BlogPage() {
         </article>
 
         <div className="mt-20">
-          <RelatedTools currentToolSlug="image-compressor" category="Images" maxTools={4} />
+          <RelatedTools
+            currentToolSlug="image-compressor"
+            category="Images"
+            maxTools={4}
+          />
         </div>
       </div>
     </div>

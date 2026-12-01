@@ -262,6 +262,37 @@ Whether you're a developer optimizing front-end assets, a content creator prepar
     ],
   },
 
+  "qr-code-generator": {
+    slug: "qr-code-generator",
+    title: "Free QR Code Generator - Links, Wi-Fi, Contacts, With Your Logo",
+    intro: `Create a QR code in seconds for a website link, Wi-Fi network, contact card, email, phone number, SMS, or plain text. Pick your colors, choose square, rounded, or dot styles, add your logo, and download a sharp PNG or a print-ready SVG. There is no sign-up, no watermark, and no scan limit, and your content is never uploaded.
+
+Many "free" QR code sites create dynamic codes that send every scan through their servers. They work during a trial, then stop working when you don't subscribe, which is a problem when the code is already printed on menus, flyers, or packaging. SnapBit makes static QR codes instead. Your link or text is stored in the code itself, so it works for as long as the content it points to exists.
+
+Styled QR codes can be hard to scan, so the generator checks every code before you download it. It decodes the image in your browser and confirms it reads back exactly what you entered. It also warns you about low contrast, inverted colors, and codes that are too dense. When you add a logo, error correction switches to the highest level automatically, and the dots behind the logo are cleared so the logo stays readable.
+
+The Wi-Fi option is handy for cafes, offices, Airbnbs, and home guests: visitors point their camera at the code and join without typing the password. The contact option creates a vCard that phones save straight to the address book, which works well on business cards and name badges.
+
+Download SVG for anything printed, since it stays sharp at any size, and PNG for websites, slides, and documents. Before printing many copies, scan the code with a phone or two.`,
+    benefits: [
+      "Static QR codes that never expire, with no sign-up or watermark",
+      "Links, plain text, Wi-Fi, email, phone, SMS, and vCard contacts",
+      "Custom colors, dot styles, and corner shapes",
+      "Add your logo, with error correction set to H automatically",
+      "Every code is decoded in your browser to confirm it scans",
+      "Download PNG up to 2048px or a vector SVG for print",
+      "Runs in your browser: Wi-Fi passwords and contacts stay private",
+    ],
+    useCases: [
+      "Putting a menu or website link on table cards and flyers",
+      "Sharing Wi-Fi with guests without reading out the password",
+      "Adding a contact QR code to business cards and name badges",
+      "Linking packaging, posters, or event signs to a landing page",
+      "Adding a branded QR code with a logo to slides and documents",
+      "Replacing a dynamic QR code that stopped working after a free trial",
+    ],
+  },
+
   "favicon-generator": {
     slug: "favicon-generator",
     title: "Free Favicon Generator - Create favicon.ico, Apple & PWA Icons",

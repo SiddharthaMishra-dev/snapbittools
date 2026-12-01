@@ -299,25 +299,35 @@ export const Route = createFileRoute("/_wrap/how-ocr-works-in-the-browser")({
           "@type": "Organization",
           name: "SnapBit Tools",
           url: SITE,
-          logo: { "@type": "ImageObject", url: `${SITE}/logo512.png` },
+          logo: { "@type": "ImageObject", url: `${SITE}/android-chrome-512x512.png` },
         },
-        image: `${SITE}/og.png`,
+        image: `${SITE}/og.webp`,
         mainEntityOfPage: {
           "@type": "WebPage",
           "@id": `${SITE}${PATH}`,
         },
-        keywords: "how ocr works, ocr in browser, frontend ocr, ocr javascript, client side ocr, webassembly ocr",
+        keywords:
+          "how ocr works, ocr in browser, frontend ocr, ocr javascript, client side ocr, webassembly ocr",
         articleSection: "Developer Guides",
         proficiencyLevel: "Beginner",
         inLanguage: "en-US",
         about: {
           "@type": "Thing",
           name: "Optical character recognition",
-          description: "Running OCR in the web browser with WebAssembly, Web Workers, and on-device AI models",
+          description:
+            "Running OCR in the web browser with WebAssembly, Web Workers, and on-device AI models",
         },
         mentions: [
-          { "@type": "SoftwareApplication", name: "Tesseract.js", applicationCategory: "DeveloperApplication" },
-          { "@type": "SoftwareApplication", name: "ONNX Runtime Web", applicationCategory: "DeveloperApplication" },
+          {
+            "@type": "SoftwareApplication",
+            name: "Tesseract.js",
+            applicationCategory: "DeveloperApplication",
+          },
+          {
+            "@type": "SoftwareApplication",
+            name: "ONNX Runtime Web",
+            applicationCategory: "DeveloperApplication",
+          },
           {
             "@type": "SoftwareApplication",
             name: "SnapBit Image to Text (OCR)",
@@ -356,7 +366,10 @@ function CardGrid({ items }: { items: { title: string; desc: string }[] }) {
   return (
     <div className="grid sm:grid-cols-2 gap-4">
       {items.map(({ title, desc }) => (
-        <div key={title} className="p-5 bg-theme-surface border border-theme-border rounded-lg">
+        <div
+          key={title}
+          className="p-5 bg-theme-surface border border-theme-border rounded-lg"
+        >
           <h3 className="font-semibold text-theme-heading mb-2">{title}</h3>
           <p className="text-sm text-theme-muted leading-relaxed">{desc}</p>
         </div>
@@ -369,7 +382,10 @@ function CardList({ items }: { items: { title: string; desc: string }[] }) {
   return (
     <div className="space-y-3">
       {items.map(({ title, desc }) => (
-        <div key={title} className="p-5 border border-theme-border rounded-lg bg-theme-surface">
+        <div
+          key={title}
+          className="p-5 border border-theme-border rounded-lg bg-theme-surface"
+        >
           <h3 className="font-semibold text-theme-heading text-sm mb-1.5">{title}</h3>
           <p className="text-sm text-theme-muted leading-relaxed">{desc}</p>
         </div>
@@ -388,7 +404,10 @@ function BlogPage() {
               Developer Guides
             </span>
             <span className="text-theme-body">·</span>
-            <time dateTime={PUBLISHED_DATE} className="text-theme-muted text-xs">
+            <time
+              dateTime={PUBLISHED_DATE}
+              className="text-theme-muted text-xs"
+            >
               November 27, 2026
             </time>
             <span className="text-theme-body">·</span>
@@ -400,10 +419,13 @@ function BlogPage() {
           </h1>
 
           <p className="text-lg text-theme-muted leading-relaxed">
-            You paste a screenshot, and a second later the text is ready to copy. No upload bar, no server, no account. This guide
-            explains <strong className="text-theme-heading font-medium">how OCR works in the frontend</strong>: what happens to the
-            image, which browser features make it possible, and how to build or choose a private OCR tool that runs on the user’s own
-            device.
+            You paste a screenshot, and a second later the text is ready to copy. No upload bar, no
+            server, no account. This guide explains{" "}
+            <strong className="text-theme-heading font-medium">
+              how OCR works in the frontend
+            </strong>
+            : what happens to the image, which browser features make it possible, and how to build
+            or choose a private OCR tool that runs on the user’s own device.
           </p>
 
           <div className="mt-6 flex items-center gap-3">
@@ -413,7 +435,10 @@ function BlogPage() {
             <div>
               <p className="text-sm font-medium text-theme-heading">Siddhartha Mishra</p>
               <p className="text-xs text-theme-muted">
-                <a href={SITE} className="hover:text-brand-primary transition-colors">
+                <a
+                  href={SITE}
+                  className="hover:text-brand-primary transition-colors"
+                >
                   SnapBit Tools
                 </a>
               </p>
@@ -423,22 +448,39 @@ function BlogPage() {
 
         <div className="mb-10 p-5 bg-brand-primary/10 border border-brand-primary/30 rounded-lg flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <p className="text-sm text-theme-body leading-relaxed">
-            Just need the text? Drop or paste an image into the free OCR tool. It runs in your browser, and the image never leaves your
-            device.
+            Just need the text? Drop or paste an image into the free OCR tool. It runs in your
+            browser, and the image never leaves your device.
           </p>
-          <Link to="/image-to-text" className={cn(tc.btnPrimary, "inline-flex items-center gap-2 font-semibold px-4 py-2.5 shrink-0")}>
+          <Link
+            to="/image-to-text"
+            className={cn(
+              tc.btnPrimary,
+              "inline-flex items-center gap-2 font-semibold px-4 py-2.5 shrink-0",
+            )}
+          >
             Extract text from image
             <IconChevronRight className="w-4 h-4" />
           </Link>
         </div>
 
-        <nav className="mb-14 p-6 bg-theme-surface/50 border border-theme-border rounded-lg" aria-label="Article contents">
-          <h2 className="text-xs font-semibold text-theme-muted uppercase tracking-wider mb-4">Table of Contents</h2>
+        <nav
+          className="mb-14 p-6 bg-theme-surface/50 border border-theme-border rounded-lg"
+          aria-label="Article contents"
+        >
+          <h2 className="text-xs font-semibold text-theme-muted uppercase tracking-wider mb-4">
+            Table of Contents
+          </h2>
           <ol className="space-y-2.5 text-sm">
             {tocItems.map(([href, text]) => (
-              <li key={href} className="flex items-center gap-1.5">
+              <li
+                key={href}
+                className="flex items-center gap-1.5"
+              >
                 <IconChevronRight className="w-3.5 h-3.5 text-theme-body shrink-0" />
-                <a href={href} className="text-brand-primary hover:text-brand-hover hover:underline transition-colors">
+                <a
+                  href={href}
+                  className="text-brand-primary hover:text-brand-hover hover:underline transition-colors"
+                >
                   {text}
                 </a>
               </li>
@@ -447,36 +489,51 @@ function BlogPage() {
         </nav>
 
         <article className="space-y-20">
-          <section id="what-is-ocr" className="scroll-mt-24">
+          <section
+            id="what-is-ocr"
+            className="scroll-mt-24"
+          >
             <h2 className="text-2xl sm:text-3xl font-bold text-theme-heading mb-5">What is OCR?</h2>
             <p className="text-theme-body leading-relaxed mb-4">
-              OCR, or optical character recognition, turns a picture of text into real text you can select, search, and edit. To a
-              computer, a screenshot of an error message is just a grid of coloured pixels. OCR finds the shapes in that grid that are
-              letters and works out which letters they are.
+              OCR, or optical character recognition, turns a picture of text into real text you can
+              select, search, and edit. To a computer, a screenshot of an error message is just a
+              grid of coloured pixels. OCR finds the shapes in that grid that are letters and works
+              out which letters they are.
             </p>
             <p className="text-theme-body leading-relaxed mb-4">
-              Early OCR matched each character against stored templates. It worked on clean typewritten pages and fell apart on
-              anything else. Modern OCR uses neural networks trained on millions of text images. They read whole lines at once, cope
-              with many fonts, and give a confidence score for what they read.
+              Early OCR matched each character against stored templates. It worked on clean
+              typewritten pages and fell apart on anything else. Modern OCR uses neural networks
+              trained on millions of text images. They read whole lines at once, cope with many
+              fonts, and give a confidence score for what they read.
             </p>
             <p className="text-theme-body leading-relaxed">
-              Those networks used to need a server. Today a compact model fits in a download of a few to a few dozen megabytes and runs
-              in an ordinary browser tab. That shift is what makes private, frontend OCR practical.
+              Those networks used to need a server. Today a compact model fits in a download of a
+              few to a few dozen megabytes and runs in an ordinary browser tab. That shift is what
+              makes private, frontend OCR practical.
             </p>
           </section>
 
-          <section id="server-vs-frontend" className="scroll-mt-24">
-            <h2 className="text-2xl sm:text-3xl font-bold text-theme-heading mb-5">Server-side OCR vs frontend OCR</h2>
+          <section
+            id="server-vs-frontend"
+            className="scroll-mt-24"
+          >
+            <h2 className="text-2xl sm:text-3xl font-bold text-theme-heading mb-5">
+              Server-side OCR vs frontend OCR
+            </h2>
             <p className="text-theme-body leading-relaxed mb-6">
-              Most online OCR sites upload your image to their servers. Frontend OCR (also called client-side or in-browser OCR) sends
-              the model to you instead. The difference matters most for receipts, IDs, contracts, and internal screenshots.
+              Most online OCR sites upload your image to their servers. Frontend OCR (also called
+              client-side or in-browser OCR) sends the model to you instead. The difference matters
+              most for receipts, IDs, contracts, and internal screenshots.
             </p>
             <div className="overflow-x-auto rounded-lg border border-theme-border mb-6">
               <table className="w-full text-sm min-w-[560px]">
                 <thead className="bg-theme-surface">
                   <tr className="border-b border-theme-border">
                     {["", "Server-side OCR", "Frontend OCR"].map((heading) => (
-                      <th key={heading} className="text-left py-3 px-3 text-theme-muted font-medium text-xs uppercase tracking-wide">
+                      <th
+                        key={heading}
+                        className="text-left py-3 px-3 text-theme-muted font-medium text-xs uppercase tracking-wide"
+                      >
                         {heading}
                       </th>
                     ))}
@@ -494,185 +551,272 @@ function BlogPage() {
               </table>
             </div>
             <p className="text-theme-body leading-relaxed">
-              A simple way to tell which kind of tool you are using: open your browser’s network tab and run a scan. A frontend OCR tool
-              downloads its model once and then makes no request carrying your image.
+              A simple way to tell which kind of tool you are using: open your browser’s network tab
+              and run a scan. A frontend OCR tool downloads its model once and then makes no request
+              carrying your image.
             </p>
           </section>
 
-          <section id="pipeline" className="scroll-mt-24">
-            <h2 className="text-2xl sm:text-3xl font-bold text-theme-heading mb-5">The browser OCR pipeline, step by step</h2>
+          <section
+            id="pipeline"
+            className="scroll-mt-24"
+          >
+            <h2 className="text-2xl sm:text-3xl font-bold text-theme-heading mb-5">
+              The browser OCR pipeline, step by step
+            </h2>
             <p className="text-theme-body leading-relaxed mb-8">
-              Whatever library you use, OCR in the browser follows the same six stages. Here is what happens between dropping an image
-              and copying its text.
+              Whatever library you use, OCR in the browser follows the same six stages. Here is what
+              happens between dropping an image and copying its text.
             </p>
             <div className="mb-8">
               <StepList items={pipeline} />
             </div>
 
-            <h3 className="text-xl font-semibold text-theme-heading mb-3">Moving the work off the main thread</h3>
+            <h3 className="text-xl font-semibold text-theme-heading mb-3">
+              Moving the work off the main thread
+            </h3>
             <p className="text-theme-body leading-relaxed mb-4">
-              The page hands the file to a Web Worker and waits for a message back. The main thread stays free to show progress and
-              respond to clicks.
+              The page hands the file to a Web Worker and waits for a message back. The main thread
+              stays free to show progress and respond to clicks.
             </p>
             <pre className="mb-8">
               <code className={codeClass}>{workerSnippet}</code>
             </pre>
 
-            <h3 className="text-xl font-semibold text-theme-heading mb-3">Decoding and preprocessing in the worker</h3>
+            <h3 className="text-xl font-semibold text-theme-heading mb-3">
+              Decoding and preprocessing in the worker
+            </h3>
             <p className="text-theme-body leading-relaxed mb-4">
-              Inside the worker, the image is decoded, scaled to fit the model’s memory budget, and read back as raw pixels. Filling the
-              canvas with white first matters more than it looks: transparent pixels otherwise read as black, which hides dark text on
+              Inside the worker, the image is decoded, scaled to fit the model’s memory budget, and
+              read back as raw pixels. Filling the canvas with white first matters more than it
+              looks: transparent pixels otherwise read as black, which hides dark text on
               transparent PNGs.
             </p>
             <pre className="mb-6">
               <code className={codeClass}>{decodeSnippet}</code>
             </pre>
             <p className="text-theme-body leading-relaxed">
-              <code className="text-sm">getImageData()</code> returns RGBA, four bytes per pixel. Many models want RGB, so the alpha byte
-              is dropped before the pixels are copied into WebAssembly memory and the model is called.
+              <code className="text-sm">getImageData()</code> returns RGBA, four bytes per pixel.
+              Many models want RGB, so the alpha byte is dropped before the pixels are copied into
+              WebAssembly memory and the model is called.
             </p>
           </section>
 
-          <section id="building-blocks" className="scroll-mt-24">
-            <h2 className="text-2xl sm:text-3xl font-bold text-theme-heading mb-5">The browser technologies that make it possible</h2>
+          <section
+            id="building-blocks"
+            className="scroll-mt-24"
+          >
+            <h2 className="text-2xl sm:text-3xl font-bold text-theme-heading mb-5">
+              The browser technologies that make it possible
+            </h2>
             <p className="text-theme-body leading-relaxed mb-6">
-              No single API does OCR. A handful of standard web features, used together, turn a browser tab into a capable recognition
-              engine.
+              No single API does OCR. A handful of standard web features, used together, turn a
+              browser tab into a capable recognition engine.
             </p>
             <div className="mb-8">
               <CardGrid items={buildingBlocks} />
             </div>
-            <h3 className="text-xl font-semibold text-theme-heading mb-3">Caching and verifying the model</h3>
+            <h3 className="text-xl font-semibold text-theme-heading mb-3">
+              Caching and verifying the model
+            </h3>
             <p className="text-theme-body leading-relaxed mb-4">
-              The model is the biggest download, so fetch it once, keep it in the Cache API, and check its hash before use.
+              The model is the biggest download, so fetch it once, keep it in the Cache API, and
+              check its hash before use.
             </p>
             <pre className="mb-4">
               <code className={codeClass}>{cacheSnippet}</code>
             </pre>
             <p className="text-theme-body leading-relaxed">
-              Pin the model URL to a fixed version so the hash always matches, and fall back to a plain download when storage is blocked,
-              as it can be in private browsing.
+              Pin the model URL to a fixed version so the hash always matches, and fall back to a
+              plain download when storage is blocked, as it can be in private browsing.
             </p>
           </section>
 
-          <section id="approaches" className="scroll-mt-24">
-            <h2 className="text-2xl sm:text-3xl font-bold text-theme-heading mb-5">Ways to add OCR to a frontend app</h2>
+          <section
+            id="approaches"
+            className="scroll-mt-24"
+          >
+            <h2 className="text-2xl sm:text-3xl font-bold text-theme-heading mb-5">
+              Ways to add OCR to a frontend app
+            </h2>
             <p className="text-theme-body leading-relaxed mb-6">
-              There are four realistic routes in 2026. The right one depends on which languages you need, what your images look like,
-              and how much of the pipeline you want to own.
+              There are four realistic routes in 2026. The right one depends on which languages you
+              need, what your images look like, and how much of the pipeline you want to own.
             </p>
             <CardList items={approaches} />
           </section>
 
-          <section id="snapbit-example" className="scroll-mt-24">
+          <section
+            id="snapbit-example"
+            className="scroll-mt-24"
+          >
             <h2 className="text-2xl sm:text-3xl font-bold text-theme-heading mb-5">
               A real example: how SnapBit’s Image to Text works
             </h2>
             <p className="text-theme-body leading-relaxed mb-4">
               The{" "}
-              <Link to="/image-to-text" className={linkClass}>
+              <Link
+                to="/image-to-text"
+                className={linkClass}
+              >
                 SnapBit Image to Text (OCR) tool
               </Link>{" "}
               follows exactly the pipeline above. Here is what it does, in order:
             </p>
             <ul className="space-y-2.5 text-theme-body leading-relaxed list-disc pl-5 mb-6">
               <li>
-                A dedicated Web Worker starts the <strong className="text-theme-heading font-medium">Cactus WebAssembly engine</strong>,
-                served from the same site.
+                A dedicated Web Worker starts the{" "}
+                <strong className="text-theme-heading font-medium">
+                  Cactus WebAssembly engine
+                </strong>
+                , served from the same site.
               </li>
               <li>
-                It downloads the <strong className="text-theme-heading font-medium">Mirage</strong> model (about 21 MB) from Hugging Face
-                at a pinned version, checks its SHA-256 hash, and stores it in the Cache API for next time.
+                It downloads the <strong className="text-theme-heading font-medium">Mirage</strong>{" "}
+                model (about 21 MB) from Hugging Face at a pinned version, checks its SHA-256 hash,
+                and stores it in the Cache API for next time.
               </li>
               <li>
-                Your image is decoded with EXIF rotation applied, scaled so its longest side is at most 2560 pixels, placed on white,
-                and converted to RGB.
+                Your image is decoded with EXIF rotation applied, scaled so its longest side is at
+                most 2560 pixels, placed on white, and converted to RGB.
               </li>
               <li>
-                Mirage returns each text line with a bounding box and confidence score. The page draws the boxes over your image and
-                gives you editable text in reading order.
+                Mirage returns each text line with a bounding box and confidence score. The page
+                draws the boxes over your image and gives you editable text in reading order.
               </li>
               <li>
-                Requests run one at a time in the worker. If the engine runs out of memory, it is restarted fresh for the next image.
+                Requests run one at a time in the worker. If the engine runs out of memory, it is
+                restarted fresh for the next image.
               </li>
             </ul>
             <p className="text-theme-body leading-relaxed mb-6">
-              The same model also describes scenes and detects objects, so the tool can draft alt text or sort images by type without a
-              second download. The only network request is the model itself. Your image is never sent anywhere.
+              The same model also describes scenes and detects objects, so the tool can draft alt
+              text or sort images by type without a second download. The only network request is the
+              model itself. Your image is never sent anywhere.
             </p>
-            <Link to="/image-to-text" className={cn(tc.btnPrimary, "inline-flex items-center gap-2 font-semibold px-6 py-3 group")}>
+            <Link
+              to="/image-to-text"
+              className={cn(
+                tc.btnPrimary,
+                "inline-flex items-center gap-2 font-semibold px-6 py-3 group",
+              )}
+            >
               Try Image to Text
               <IconChevronRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
             </Link>
           </section>
 
-          <section id="accuracy" className="scroll-mt-24">
-            <h2 className="text-2xl sm:text-3xl font-bold text-theme-heading mb-5">How to get more accurate results</h2>
+          <section
+            id="accuracy"
+            className="scroll-mt-24"
+          >
+            <h2 className="text-2xl sm:text-3xl font-bold text-theme-heading mb-5">
+              How to get more accurate results
+            </h2>
             <p className="text-theme-body leading-relaxed mb-6">
-              Most OCR errors come from the input, not the model. A few minutes of preparation fixes most of them.
+              Most OCR errors come from the input, not the model. A few minutes of preparation fixes
+              most of them.
             </p>
             <div className="mb-6">
               <CardGrid items={accuracyTips} />
             </div>
             <p className="text-theme-body leading-relaxed">
               Use the{" "}
-              <Link to="/image-cropper" className={linkClass}>
+              <Link
+                to="/image-cropper"
+                className={linkClass}
+              >
                 Image Cropper
               </Link>{" "}
               to trim and straighten, and{" "}
-              <Link to="/heic-to-jpg" className={linkClass}>
+              <Link
+                to="/heic-to-jpg"
+                className={linkClass}
+              >
                 HEIC to JPG
               </Link>{" "}
-              for iPhone photos. Both run in the browser too, so the whole workflow stays on your device.
+              for iPhone photos. Both run in the browser too, so the whole workflow stays on your
+              device.
             </p>
           </section>
 
-          <section id="limitations" className="scroll-mt-24">
-            <h2 className="text-2xl sm:text-3xl font-bold text-theme-heading mb-5">Limitations of OCR in the browser</h2>
+          <section
+            id="limitations"
+            className="scroll-mt-24"
+          >
+            <h2 className="text-2xl sm:text-3xl font-bold text-theme-heading mb-5">
+              Limitations of OCR in the browser
+            </h2>
             <p className="text-theme-body leading-relaxed mb-6">
               Running on the user’s device is the point, but it comes with honest trade-offs.
             </p>
             <CardList items={limitations} />
           </section>
 
-          <section id="related-tools" className="scroll-mt-24">
-            <h2 className="text-2xl sm:text-3xl font-bold text-theme-heading mb-5">Related free tools</h2>
+          <section
+            id="related-tools"
+            className="scroll-mt-24"
+          >
+            <h2 className="text-2xl sm:text-3xl font-bold text-theme-heading mb-5">
+              Related free tools
+            </h2>
             <p className="text-theme-body leading-relaxed mb-6">
-              OCR is often one step in a bigger job. These tools work the same way: in the browser, free, with no upload.
+              OCR is often one step in a bigger job. These tools work the same way: in the browser,
+              free, with no upload.
             </p>
             <ul className="space-y-4 text-theme-body leading-relaxed mb-6">
               <li>
-                <Link to="/image-to-text" className={cn(linkClass, "font-medium")}>
+                <Link
+                  to="/image-to-text"
+                  className={cn(linkClass, "font-medium")}
+                >
                   Image to Text (OCR)
                 </Link>{" "}
-                extracts text from photos, scans, and screenshots, with boxes and confidence scores for every line.
+                extracts text from photos, scans, and screenshots, with boxes and confidence scores
+                for every line.
               </li>
               <li>
-                <Link to="/pdf-to-jpg" className={cn(linkClass, "font-medium")}>
+                <Link
+                  to="/pdf-to-jpg"
+                  className={cn(linkClass, "font-medium")}
+                >
                   PDF to JPG
                 </Link>{" "}
-                turns scanned PDF pages into images you can run through OCR. Pick 150–300 DPI for small print.
+                turns scanned PDF pages into images you can run through OCR. Pick 150–300 DPI for
+                small print.
               </li>
               <li>
-                <Link to="/image-cropper" className={cn(linkClass, "font-medium")}>
+                <Link
+                  to="/image-cropper"
+                  className={cn(linkClass, "font-medium")}
+                >
                   Image Cropper
                 </Link>{" "}
                 crops and rotates an image to just the text before you extract it.
               </li>
               <li>
-                <Link to="/heic-to-jpg" className={cn(linkClass, "font-medium")}>
+                <Link
+                  to="/heic-to-jpg"
+                  className={cn(linkClass, "font-medium")}
+                >
                   HEIC to JPG
                 </Link>{" "}
                 converts iPhone photos into a format every browser can decode.
               </li>
               <li>
-                <Link to="/image-format-converter" className={cn(linkClass, "font-medium")}>
+                <Link
+                  to="/image-format-converter"
+                  className={cn(linkClass, "font-medium")}
+                >
                   Image Format Converter
                 </Link>{" "}
                 switches between JPG, PNG, and WebP when a file will not open.
               </li>
               <li>
-                <Link to="/word-counter" className={cn(linkClass, "font-medium")}>
+                <Link
+                  to="/word-counter"
+                  className={cn(linkClass, "font-medium")}
+                >
                   Word Counter
                 </Link>{" "}
                 counts words and characters in the text you just extracted.
@@ -680,19 +824,30 @@ function BlogPage() {
             </ul>
             <p className="text-theme-body leading-relaxed">
               Curious how other on-device AI works? Read{" "}
-              <Link to="/remove-background-from-images-without-uploading" className={linkClass}>
+              <Link
+                to="/remove-background-from-images-without-uploading"
+                className={linkClass}
+              >
                 How to Remove Background from Images Without Uploading
               </Link>
               , or see{" "}
-              <Link to="/pdf-to-jpg-without-upload" className={linkClass}>
+              <Link
+                to="/pdf-to-jpg-without-upload"
+                className={linkClass}
+              >
                 PDF to JPG Without Upload
               </Link>{" "}
               for the first half of a private scanned-PDF workflow.
             </p>
           </section>
 
-          <section id="faqs" className="scroll-mt-24">
-            <h2 className="text-2xl sm:text-3xl font-bold text-theme-heading mb-8">Frequently asked questions</h2>
+          <section
+            id="faqs"
+            className="scroll-mt-24"
+          >
+            <h2 className="text-2xl sm:text-3xl font-bold text-theme-heading mb-8">
+              Frequently asked questions
+            </h2>
             <div className="space-y-4">
               {faqs.map((faq) => (
                 <details
@@ -712,24 +867,41 @@ function BlogPage() {
           <section>
             <h2 className="text-2xl sm:text-3xl font-bold text-theme-heading mb-5">Conclusion</h2>
             <p className="text-theme-body leading-relaxed mb-4">
-              Frontend OCR is a pipeline of ordinary web features: decode the image, preprocess it on a canvas, run a compact model
-              through WebAssembly in a Web Worker, and show the text with its boxes and scores. Cache the model once and every later scan
-              is fast, free, and offline.
+              Frontend OCR is a pipeline of ordinary web features: decode the image, preprocess it
+              on a canvas, run a compact model through WebAssembly in a Web Worker, and show the
+              text with its boxes and scores. Cache the model once and every later scan is fast,
+              free, and offline.
             </p>
             <p className="text-theme-body leading-relaxed mb-8">
-              For users, that means OCR without handing a receipt, contract, or screenshot to someone else’s server. For developers, it
-              means no API bill and no image storage to secure.
+              For users, that means OCR without handing a receipt, contract, or screenshot to
+              someone else’s server. For developers, it means no API bill and no image storage to
+              secure.
             </p>
             <div className="p-6 bg-brand-primary/10 border border-brand-primary/30 rounded-lg text-center">
-              <h2 className="text-lg sm:text-xl font-bold text-theme-heading mb-3">Extract text from images, privately</h2>
+              <h2 className="text-lg sm:text-xl font-bold text-theme-heading mb-3">
+                Extract text from images, privately
+              </h2>
               <p className="text-theme-muted mb-5 text-sm max-w-lg mx-auto leading-relaxed">
-                Drop or paste a screenshot, photo, or scan and copy the text in seconds, all inside your browser.
+                Drop or paste a screenshot, photo, or scan and copy the text in seconds, all inside
+                your browser.
               </p>
               <div className="flex flex-wrap justify-center gap-3">
-                <Link to="/image-to-text" className={cn(tc.btnPrimary, "inline-flex items-center gap-2 font-semibold px-6 py-3")}>
+                <Link
+                  to="/image-to-text"
+                  className={cn(
+                    tc.btnPrimary,
+                    "inline-flex items-center gap-2 font-semibold px-6 py-3",
+                  )}
+                >
                   Try Image to Text
                 </Link>
-                <Link to="/image-tools" className={cn(tc.btnSecondary, "inline-flex items-center gap-2 font-semibold px-6 py-3")}>
+                <Link
+                  to="/image-tools"
+                  className={cn(
+                    tc.btnSecondary,
+                    "inline-flex items-center gap-2 font-semibold px-6 py-3",
+                  )}
+                >
                   All image tools
                 </Link>
               </div>
@@ -738,7 +910,11 @@ function BlogPage() {
         </article>
 
         <div className="mt-20">
-          <RelatedTools currentToolSlug="image-to-text" category="Images" maxTools={6} />
+          <RelatedTools
+            currentToolSlug="image-to-text"
+            category="Images"
+            maxTools={6}
+          />
         </div>
       </div>
     </div>
