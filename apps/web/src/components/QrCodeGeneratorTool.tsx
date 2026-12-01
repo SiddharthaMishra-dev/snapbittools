@@ -60,7 +60,16 @@ const INITIAL_CONTENT: ContentMap = {
   email: { type: "email", to: "", subject: "", body: "" },
   phone: { type: "phone", phone: "" },
   sms: { type: "sms", phone: "", message: "" },
-  vcard: { type: "vcard", firstName: "", lastName: "", phone: "", email: "", company: "", title: "", url: "" },
+  vcard: {
+    type: "vcard",
+    firstName: "",
+    lastName: "",
+    phone: "",
+    email: "",
+    company: "",
+    title: "",
+    url: "",
+  },
 };
 
 const EXPORT_SIZES = [256, 512, 1024, 2048];
@@ -108,7 +117,10 @@ function svgToCanvas(svg: string, size: number, fillWhite: boolean): Promise<HTM
 
 function canvasToBlob(canvas: HTMLCanvasElement): Promise<Blob> {
   return new Promise((resolve, reject) =>
-    canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error("Could not create the PNG"))), "image/png"),
+    canvas.toBlob(
+      (blob) => (blob ? resolve(blob) : reject(new Error("Could not create the PNG"))),
+      "image/png",
+    ),
   );
 }
 
@@ -124,7 +136,8 @@ function readLogo(file: File): Promise<string> {
         return;
       }
       const img = new Image();
-      img.onerror = () => reject(new Error("This image could not be read. Try a PNG or JPG instead."));
+      img.onerror = () =>
+        reject(new Error("This image could not be read. Try a PNG or JPG instead."));
       img.onload = () => {
         const longest = Math.max(img.naturalWidth, img.naturalHeight);
         if (longest <= LOGO_MAX_PX && file.type === "image/png") {
@@ -159,7 +172,10 @@ function Field({
 }) {
   return (
     <div className={cn("space-y-1.5", className)}>
-      <label htmlFor={id} className="block text-xs font-semibold text-theme-muted uppercase tracking-wider">
+      <label
+        htmlFor={id}
+        className="block text-xs font-semibold text-theme-muted uppercase tracking-wider"
+      >
         {label}
       </label>
       {children}
@@ -189,7 +205,10 @@ function Slider({
 }) {
   return (
     <div className="space-y-1.5">
-      <label htmlFor={id} className="flex justify-between text-xs font-semibold text-theme-muted uppercase tracking-wider">
+      <label
+        htmlFor={id}
+        className="flex justify-between text-xs font-semibold text-theme-muted uppercase tracking-wider"
+      >
         <span>{label}</span>
         <span className="font-mono normal-case">{display}</span>
       </label>
@@ -241,13 +260,19 @@ export function QrCodeGeneratorTool() {
     () => ({ foreground, background: transparent ? null : background }),
     [foreground, background, transparent],
   );
-  const style: QrStyle = useMemo(() => ({ ...colors, dotStyle, eyeStyle, margin }), [colors, dotStyle, eyeStyle, margin]);
+  const style: QrStyle = useMemo(
+    () => ({ ...colors, dotStyle, eyeStyle, margin }),
+    [colors, dotStyle, eyeStyle, margin],
+  );
   const logo: QrLogo | null = useMemo(
     () => (logoHref ? { href: logoHref, scale: logoScale, clearBehind } : null),
     [logoHref, logoScale, clearBehind],
   );
 
-  const { matrix, encodeError } = useMemo((): { matrix: QrMatrix | null; encodeError: string | null } => {
+  const { matrix, encodeError } = useMemo((): {
+    matrix: QrMatrix | null;
+    encodeError: string | null;
+  } => {
     if (!payload) return { matrix: null, encodeError: null };
     try {
       return { matrix: createMatrix(payload, effectiveEc), encodeError: null };
@@ -273,7 +298,10 @@ export function QrCodeGeneratorTool() {
     const handle = setTimeout(async () => {
       try {
         const svg = geometryToSvg(geometry, colors, CHECK_SIZE);
-        const [{ default: jsQR }, canvas] = await Promise.all([import("jsqr"), svgToCanvas(svg, CHECK_SIZE, true)]);
+        const [{ default: jsQR }, canvas] = await Promise.all([
+          import("jsqr"),
+          svgToCanvas(svg, CHECK_SIZE, true),
+        ]);
         const ctx = canvas.getContext("2d");
         if (!ctx || cancelled) return;
         const { data } = ctx.getImageData(0, 0, CHECK_SIZE, CHECK_SIZE);
@@ -294,13 +322,18 @@ export function QrCodeGeneratorTool() {
   const downloadSvg = () => {
     if (!geometry) return;
     const svg = geometryToSvg(geometry, colors, exportSize);
-    downloadBlob(new Blob([`<?xml version="1.0" encoding="UTF-8"?>\n${svg}\n`], { type: "image/svg+xml" }), `${fileBase}.svg`);
+    downloadBlob(
+      new Blob([`<?xml version="1.0" encoding="UTF-8"?>\n${svg}\n`], { type: "image/svg+xml" }),
+      `${fileBase}.svg`,
+    );
     reportProcessedFiles("qr-code-generator", 1);
   };
 
   const pngBlob = async () => {
     if (!geometry) throw new Error("Nothing to export yet");
-    return canvasToBlob(await svgToCanvas(geometryToSvg(geometry, colors, exportSize), exportSize, false));
+    return canvasToBlob(
+      await svgToCanvas(geometryToSvg(geometry, colors, exportSize), exportSize, false),
+    );
   };
 
   const downloadPng = async () => {
@@ -354,8 +387,8 @@ export function QrCodeGeneratorTool() {
   const vcard = contents.vcard;
 
   return (
-    <div className="w-full max-w-5xl flex-1 flex flex-col items-center mx-auto">
-      <div className="rounded-xl shadow-lg mb-6 w-full max-w-5xl border border-theme-border bg-theme-surface px-4 py-4 sm:p-8 space-y-6">
+    <div className="w-full max-w-7xl flex-1 flex flex-col items-center mx-auto">
+      <div className="rounded-xl shadow-lg mb-6 w-full max-w-7xl border border-theme-border bg-theme-surface px-4 py-4 sm:p-8 space-y-6">
         <div className="flex justify-center">
           <div
             className="inline-flex flex-wrap justify-center gap-1.5 rounded-xl border border-theme-border bg-theme-surface-muted/40 p-1"
@@ -383,10 +416,14 @@ export function QrCodeGeneratorTool() {
 
         <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] gap-6">
           {/* Controls */}
-          <div className="space-y-5 min-w-0">
-            <div className="rounded-lg border border-theme-border bg-theme-surface-muted/30 p-5 space-y-4">
+          <div className="space-y-6 min-w-0">
+            <div className="rounded-lg border border-theme-border bg-theme-surface-muted/30 p-6 space-y-6">
               {type === "url" ? (
-                <Field id="qr-url" label="Website or link" hint="https:// is added if you leave it out.">
+                <Field
+                  id="qr-url"
+                  label="Website or link"
+                  hint="Paste or type the web address you want people to open."
+                >
                   <input
                     id="qr-url"
                     type="url"
@@ -400,7 +437,11 @@ export function QrCodeGeneratorTool() {
               ) : null}
 
               {type === "text" ? (
-                <Field id="qr-text" label="Text" hint={`${contents.text.text.length} characters. Shorter text gives a simpler, easier-to-scan code.`}>
+                <Field
+                  id="qr-text"
+                  label="Text"
+                  hint={`${contents.text.text.length} characters. Shorter text gives a simpler, easier-to-scan code.`}
+                >
                   <textarea
                     id="qr-text"
                     rows={4}
@@ -413,8 +454,11 @@ export function QrCodeGeneratorTool() {
               ) : null}
 
               {type === "wifi" ? (
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <Field id="qr-ssid" label="Network name (SSID)">
+                <div className="space-y-6">
+                  <Field
+                    id="qr-ssid"
+                    label="Wi-Fi name"
+                  >
                     <input
                       id="qr-ssid"
                       type="text"
@@ -426,7 +470,10 @@ export function QrCodeGeneratorTool() {
                     />
                   </Field>
                   {wifi.encryption !== "nopass" ? (
-                    <Field id="qr-wifi-pass" label="Password">
+                    <Field
+                      id="qr-wifi-pass"
+                      label="Password"
+                    >
                       <input
                         id="qr-wifi-pass"
                         type="text"
@@ -439,33 +486,37 @@ export function QrCodeGeneratorTool() {
                     </Field>
                   ) : null}
                   <Segmented
-                    label="Security"
+                    label="Password type"
                     value={wifi.encryption}
                     onChange={(encryption) => update("wifi", { encryption })}
                     options={[
-                      { value: "WPA", label: "WPA/WPA2/WPA3" },
-                      { value: "WEP", label: "WEP" },
-                      { value: "nopass", label: "None" },
+                      { value: "WPA", label: "Standard (most common)" },
+                      { value: "WEP", label: "Older (WEP)" },
+                      { value: "nopass", label: "No password" },
                     ]}
                   />
-                  <label className="flex items-center gap-2 text-sm text-theme-body cursor-pointer select-none self-end pb-1.5">
+                  <label className="flex items-center gap-2 text-sm text-theme-body cursor-pointer select-none">
                     <input
                       type="checkbox"
                       checked={wifi.hidden}
                       onChange={(e) => update("wifi", { hidden: e.target.checked })}
                       className="w-4 h-4 accent-amber-500"
                     />
-                    Hidden network
+                    Network is hidden
                   </label>
-                  <p className="text-xs text-theme-muted sm:col-span-2">
-                    Guests scan the code to join without typing the password. It stays on your device: nothing is uploaded.
+                  <p className="text-xs text-theme-muted">
+                    Guests scan the code to join without typing the password. It stays on your
+                    device: nothing is uploaded.
                   </p>
                 </div>
               ) : null}
 
               {type === "email" ? (
-                <div className="space-y-4">
-                  <Field id="qr-email-to" label="Email address">
+                <div className="space-y-6">
+                  <Field
+                    id="qr-email-to"
+                    label="Email address"
+                  >
                     <input
                       id="qr-email-to"
                       type="email"
@@ -475,7 +526,10 @@ export function QrCodeGeneratorTool() {
                       className={inputClass}
                     />
                   </Field>
-                  <Field id="qr-email-subject" label="Subject (optional)">
+                  <Field
+                    id="qr-email-subject"
+                    label="Subject (optional)"
+                  >
                     <input
                       id="qr-email-subject"
                       type="text"
@@ -484,7 +538,10 @@ export function QrCodeGeneratorTool() {
                       className={inputClass}
                     />
                   </Field>
-                  <Field id="qr-email-body" label="Message (optional)">
+                  <Field
+                    id="qr-email-body"
+                    label="Message (optional)"
+                  >
                     <textarea
                       id="qr-email-body"
                       rows={3}
@@ -497,7 +554,11 @@ export function QrCodeGeneratorTool() {
               ) : null}
 
               {type === "phone" ? (
-                <Field id="qr-phone" label="Phone number" hint="Include the country code, like +1 or +91, so it works anywhere.">
+                <Field
+                  id="qr-phone"
+                  label="Phone number"
+                  hint="Include the country code, like +1 or +91, so it works anywhere."
+                >
                   <input
                     id="qr-phone"
                     type="tel"
@@ -510,8 +571,11 @@ export function QrCodeGeneratorTool() {
               ) : null}
 
               {type === "sms" ? (
-                <div className="space-y-4">
-                  <Field id="qr-sms-phone" label="Phone number">
+                <div className="space-y-6">
+                  <Field
+                    id="qr-sms-phone"
+                    label="Phone number"
+                  >
                     <input
                       id="qr-sms-phone"
                       type="tel"
@@ -521,7 +585,10 @@ export function QrCodeGeneratorTool() {
                       className={inputClass}
                     />
                   </Field>
-                  <Field id="qr-sms-message" label="Message (optional)">
+                  <Field
+                    id="qr-sms-message"
+                    label="Message (optional)"
+                  >
                     <textarea
                       id="qr-sms-message"
                       rows={3}
@@ -534,7 +601,7 @@ export function QrCodeGeneratorTool() {
               ) : null}
 
               {type === "vcard" ? (
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="space-y-6">
                   {(
                     [
                       { key: "firstName", label: "First name", type: "text" },
@@ -546,85 +613,115 @@ export function QrCodeGeneratorTool() {
                       { key: "url", label: "Website", type: "url" },
                     ] as const
                   ).map((f) => (
-                    <Field key={f.key} id={`qr-vcard-${f.key}`} label={f.label} className={f.key === "url" ? "sm:col-span-2" : undefined}>
+                    <Field
+                      key={f.key}
+                      id={`qr-vcard-${f.key}`}
+                      label={f.label}
+                    >
                       <input
                         id={`qr-vcard-${f.key}`}
                         type={f.type}
                         value={vcard[f.key]}
-                        onChange={(e) => update("vcard", { [f.key]: e.target.value } as Partial<ContentMap["vcard"]>)}
+                        onChange={(e) =>
+                          update("vcard", { [f.key]: e.target.value } as Partial<
+                            ContentMap["vcard"]
+                          >)
+                        }
                         className={inputClass}
                       />
                     </Field>
                   ))}
-                  <p className="text-xs text-theme-muted sm:col-span-2">Scanning saves you as a contact. Fewer fields make a simpler code.</p>
+                  <p className="text-xs text-theme-muted">
+                    Scanning saves you as a contact. Fewer fields make a simpler code.
+                  </p>
                 </div>
               ) : null}
             </div>
 
-            <div className="rounded-lg border border-theme-border bg-theme-surface-muted/30 p-5 space-y-5">
-              <p className="text-sm font-semibold text-theme-heading">Style</p>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-end">
-                <ColorField label="Foreground" value={foreground} onChange={setForeground} />
-                {transparent ? (
-                  <p className="text-xs text-theme-muted pb-2">Background is transparent.</p>
-                ) : (
-                  <ColorField label="Background" value={background} onChange={setBackground} />
-                )}
-                <label className="flex items-center gap-2 text-sm text-theme-body cursor-pointer select-none sm:col-span-2">
-                  <input
-                    type="checkbox"
-                    checked={transparent}
-                    onChange={(e) => setTransparent(e.target.checked)}
-                    className="w-4 h-4 accent-amber-500"
-                  />
-                  Transparent background
-                </label>
-              </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <Segmented
-                  label="Dots"
-                  value={dotStyle}
-                  onChange={setDotStyle}
-                  options={[
-                    { value: "square", label: "Square" },
-                    { value: "rounded", label: "Rounded" },
-                    { value: "dots", label: "Dots" },
-                  ]}
+            <div className="rounded-lg border border-theme-border bg-theme-surface-muted/30 p-6 space-y-6">
+              <p className="text-sm font-semibold text-theme-heading">Look and feel</p>
+              <ColorField
+                label="QR code color"
+                value={foreground}
+                onChange={setForeground}
+              />
+              {transparent ? null : (
+                <ColorField
+                  label="Background color"
+                  value={background}
+                  onChange={setBackground}
                 />
-                <Segmented
-                  label="Corners"
-                  value={eyeStyle}
-                  onChange={setEyeStyle}
-                  options={[
-                    { value: "square", label: "Square" },
-                    { value: "rounded", label: "Rounded" },
-                    { value: "circle", label: "Circle" },
-                  ]}
+              )}
+              <label className="flex items-center gap-2 text-sm text-theme-body cursor-pointer select-none">
+                <input
+                  type="checkbox"
+                  checked={transparent}
+                  onChange={(e) => setTransparent(e.target.checked)}
+                  className="w-4 h-4 accent-amber-500"
                 />
+                No background (see-through)
+              </label>
+              <Segmented
+                label="Dot shape"
+                value={dotStyle}
+                onChange={setDotStyle}
+                options={[
+                  { value: "square", label: "Square" },
+                  { value: "rounded", label: "Rounded" },
+                  { value: "dots", label: "Dots" },
+                ]}
+              />
+              <Segmented
+                label="Corner shape"
+                value={eyeStyle}
+                onChange={setEyeStyle}
+                options={[
+                  { value: "square", label: "Square" },
+                  { value: "rounded", label: "Rounded" },
+                  { value: "circle", label: "Circle" },
+                ]}
+              />
+              <div className="space-y-1.5">
+                <Slider
+                  id="qr-margin"
+                  label="Border space"
+                  display={String(margin)}
+                  min={2}
+                  max={10}
+                  value={margin}
+                  onChange={setMargin}
+                />
+                <p className="text-xs text-theme-muted">
+                  Empty space around the code. Phones scan it more easily with some space.
+                </p>
               </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-start">
-                <Slider id="qr-margin" label="Quiet zone" display={`${margin} modules`} min={2} max={10} value={margin} onChange={setMargin} />
-                <div className="space-y-1.5">
-                  <Segmented
-                    label="Error correction"
-                    value={effectiveEc}
-                    onChange={setErrorCorrection}
-                    options={(["L", "M", "Q", "H"] as const).map((level) => ({
-                      value: level,
-                      label: level,
-                      disabled: Boolean(logoHref) && level !== "H",
-                    }))}
-                  />
-                  <p className="text-xs text-theme-muted">
-                    {logoHref
-                      ? "Locked to H while a logo covers part of the code."
-                      : "Higher levels survive more damage but make a denser code."}
-                  </p>
-                </div>
+              <div className="space-y-1.5">
+                <Segmented
+                  label="Scan safety"
+                  value={effectiveEc}
+                  onChange={setErrorCorrection}
+                  options={(
+                    [
+                      ["L", "Low"],
+                      ["M", "Medium"],
+                      ["Q", "High"],
+                      ["H", "Highest"],
+                    ] as const
+                  ).map(([level, label]) => ({
+                    value: level,
+                    label,
+                    disabled: Boolean(logoHref) && level !== "H",
+                  }))}
+                />
+                <p className="text-xs text-theme-muted">
+                  {logoHref
+                    ? "Set to Highest while you use a logo, so the code still scans."
+                    : "Higher keeps the code working even if it gets scratched or partly covered, but adds more dots."}
+                </p>
               </div>
             </div>
 
-            <div className="rounded-lg border border-theme-border bg-theme-surface-muted/30 p-5 space-y-4">
+            <div className="rounded-lg border border-theme-border bg-theme-surface-muted/30 p-6 space-y-6">
               <div className="flex items-center justify-between gap-3">
                 <p className="text-sm font-semibold text-theme-heading">Logo</p>
                 <input
@@ -636,7 +733,11 @@ export function QrCodeGeneratorTool() {
                   onChange={(e) => handleLogo(e.target.files?.[0])}
                 />
                 {logoHref ? (
-                  <button type="button" onClick={removeLogo} className={cn(tc.btnDanger, "px-3 py-1.5 text-sm shrink-0")}>
+                  <button
+                    type="button"
+                    onClick={removeLogo}
+                    className={cn(tc.btnDanger, "px-3 py-1.5 text-sm shrink-0")}
+                  >
                     <IconCircleX className="w-4 h-4" />
                     Remove
                   </button>
@@ -654,10 +755,14 @@ export function QrCodeGeneratorTool() {
               {logoHref ? (
                 <>
                   <div className="flex items-center gap-3 min-w-0">
-                    <img src={logoHref} alt="" className="w-10 h-10 rounded object-contain border border-theme-border bg-theme-surface" />
+                    <img
+                      src={logoHref}
+                      alt=""
+                      className="w-10 h-10 rounded object-contain border border-theme-border bg-theme-surface"
+                    />
                     <p className="text-sm text-theme-body truncate">{logoName}</p>
                   </div>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-end">
+                  <div className="space-y-6">
                     <Slider
                       id="qr-logo-size"
                       label="Logo size"
@@ -667,20 +772,20 @@ export function QrCodeGeneratorTool() {
                       value={Math.round(logoScale * 100)}
                       onChange={(v) => setLogoScale(v / 100)}
                     />
-                    <label className="flex items-center gap-2 text-sm text-theme-body cursor-pointer select-none pb-1">
+                    <label className="flex items-center gap-2 text-sm text-theme-body cursor-pointer select-none">
                       <input
                         type="checkbox"
                         checked={clearBehind}
                         onChange={(e) => setClearBehind(e.target.checked)}
                         className="w-4 h-4 accent-amber-500"
                       />
-                      Clear dots behind logo
+                      Remove dots behind the logo
                     </label>
                   </div>
                 </>
               ) : (
                 <p className="text-xs text-theme-muted">
-                  Put your brand mark in the centre. A square PNG or SVG works best. Error correction switches to H automatically.
+                  Add your logo to the middle of the code. A square image works best.
                 </p>
               )}
             </div>
@@ -702,17 +807,28 @@ export function QrCodeGeneratorTool() {
                 />
               ) : (
                 <div className="flex flex-col items-center gap-3 text-center text-theme-muted px-6">
-                  <IconQrcode className="w-16 h-16 opacity-40" stroke={1.25} />
-                  <p className="text-sm">{encodeError ?? "Fill in the details and your QR code appears here."}</p>
+                  <IconQrcode
+                    className="w-16 h-16 opacity-40"
+                    stroke={1.25}
+                  />
+                  <p className="text-sm">
+                    {encodeError ?? "Fill in the details and your QR code appears here."}
+                  </p>
                 </div>
               )}
             </div>
 
             {matrix ? (
-              <div className="space-y-2" aria-live="polite">
+              <div
+                className="space-y-2"
+                aria-live="polite"
+              >
                 <ScanBadge status={scanStatus} />
                 {warnings.map((w) => (
-                  <p key={w.id} className={cn(tc.badgeWarn, "flex gap-2 text-xs rounded-lg px-3 py-2")}>
+                  <p
+                    key={w.id}
+                    className={cn(tc.badgeWarn, "flex gap-2 text-xs rounded-lg px-3 py-2")}
+                  >
                     <IconAlertTriangle className="w-4 h-4 shrink-0" />
                     {w.message}
                   </p>
@@ -722,7 +838,7 @@ export function QrCodeGeneratorTool() {
 
             <div className="space-y-3">
               <Segmented
-                label="PNG size"
+                label="Image size"
                 value={String(exportSize)}
                 onChange={(v) => setExportSize(Number(v))}
                 options={EXPORT_SIZES.map((s) => ({ value: String(s), label: `${s}px` }))}
@@ -742,7 +858,10 @@ export function QrCodeGeneratorTool() {
                   onClick={downloadSvg}
                   disabled={!matrix}
                   title="Vector file that stays sharp at any print size"
-                  className={cn(tc.btnSecondary, "px-4 py-2 text-sm font-semibold whitespace-nowrap")}
+                  className={cn(
+                    tc.btnSecondary,
+                    "px-4 py-2 text-sm font-semibold whitespace-nowrap",
+                  )}
                 >
                   <IconDownload className="w-4 h-4" />
                   SVG
@@ -751,18 +870,29 @@ export function QrCodeGeneratorTool() {
                   type="button"
                   onClick={copyImage}
                   disabled={!matrix}
-                  className={cn(tc.btnSecondary, "px-4 py-2 text-sm font-semibold whitespace-nowrap")}
+                  className={cn(
+                    tc.btnSecondary,
+                    "px-4 py-2 text-sm font-semibold whitespace-nowrap",
+                  )}
                 >
-                  {copied ? <IconCircleCheck className="w-4 h-4" /> : <IconCopy className="w-4 h-4" />}
+                  {copied ? (
+                    <IconCircleCheck className="w-4 h-4" />
+                  ) : (
+                    <IconCopy className="w-4 h-4" />
+                  )}
                   {copied ? "Copied" : "Copy"}
                 </button>
               </div>
-              <p className="text-xs text-theme-muted">Static code: it works forever, with no sign-up and no tracking.</p>
+              <p className="text-xs text-theme-muted">
+                This code never expires. No sign-up, no tracking.
+              </p>
             </div>
           </div>
         </div>
 
-        {actionError ? <p className={cn(tc.alertError, "text-sm rounded-lg px-3 py-2")}>{actionError}</p> : null}
+        {actionError ? (
+          <p className={cn(tc.alertError, "text-sm rounded-lg px-3 py-2")}>{actionError}</p>
+        ) : null}
       </div>
 
       <style>{`
@@ -798,7 +928,15 @@ export function QrCodeGeneratorTool() {
  * Inline SVG preview. The large path strings only change with content or shape,
  * so React leaves them alone during a color drag and just updates the fills.
  */
-function QrPreview({ geometry: g, colors, label }: { geometry: QrGeometry; colors: QrColors; label: string }) {
+function QrPreview({
+  geometry: g,
+  colors,
+  label,
+}: {
+  geometry: QrGeometry;
+  colors: QrColors;
+  label: string;
+}) {
   const fg = colors.foreground;
   return (
     <svg
@@ -807,15 +945,48 @@ function QrPreview({ geometry: g, colors, label }: { geometry: QrGeometry; color
       viewBox={`${g.origin} ${g.origin} ${g.total} ${g.total}`}
       className="w-full h-full max-w-[420px] max-h-[420px]"
     >
-      {colors.background ? <rect x={g.origin} y={g.origin} width={g.total} height={g.total} fill={colors.background} /> : null}
-      <path fill={fg} shapeRendering={g.crisp ? "crispEdges" : undefined} d={g.data} />
-      <path fill={fg} fillRule="evenodd" d={g.eyesOuter} />
-      <path fill={fg} d={g.eyesInner} />
+      {colors.background ? (
+        <rect
+          x={g.origin}
+          y={g.origin}
+          width={g.total}
+          height={g.total}
+          fill={colors.background}
+        />
+      ) : null}
+      <path
+        fill={fg}
+        shapeRendering={g.crisp ? "crispEdges" : undefined}
+        d={g.data}
+      />
+      <path
+        fill={fg}
+        fillRule="evenodd"
+        d={g.eyesOuter}
+      />
+      <path
+        fill={fg}
+        d={g.eyesInner}
+      />
       {g.plate ? (
-        <rect x={g.plate.x} y={g.plate.y} width={g.plate.size} height={g.plate.size} rx={g.plate.rx} fill={colors.background ?? "#ffffff"} />
+        <rect
+          x={g.plate.x}
+          y={g.plate.y}
+          width={g.plate.size}
+          height={g.plate.size}
+          rx={g.plate.rx}
+          fill={colors.background ?? "#ffffff"}
+        />
       ) : null}
       {g.image ? (
-        <image x={g.image.x} y={g.image.y} width={g.image.size} height={g.image.size} preserveAspectRatio="xMidYMid meet" href={g.image.href} />
+        <image
+          x={g.image.x}
+          y={g.image.y}
+          width={g.image.size}
+          height={g.image.size}
+          preserveAspectRatio="xMidYMid meet"
+          href={g.image.href}
+        />
       ) : null}
     </svg>
   );
@@ -835,14 +1006,15 @@ function ScanBadge({ status }: { status: ScanStatus }) {
     return (
       <p className="flex items-center gap-2 text-xs font-semibold text-emerald-600 dark:text-emerald-400 px-1">
         <IconCircleCheck className="w-4 h-4" />
-        Scans correctly. We decoded it and got your exact content back.
+        Scans correctly. We tested it and it opens your exact content.
       </p>
     );
   }
   return (
     <p className={cn(tc.alertError, "flex gap-2 text-xs rounded-lg px-3 py-2")}>
       <IconAlertTriangle className="w-4 h-4 shrink-0" />
-      May not scan. Try more contrast, a smaller logo, square dots, or a higher error correction level, then test with your phone.
+      May not scan. Try darker dots on a lighter background, a smaller logo, square dots, or
+      higher scan safety, then test with your phone.
     </p>
   );
 }

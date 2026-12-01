@@ -452,25 +452,25 @@ export function styleWarnings(style: QrStyle, matrix: QrMatrix | null): QrWarnin
     if (ratio < 3) {
       warnings.push({
         id: "contrast",
-        message: `Low contrast (${ratio.toFixed(1)}:1). Use a darker foreground or a lighter background. 4:1 or more is safest.`,
+        message: "The colors are too similar, so phones may struggle to read it. Use a darker QR code color or a lighter background.",
       });
     }
     if (luminance(style.foreground) > luminance(style.background)) {
       warnings.push({
         id: "inverted",
-        message: "Light dots on a dark background are inverted. Many phone cameras read them, but some scanners do not.",
+        message: "Light dots on a dark background work with most phone cameras, but some scanner apps can't read them.",
       });
     }
   } else {
     warnings.push({
       id: "transparent",
-      message: "Transparent background: place the code on a light, plain surface so it stays readable.",
+      message: "With no background, put the code on a light, plain surface so phones can read it.",
     });
   }
   if (matrix && matrix.version >= 15) {
     warnings.push({
       id: "dense",
-      message: `This code is very dense (${matrix.size}×${matrix.size} modules). Shorten the content or print it larger.`,
+      message: "This code has a lot of tiny dots. Use shorter content or print it bigger.",
     });
   }
   return warnings;
