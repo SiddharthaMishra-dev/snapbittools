@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 
 import { HERO_ICON_COLORS } from "@/components/HeroCategoryIcon";
+import { toolIconPaths } from "@/components/icons/toolIcons";
 
 /**
  * Line-icon morph: every icon is a list of stroke sub-paths on a 24×24 grid.
@@ -10,52 +11,16 @@ import { HERO_ICON_COLORS } from "@/components/HeroCategoryIcon";
  */
 type MorphIcon = { label: string; paths: string[] };
 
-const ICONS: MorphIcon[] = [
-  {
-    label: "Compress images",
-    paths: [
-      "M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-10a4 4 0 0 1 -4 -4v-10a4 4 0 0 1 4 -4z",
-      "M3 16l5 -5c.928 -.893 2.072 -.893 3 0l5 5",
-      "M14 14l1 -1c.928 -.893 2.072 -.893 3 0l3 3",
-      "M15 6.5a1.5 1.5 0 1 0 0 3a1.5 1.5 0 1 0 0 -3",
-    ],
-  },
-  {
-    label: "Merge PDFs",
-    paths: [
-      "M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z",
-      "M9 13h6",
-      "M9 17h4",
-      "M14 3v4a1 1 0 0 0 1 1h4",
-    ],
-  },
-  {
-    label: "Format JSON",
-    paths: [
-      "M6 3h12a3 3 0 0 1 3 3v12a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3v-12a3 3 0 0 1 3 -3z",
-      "M10 8a1.5 1.5 0 0 0 -1.5 1.5v1a1.5 1.5 0 0 1 -1.5 1.5a1.5 1.5 0 0 1 1.5 1.5v1a1.5 1.5 0 0 0 1.5 1.5",
-      "M14 8a1.5 1.5 0 0 1 1.5 1.5v1a1.5 1.5 0 0 0 1.5 1.5a1.5 1.5 0 0 0 -1.5 1.5v1a1.5 1.5 0 0 1 -1.5 1.5",
-      "M11.5 12h1",
-    ],
-  },
-  {
-    label: "Convert spreadsheets",
-    paths: [
-      "M6 4h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2z",
-      "M4 10h16",
-      "M4 15h16",
-      "M10 4v16",
-    ],
-  },
-  {
-    label: "Stay private",
-    paths: [
-      "M5 13a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-6z",
-      "M8 11v-4a4 4 0 1 1 8 0v4",
-      "M12 15v2",
-    ],
-  },
-];
+/** Hero sequence, drawn from the shared icon registry so each icon is defined once. */
+const ICONS: MorphIcon[] = (
+  [
+    ["Compress images", "image-compressor"],
+    ["Merge PDFs", "merge-pdf"],
+    ["Format JSON", "json-formatter"],
+    ["Convert spreadsheets", "csv-xlsx-converter"],
+    ["Stay private", "privacy"],
+  ] as const
+).map(([label, name]) => ({ label, paths: toolIconPaths(name) }));
 
 const SLOTS = Math.max(...ICONS.map((i) => i.paths.length));
 const SAMPLES = 72;
@@ -67,9 +32,14 @@ type Pt = [number, number];
 
 /** Matches the hero's relaxed ease (cubic-bezier(0.45, 0, 0.15, 1)). */
 function relaxedEase(t: number) {
-  const x1 = 0.45, y1 = 0, x2 = 0.15, y2 = 1;
+  const x1 = 0.45,
+    y1 = 0,
+    x2 = 0.15,
+    y2 = 1;
   const bez = (a: number, b: number, s: number) => 3 * a * s * (1 - s) ** 2 + 3 * b * s * s * (1 - s) + s ** 3;
-  let lo = 0, hi = 1, s = t;
+  let lo = 0,
+    hi = 1,
+    s = t;
   for (let i = 0; i < 24; i++) {
     s = (lo + hi) / 2;
     if (bez(x1, x2, s) < t) lo = s;
@@ -266,7 +236,14 @@ export function MorphingToolIcon() {
               <stop offset="1" stopColor="#fff" stopOpacity="0" />
             </linearGradient>
           </defs>
-          <g transform="translate(22 22) scale(2.333)" fill="none" stroke="#fff" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+          <g
+            transform="translate(22 22) scale(2.333)"
+            fill="none"
+            stroke="#fff"
+            strokeWidth="1.6"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
             {Array.from({ length: SLOTS }, (_, i) => (
               <path
                 key={i}

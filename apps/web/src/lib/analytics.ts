@@ -19,7 +19,11 @@ function getClient() {
 
 /** First path segment, so `/image-compressor` and its spokes stay attached to that tool. */
 export function toolFromPath(pathname: string): string {
-  const slug = pathname.split("?")[0]?.split("#")[0]?.replace(/^\/+|\/+$/g, "").split("/")[0];
+  const slug = pathname
+    .split("?")[0]
+    ?.split("#")[0]
+    ?.replace(/^\/+|\/+$/g, "")
+    .split("/")[0];
   return slug || "home";
 }
 

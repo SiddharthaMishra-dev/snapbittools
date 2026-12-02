@@ -1,10 +1,12 @@
 @import "tailwindcss";
 @import "tw-animate-css";
+@import "./components/icons/tool-icons.css";
 
 /* Roobert: one variable file for all upright weights, static files for italics. */
 @font-face {
   font-family: "Roobert";
-  src: url("/fonts/woff2/Roobert-Variable.woff2") format("woff2-variations"),
+  src:
+    url("/fonts/woff2/Roobert-Variable.woff2") format("woff2-variations"),
     url("/fonts/woff2/Roobert-Variable.woff2") format("woff2");
   font-weight: 300 900;
   font-style: normal;

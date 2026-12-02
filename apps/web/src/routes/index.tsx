@@ -1,13 +1,6 @@
 import type { ReactNode } from "react";
 
-import {
-  IconArrowRight,
-  IconBolt,
-  IconBrandGithub,
-  IconCheck,
-  IconChevronRight,
-  IconLock,
-} from "@tabler/icons-react";
+import { IconArrowRight, IconBolt, IconBrandGithub, IconCheck, IconChevronRight, IconLock } from "@tabler/icons-react";
 import { Link, createFileRoute, createLink } from "@tanstack/react-router";
 
 import { tools } from "@/data/tools";
@@ -25,10 +18,7 @@ import Button from "@/components/ui/button";
 import { Button as MagneticButton } from "@/components/Magnetic-button";
 
 const jsonToCsvTool = tools.find((tool) => tool.slug === "json-to-csv");
-const featuredTools = [
-  ...(jsonToCsvTool ? [jsonToCsvTool] : []),
-  ...tools.filter((tool) => tool.slug !== "json-to-csv"),
-].slice(0, 6);
+const featuredTools = [...(jsonToCsvTool ? [jsonToCsvTool] : []), ...tools.filter((tool) => tool.slug !== "json-to-csv")].slice(0, 6);
 
 export const Route = createFileRoute("/")({
   loader: async () => {
@@ -80,14 +70,8 @@ function App() {
   }, []);
 
   return (
-    <PageShell
-      withDotGrid={false}
-      className="bg-theme-page"
-    >
-      <div
-        className="theme-dot-grid pointer-events-none fixed inset-0 z-0"
-        aria-hidden="true"
-      />
+    <PageShell withDotGrid={false} className="bg-theme-page">
+      <div className="theme-dot-grid pointer-events-none fixed inset-0 z-0" aria-hidden="true" />
 
       {/* ════════════════════════════════
           HERO
@@ -113,26 +97,12 @@ function App() {
             className="text-[2.6rem] sm:text-6xl lg:text-7xl font-bold text-theme-heading leading-[1.08] tracking-tighter text-balance"
           >
             Image
-            <HeroCategoryIcon
-              category="Images"
-              tick={tick}
-              colorOffset={0}
-            />
+            <HeroCategoryIcon category="Images" tick={tick} colorOffset={0} />
             PDF
-            <HeroCategoryIcon
-              category="PDF"
-              tick={tick}
-              colorOffset={3}
-              delay={0.15}
-            />
+            <HeroCategoryIcon category="PDF" tick={tick} colorOffset={3} delay={0.15} />
             <br />
             &amp; data
-            <HeroCategoryIcon
-              category="Data"
-              tick={tick}
-              colorOffset={5}
-              delay={0.3}
-            />
+            <HeroCategoryIcon category="Data" tick={tick} colorOffset={5} delay={0.3} />
             tools that
             <br />
             stay on your device.
@@ -140,8 +110,8 @@ function App() {
 
           {/* Subheadline */}
           <p className="text-base md:text-lg text-theme-muted max-w-2xl leading-relaxed">
-            Professional browser tools for developers and designers. Convert, compress, format, and
-            transform files — entirely on your device. No uploads. No accounts. Always free.
+            Professional browser tools for developers and designers. Convert, compress, format, and transform files — entirely on your
+            device. No uploads. No accounts. Always free.
           </p>
 
           {/* CTA row */}
@@ -162,17 +132,12 @@ function App() {
 
           {/* Trust badges */}
           <div className="hidden sm:flex flex-wrap justify-center gap-x-6 gap-y-1.5 text-xs text-theme-muted font-medium pt-1">
-            {["100% Browser-Based", "No File Uploads", "Complete Privacy", "Free Forever"].map(
-              (badge) => (
-                <span
-                  key={badge}
-                  className="flex items-center gap-1.5"
-                >
-                  <IconCheck className="h-3.5 w-3.5 text-green-500 shrink-0" />
-                  {badge}
-                </span>
-              ),
-            )}
+            {["100% Browser-Based", "No File Uploads", "Complete Privacy", "Free Forever"].map((badge) => (
+              <span key={badge} className="flex items-center gap-1.5">
+                <IconCheck className="h-3.5 w-3.5 text-green-500 shrink-0" />
+                {badge}
+              </span>
+            ))}
           </div>
         </div>
 
@@ -186,21 +151,13 @@ function App() {
       {/* ════════════════════════════════
           MAIN CONTENT  (light)
       ════════════════════════════════ */}
-      <main
-        className="flex-1 px-4 pb-16 relative z-10 bg-theme-page"
-        id="tools"
-      >
+      <main className="flex-1 px-4 pb-16 relative z-10 bg-theme-page" id="tools">
         {/* Featured tools */}
-        <section
-          className="max-w-7xl mx-auto pt-16 pb-16 fadeElement"
-          id="tools"
-        >
+        <section className="max-w-7xl mx-auto pt-16 pb-16 fadeElement" id="tools">
           <div className="flex items-center justify-between gap-4 mb-8 flex-wrap">
             <div>
               <h2 className="text-2xl font-bold text-theme-heading">Most Used Tools</h2>
-              <p className="text-sm text-theme-muted mt-1">
-                Click any tool to open it instantly — no signup needed.
-              </p>
+              <p className="text-sm text-theme-muted mt-1">Click any tool to open it instantly — no signup needed.</p>
             </div>
             <Link
               to="/tools"
@@ -221,10 +178,7 @@ function App() {
                   className="group relative flex items-start gap-4 p-5 rounded-xl border border-theme-border bg-theme-card hover:border-brand-primary/40 hover:shadow-md hover:shadow-blue-50 transition-all duration-200 no-underline"
                 >
                   <div className="w-11 h-11 rounded-lg bg-linear-to-b from-brand-primary to-brand-hover  ring-2 ring-brand-primary/80 shadow-lg flex items-center justify-center shrink-0 group-hover:bg-brand-hover transition-colors">
-                    <Icon
-                      className="text-white"
-                      size={24}
-                    />
+                    <Icon className="text-white" size={24} />
                   </div>
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2">
@@ -232,14 +186,10 @@ function App() {
                         {tool.name}
                       </h3>
                       {tool.isNew && (
-                        <span className="shrink-0 text-[10px] font-bold bg-brand-primary text-white px-1.5 py-0.5 rounded-full">
-                          NEW
-                        </span>
+                        <span className="shrink-0 text-[10px] font-bold bg-brand-primary text-white px-1.5 py-0.5 rounded-full">NEW</span>
                       )}
                     </div>
-                    <p className="text-xs text-theme-muted mt-0.5 leading-relaxed line-clamp-2">
-                      {tool.description}
-                    </p>
+                    <p className="text-xs text-theme-muted mt-0.5 leading-relaxed line-clamp-2">{tool.description}</p>
                     <span className="mt-2 inline-flex items-center text-xs text-brand-primary font-medium gap-0.5">
                       Try it
                       <IconChevronRight className="h-3.5 w-3.5 opacity-0 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all" />
@@ -277,9 +227,7 @@ function App() {
 
         {/* Who uses it */}
         <section className="max-w-7xl mx-auto py-16 border-t border-gray-100 fadeElement">
-          <h2 className="text-2xl font-bold text-theme-heading mb-10 text-center">
-            Built for Everyone
-          </h2>
+          <h2 className="text-2xl font-bold text-theme-heading mb-10 text-center">Built for Everyone</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {[
               {
@@ -323,9 +271,8 @@ function App() {
                   Everything you need, right in the browser
                 </h3>
                 <p className="text-theme-muted text-base max-w-md mx-auto md:mx-0 mb-8 leading-relaxed">
-                  From Base64 encoding to image compression, JSON formatting to spreadsheet
-                  conversion — our suite covers the daily file tasks that slow developers and
-                  designers down.
+                  From Base64 encoding to image compression, JSON formatting to spreadsheet conversion — our suite covers the daily file
+                  tasks that slow developers and designers down.
                 </p>
                 <div className="flex flex-col sm:flex-row justify-center md:justify-start gap-3">
                   <ButtonLink
@@ -357,15 +304,7 @@ function App() {
   );
 }
 
-function LightFeatureCard({
-  icon,
-  title,
-  description,
-}: {
-  icon: ReactNode;
-  title: string;
-  description: string;
-}) {
+function LightFeatureCard({ icon, title, description }: { icon: ReactNode; title: string; description: string }) {
   return (
     <div className="flex flex-col gap-3 p-6 rounded-xl border border-theme-border bg-theme-card hover:border-brand-primary/30 hover:shadow-sm transition-all">
       <div className="w-9 h-9 rounded-lg bg-linear-to-b from-red-500 to-red-600 flex items-center justify-center shadow-lg ring-2 ring-red-500/80">

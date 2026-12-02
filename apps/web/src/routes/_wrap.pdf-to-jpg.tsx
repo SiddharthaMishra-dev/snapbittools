@@ -55,8 +55,7 @@ const faqs = [
   },
   {
     question: "Why doesn’t the text stay selectable?",
-    answer:
-      "A JPG is a picture of the page, not a document. If you need selectable text, keep the original PDF or use a PDF editor.",
+    answer: "A JPG is a picture of the page, not a document. If you need selectable text, keep the original PDF or use a PDF editor.",
   },
   {
     question: "What DPI should I choose?",
@@ -150,12 +149,9 @@ function RouteComponent() {
         <div className="flex flex-col items-center justify-center">
           <div className="w-full max-w-5xl mt-6 mb-12 text-center mx-auto">
             <div className="text-center">
-              <h1 className="text-2xl sm:text-5xl font-bold text-theme-heading mb-2 tracking-tight text-shadow-sm">
-                PDF to JPG Converter
-              </h1>
+              <h1 className="text-2xl sm:text-5xl font-bold text-theme-heading mb-2 tracking-tight text-shadow-sm">PDF to JPG Converter</h1>
               <p className="text-md text-theme-body">
-                Free online PDF to JPG image converter. Bulk convert pages to best quality JPEG or
-                PNG — no upload, no app.
+                Free online PDF to JPG image converter. Bulk convert pages to best quality JPEG or PNG — no upload, no app.
               </p>
             </div>
           </div>
@@ -180,14 +176,12 @@ function RouteComponent() {
             },
             {
               title: "Best Quality, Your Choice",
-              description:
-                "Up to 300 DPI with adjustable JPEG quality, or lossless PNG for sharp text and diagrams.",
+              description: "Up to 300 DPI with adjustable JPEG quality, or lossless PNG for sharp text and diagrams.",
               icon: IconFileTypeJpg,
             },
             {
               title: "Bulk Convert to ZIP",
-              description:
-                "Convert every page at once. Preview thumbnails, download one page, or save all images as a ZIP.",
+              description: "Convert every page at once. Preview thumbnails, download one page, or save all images as a ZIP.",
               icon: IconPhoto,
             },
           ]}
@@ -198,8 +192,7 @@ function RouteComponent() {
             },
             {
               title: "Choose format and DPI",
-              description:
-                "JPG (JPEG) or PNG, then Web (72), Screen (150), or Print (300) DPI for best quality.",
+              description: "JPG (JPEG) or PNG, then Web (72), Screen (150), or Print (300) DPI for best quality.",
             },
             {
               title: "Convert",
@@ -214,10 +207,7 @@ function RouteComponent() {
         />
       </div>
 
-      <RelatedTools
-        currentToolSlug="pdf-to-jpg"
-        category="PDF"
-      />
+      <RelatedTools currentToolSlug="pdf-to-jpg" category="PDF" />
     </div>
   );
 }

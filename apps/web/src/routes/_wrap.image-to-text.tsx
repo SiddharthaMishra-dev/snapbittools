@@ -104,9 +104,7 @@ function RouteComponent() {
       <div className="w-full max-w-7xl flex-1 flex flex-col mx-auto">
         <div className="min-h-screen flex flex-col items-center justify-center">
           <div className="w-full max-w-5xl mt-6 mb-12 text-center mx-auto">
-            <h1 className="text-2xl sm:text-5xl font-bold text-theme-heading mb-2 tracking-tight text-shadow-sm">
-              Image to Text
-            </h1>
+            <h1 className="text-2xl sm:text-5xl font-bold text-theme-heading mb-2 tracking-tight text-shadow-sm">Image to Text</h1>
             <p className="text-sm sm:text-base text-theme-muted max-w-2xl mx-auto">
               Extract text from image files, photos, and screenshots, then copy it in one click. Free, private OCR that runs in your
               browser.
@@ -115,12 +113,7 @@ function RouteComponent() {
 
           <MirageVisionTool />
         </div>
-        <ToolContentDisplay
-          title={content.title}
-          intro={content.intro}
-          benefits={content.benefits}
-          useCases={content.useCases}
-        />
+        <ToolContentDisplay title={content.title} intro={content.intro} benefits={content.benefits} useCases={content.useCases} />
 
         <ToolInfo
           title="Image to Text (OCR)"
@@ -134,47 +127,38 @@ function RouteComponent() {
             },
             {
               title: "Explain images with AI",
-              description:
-                "Summarizes the scene, explains its reasoning, and finds objects with boxes, masks, attributes, and relations.",
+              description: "Summarizes the scene, explains its reasoning, and finds objects with boxes, masks, attributes, and relations.",
               icon: IconEye,
             },
             {
               title: "Private by design",
-              description:
-                "Runs in a Web Worker on WebAssembly. Your image never leaves your device.",
+              description: "Runs in a Web Worker on WebAssembly. Your image never leaves your device.",
               icon: IconLock,
             },
           ]}
           steps={[
             {
               title: "Add an image",
-              description:
-                "Drop a photo, scan, or screenshot, choose a file, or paste with Ctrl+V.",
+              description: "Drop a photo, scan, or screenshot, choose a file, or paste with Ctrl+V.",
             },
             {
               title: "Let Mirage read it",
-              description:
-                "Text extraction starts right away. The model downloads once on first use.",
+              description: "Text extraction starts right away. The model downloads once on first use.",
             },
             {
               title: "Review the result",
-              description:
-                "Hover a line to see where it is on the image. Fix any mistakes in the text box.",
+              description: "Hover a line to see where it is on the image. Fix any mistakes in the text box.",
             },
             {
               title: "Copy text from the image",
-              description:
-                "Copy the extracted text, or save it as TXT. Download the full Mirage output as JSON.",
+              description: "Copy the extracted text, or save it as TXT. Download the full Mirage output as JSON.",
             },
           ]}
           faqs={faqs}
         />
       </div>
 
-      <RelatedTools
-        currentToolSlug="image-to-text"
-        category="Images"
-      />
+      <RelatedTools currentToolSlug="image-to-text" category="Images" />
     </div>
   );
 }

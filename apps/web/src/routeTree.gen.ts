@@ -42,6 +42,7 @@ import { Route as WrapDiffCheckerRouteImport } from './routes/_wrap.diff-checker
 import { Route as WrapFaviconGeneratorRouteImport } from './routes/_wrap.favicon-generator'
 import { Route as WrapFormatJsonOnlineRouteImport } from './routes/_wrap.format-json-online'
 import { Route as WrapFreePdfToolsOfflineMergeSplitCompressRouteImport } from './routes/_wrap.free-pdf-tools-offline-merge-split-compress'
+import { Route as WrapFreeQrCodeGeneratorGuideRouteImport } from './routes/_wrap.free-qr-code-generator-guide'
 import { Route as WrapHashGeneratorRouteImport } from './routes/_wrap.hash-generator'
 import { Route as WrapHeicToJpgRouteImport } from './routes/_wrap.heic-to-jpg'
 import { Route as WrapHowOcrWorksInTheBrowserRouteImport } from './routes/_wrap.how-ocr-works-in-the-browser'
@@ -84,6 +85,7 @@ import { Route as WrapValidateJsonOnlineRouteImport } from './routes/_wrap.valid
 import { Route as WrapWebpToJpgRouteImport } from './routes/_wrap.webp-to-jpg'
 import { Route as WrapWebpToPngRouteImport } from './routes/_wrap.webp-to-png'
 import { Route as WrapWordCounterRouteImport } from './routes/_wrap.word-counter'
+import { Route as WrapDevIconsRouteImport } from './routes/_wrap.dev.icons'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -256,6 +258,12 @@ const WrapFreePdfToolsOfflineMergeSplitCompressRoute =
   WrapFreePdfToolsOfflineMergeSplitCompressRouteImport.update({
     id: '/free-pdf-tools-offline-merge-split-compress',
     path: '/free-pdf-tools-offline-merge-split-compress',
+    getParentRoute: () => WrapRoute,
+  } as any)
+const WrapFreeQrCodeGeneratorGuideRoute =
+  WrapFreeQrCodeGeneratorGuideRouteImport.update({
+    id: '/free-qr-code-generator-guide',
+    path: '/free-qr-code-generator-guide',
     getParentRoute: () => WrapRoute,
   } as any)
 const WrapHashGeneratorRoute = WrapHashGeneratorRouteImport.update({
@@ -475,6 +483,11 @@ const WrapWordCounterRoute = WrapWordCounterRouteImport.update({
   path: '/word-counter',
   getParentRoute: () => WrapRoute,
 } as any)
+const WrapDevIconsRoute = WrapDevIconsRouteImport.update({
+  id: '/dev/icons',
+  path: '/dev/icons',
+  getParentRoute: () => WrapRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -509,6 +522,7 @@ export interface FileRoutesByFullPath {
   '/favicon-generator': typeof WrapFaviconGeneratorRoute
   '/format-json-online': typeof WrapFormatJsonOnlineRoute
   '/free-pdf-tools-offline-merge-split-compress': typeof WrapFreePdfToolsOfflineMergeSplitCompressRoute
+  '/free-qr-code-generator-guide': typeof WrapFreeQrCodeGeneratorGuideRoute
   '/hash-generator': typeof WrapHashGeneratorRoute
   '/heic-to-jpg': typeof WrapHeicToJpgRoute
   '/how-ocr-works-in-the-browser': typeof WrapHowOcrWorksInTheBrowserRoute
@@ -551,6 +565,7 @@ export interface FileRoutesByFullPath {
   '/webp-to-jpg': typeof WrapWebpToJpgRoute
   '/webp-to-png': typeof WrapWebpToPngRoute
   '/word-counter': typeof WrapWordCounterRoute
+  '/dev/icons': typeof WrapDevIconsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -585,6 +600,7 @@ export interface FileRoutesByTo {
   '/favicon-generator': typeof WrapFaviconGeneratorRoute
   '/format-json-online': typeof WrapFormatJsonOnlineRoute
   '/free-pdf-tools-offline-merge-split-compress': typeof WrapFreePdfToolsOfflineMergeSplitCompressRoute
+  '/free-qr-code-generator-guide': typeof WrapFreeQrCodeGeneratorGuideRoute
   '/hash-generator': typeof WrapHashGeneratorRoute
   '/heic-to-jpg': typeof WrapHeicToJpgRoute
   '/how-ocr-works-in-the-browser': typeof WrapHowOcrWorksInTheBrowserRoute
@@ -627,6 +643,7 @@ export interface FileRoutesByTo {
   '/webp-to-jpg': typeof WrapWebpToJpgRoute
   '/webp-to-png': typeof WrapWebpToPngRoute
   '/word-counter': typeof WrapWordCounterRoute
+  '/dev/icons': typeof WrapDevIconsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -663,6 +680,7 @@ export interface FileRoutesById {
   '/_wrap/favicon-generator': typeof WrapFaviconGeneratorRoute
   '/_wrap/format-json-online': typeof WrapFormatJsonOnlineRoute
   '/_wrap/free-pdf-tools-offline-merge-split-compress': typeof WrapFreePdfToolsOfflineMergeSplitCompressRoute
+  '/_wrap/free-qr-code-generator-guide': typeof WrapFreeQrCodeGeneratorGuideRoute
   '/_wrap/hash-generator': typeof WrapHashGeneratorRoute
   '/_wrap/heic-to-jpg': typeof WrapHeicToJpgRoute
   '/_wrap/how-ocr-works-in-the-browser': typeof WrapHowOcrWorksInTheBrowserRoute
@@ -705,6 +723,7 @@ export interface FileRoutesById {
   '/_wrap/webp-to-jpg': typeof WrapWebpToJpgRoute
   '/_wrap/webp-to-png': typeof WrapWebpToPngRoute
   '/_wrap/word-counter': typeof WrapWordCounterRoute
+  '/_wrap/dev/icons': typeof WrapDevIconsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -741,6 +760,7 @@ export interface FileRouteTypes {
     | '/favicon-generator'
     | '/format-json-online'
     | '/free-pdf-tools-offline-merge-split-compress'
+    | '/free-qr-code-generator-guide'
     | '/hash-generator'
     | '/heic-to-jpg'
     | '/how-ocr-works-in-the-browser'
@@ -783,6 +803,7 @@ export interface FileRouteTypes {
     | '/webp-to-jpg'
     | '/webp-to-png'
     | '/word-counter'
+    | '/dev/icons'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -817,6 +838,7 @@ export interface FileRouteTypes {
     | '/favicon-generator'
     | '/format-json-online'
     | '/free-pdf-tools-offline-merge-split-compress'
+    | '/free-qr-code-generator-guide'
     | '/hash-generator'
     | '/heic-to-jpg'
     | '/how-ocr-works-in-the-browser'
@@ -859,6 +881,7 @@ export interface FileRouteTypes {
     | '/webp-to-jpg'
     | '/webp-to-png'
     | '/word-counter'
+    | '/dev/icons'
   id:
     | '__root__'
     | '/'
@@ -894,6 +917,7 @@ export interface FileRouteTypes {
     | '/_wrap/favicon-generator'
     | '/_wrap/format-json-online'
     | '/_wrap/free-pdf-tools-offline-merge-split-compress'
+    | '/_wrap/free-qr-code-generator-guide'
     | '/_wrap/hash-generator'
     | '/_wrap/heic-to-jpg'
     | '/_wrap/how-ocr-works-in-the-browser'
@@ -936,6 +960,7 @@ export interface FileRouteTypes {
     | '/_wrap/webp-to-jpg'
     | '/_wrap/webp-to-png'
     | '/_wrap/word-counter'
+    | '/_wrap/dev/icons'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -1184,6 +1209,13 @@ declare module '@tanstack/react-router' {
       path: '/free-pdf-tools-offline-merge-split-compress'
       fullPath: '/free-pdf-tools-offline-merge-split-compress'
       preLoaderRoute: typeof WrapFreePdfToolsOfflineMergeSplitCompressRouteImport
+      parentRoute: typeof WrapRoute
+    }
+    '/_wrap/free-qr-code-generator-guide': {
+      id: '/_wrap/free-qr-code-generator-guide'
+      path: '/free-qr-code-generator-guide'
+      fullPath: '/free-qr-code-generator-guide'
+      preLoaderRoute: typeof WrapFreeQrCodeGeneratorGuideRouteImport
       parentRoute: typeof WrapRoute
     }
     '/_wrap/hash-generator': {
@@ -1480,6 +1512,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WrapWordCounterRouteImport
       parentRoute: typeof WrapRoute
     }
+    '/_wrap/dev/icons': {
+      id: '/_wrap/dev/icons'
+      path: '/dev/icons'
+      fullPath: '/dev/icons'
+      preLoaderRoute: typeof WrapDevIconsRouteImport
+      parentRoute: typeof WrapRoute
+    }
   }
 }
 
@@ -1505,6 +1544,7 @@ interface WrapRouteChildren {
   WrapFaviconGeneratorRoute: typeof WrapFaviconGeneratorRoute
   WrapFormatJsonOnlineRoute: typeof WrapFormatJsonOnlineRoute
   WrapFreePdfToolsOfflineMergeSplitCompressRoute: typeof WrapFreePdfToolsOfflineMergeSplitCompressRoute
+  WrapFreeQrCodeGeneratorGuideRoute: typeof WrapFreeQrCodeGeneratorGuideRoute
   WrapHashGeneratorRoute: typeof WrapHashGeneratorRoute
   WrapHeicToJpgRoute: typeof WrapHeicToJpgRoute
   WrapHowOcrWorksInTheBrowserRoute: typeof WrapHowOcrWorksInTheBrowserRoute
@@ -1547,6 +1587,7 @@ interface WrapRouteChildren {
   WrapWebpToJpgRoute: typeof WrapWebpToJpgRoute
   WrapWebpToPngRoute: typeof WrapWebpToPngRoute
   WrapWordCounterRoute: typeof WrapWordCounterRoute
+  WrapDevIconsRoute: typeof WrapDevIconsRoute
 }
 
 const WrapRouteChildren: WrapRouteChildren = {
@@ -1574,6 +1615,7 @@ const WrapRouteChildren: WrapRouteChildren = {
   WrapFormatJsonOnlineRoute: WrapFormatJsonOnlineRoute,
   WrapFreePdfToolsOfflineMergeSplitCompressRoute:
     WrapFreePdfToolsOfflineMergeSplitCompressRoute,
+  WrapFreeQrCodeGeneratorGuideRoute: WrapFreeQrCodeGeneratorGuideRoute,
   WrapHashGeneratorRoute: WrapHashGeneratorRoute,
   WrapHeicToJpgRoute: WrapHeicToJpgRoute,
   WrapHowOcrWorksInTheBrowserRoute: WrapHowOcrWorksInTheBrowserRoute,
@@ -1617,6 +1659,7 @@ const WrapRouteChildren: WrapRouteChildren = {
   WrapWebpToJpgRoute: WrapWebpToJpgRoute,
   WrapWebpToPngRoute: WrapWebpToPngRoute,
   WrapWordCounterRoute: WrapWordCounterRoute,
+  WrapDevIconsRoute: WrapDevIconsRoute,
 }
 
 const WrapRouteWithChildren = WrapRoute._addFileChildren(WrapRouteChildren)

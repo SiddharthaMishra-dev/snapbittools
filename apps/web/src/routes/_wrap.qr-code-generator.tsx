@@ -102,7 +102,8 @@ function RouteComponent() {
             },
             {
               title: "Checked before you download",
-              description: "Every code is decoded in your browser to confirm it reads back correctly, with warnings for low contrast or busy designs.",
+              description:
+                "Every code is decoded in your browser to confirm it reads back correctly, with warnings for low contrast or busy designs.",
               icon: IconScan,
             },
             {

@@ -567,11 +567,7 @@ function RouteComponent() {
                       Clear Image
                     </button>
 
-                    <button
-                      onClick={downloadCroppedImage}
-                      disabled={!isCrop}
-                      className={cn(tc.btnSuccess, "px-6 py-2")}
-                    >
+                    <button onClick={downloadCroppedImage} disabled={!isCrop} className={cn(tc.btnSuccess, "px-6 py-2")}>
                       <IconDownload className="w-4 h-4" />
                       <span>Download Cropped Image</span>
                     </button>
@@ -582,52 +578,52 @@ function RouteComponent() {
           </div>
         </div>
         <ToolContentDisplay
-            title={toolContent["image-cropper"].title}
-            intro={toolContent["image-cropper"].intro}
-            benefits={toolContent["image-cropper"].benefits}
-            useCases={toolContent["image-cropper"].useCases}
-          />
+          title={toolContent["image-cropper"].title}
+          intro={toolContent["image-cropper"].intro}
+          benefits={toolContent["image-cropper"].benefits}
+          useCases={toolContent["image-cropper"].useCases}
+        />
 
-          <ToolInfo
-            title="Image Cropper"
-            description="Our Image Cropper provides professional-grade image editing capabilities directly in your browser. Easily crop to specific aspect ratios, rotate images for better alignment, or flip them horizontally and vertically to get the perfect composition."
-            features={[
-              {
-                title: "Precision Editing",
-                description: "Manually adjust crop coordinates and dimensions or use the intuitive on-canvas handles for visual editing.",
-                icon: IconCrop,
-              },
-              {
-                title: "Transformation Tools",
-                description: "Rotate images in 90-degree increments and flip them along both axes with a single click.",
-                icon: IconArrowsMaximize,
-              },
-              {
-                title: "Zero Uploads",
-                description: "Edit your photos with full confidence in your privacy. No data ever leaves your device.",
-                icon: IconLock,
-              },
-            ]}
-            steps={[
-              {
-                title: "Upload Image",
-                description: "Select an image from your device or use drag and drop to start editing.",
-              },
-              {
-                title: "Toggle Crop",
-                description: 'Click "Show Crop" to activate the cropping boundary on your image.',
-              },
-              {
-                title: "Adjust Boundary",
-                description: "Drag the crop box or use the corner handles to select the area you want to keep.",
-              },
-              {
-                title: "Save & Download",
-                description: "Configure your export options like format or quality and download your final cropped image.",
-              },
-            ]}
-            faqs={faqs}
-          />
+        <ToolInfo
+          title="Image Cropper"
+          description="Our Image Cropper provides professional-grade image editing capabilities directly in your browser. Easily crop to specific aspect ratios, rotate images for better alignment, or flip them horizontally and vertically to get the perfect composition."
+          features={[
+            {
+              title: "Precision Editing",
+              description: "Manually adjust crop coordinates and dimensions or use the intuitive on-canvas handles for visual editing.",
+              icon: IconCrop,
+            },
+            {
+              title: "Transformation Tools",
+              description: "Rotate images in 90-degree increments and flip them along both axes with a single click.",
+              icon: IconArrowsMaximize,
+            },
+            {
+              title: "Zero Uploads",
+              description: "Edit your photos with full confidence in your privacy. No data ever leaves your device.",
+              icon: IconLock,
+            },
+          ]}
+          steps={[
+            {
+              title: "Upload Image",
+              description: "Select an image from your device or use drag and drop to start editing.",
+            },
+            {
+              title: "Toggle Crop",
+              description: 'Click "Show Crop" to activate the cropping boundary on your image.',
+            },
+            {
+              title: "Adjust Boundary",
+              description: "Drag the crop box or use the corner handles to select the area you want to keep.",
+            },
+            {
+              title: "Save & Download",
+              description: "Configure your export options like format or quality and download your final cropped image.",
+            },
+          ]}
+          faqs={faqs}
+        />
         <RelatedTools currentToolSlug="image-cropper" category="Images" />
       </div>
     </div>

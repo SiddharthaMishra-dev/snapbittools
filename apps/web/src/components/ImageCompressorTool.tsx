@@ -275,7 +275,9 @@ export function ImageCompressorTool() {
                       <span className="text-sm font-medium dark:text-gray-200 text-gray-800">Preserve original format</span>
                     </label>
                     <p className="text-xs text-theme-muted mt-1">
-                      {preserveFormat ? "Keep original file formats (PNG, JPEG, etc.)" : "Convert all images to JPEG for better compression"}
+                      {preserveFormat
+                        ? "Keep original file formats (PNG, JPEG, etc.)"
+                        : "Convert all images to JPEG for better compression"}
                     </p>
                   </div>
 

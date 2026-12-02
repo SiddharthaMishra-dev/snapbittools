@@ -123,15 +123,18 @@ function FormatArt() {
 function BackgroundArt() {
   const checker = {
     backgroundColor: "var(--theme-surface)",
-    backgroundImage:
-      "conic-gradient(var(--theme-surface-muted) 25%, transparent 0 50%, var(--theme-surface-muted) 0 75%, transparent 0)",
+    backgroundImage: "conic-gradient(var(--theme-surface-muted) 25%, transparent 0 50%, var(--theme-surface-muted) 0 75%, transparent 0)",
     backgroundSize: "14px 14px",
   };
   return (
     <div className={`${card} relative h-32 w-48 overflow-hidden`}>
       <div className="absolute inset-y-0 left-0 w-1/2 bg-linear-to-br from-sky-200 to-emerald-200 dark:from-sky-900 dark:to-emerald-900" />
       <div className="absolute inset-y-0 right-0 w-1/2" style={checker} />
-      <IconPlant2 size={72} stroke={1.5} className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-emerald-700 dark:text-emerald-300" />
+      <IconPlant2
+        size={72}
+        stroke={1.5}
+        className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-emerald-700 dark:text-emerald-300"
+      />
       <div className="absolute inset-y-0 left-1/2 w-0.5 -translate-x-1/2 bg-white shadow" />
       <div className="absolute left-1/2 top-1/2 flex size-6 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white shadow-md">
         <span className="h-2.5 w-1 rounded-full border-x border-gray-400" />
@@ -220,7 +223,10 @@ function SheetArt() {
         <div className="grid grid-cols-[20px_repeat(4,1fr)] border-b border-theme-border bg-theme-surface-muted text-[10px] font-medium text-theme-muted">
           <span />
           {cols.map((c) => (
-            <span key={c} className={`border-l border-theme-border py-1 text-center ${c === "C" ? "bg-brand-primary/10 text-brand-primary" : ""}`}>
+            <span
+              key={c}
+              className={`border-l border-theme-border py-1 text-center ${c === "C" ? "bg-brand-primary/10 text-brand-primary" : ""}`}
+            >
               {c}
             </span>
           ))}

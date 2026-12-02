@@ -240,7 +240,7 @@ function ToolSearchDialog({ open, onOpenChange, isMac }: { open: boolean; onOpen
                           goToTool(tool);
                         }}
                         className={cn(
-                          "flex w-full items-start gap-3 rounded-xl px-2.5 py-2.5 text-left transition-colors",
+                          "group flex w-full items-start gap-3 rounded-xl px-2.5 py-2.5 text-left transition-colors",
                           active ? "bg-theme-nav-link-hover-bg" : "hover:bg-theme-surface-muted",
                         )}
                       >

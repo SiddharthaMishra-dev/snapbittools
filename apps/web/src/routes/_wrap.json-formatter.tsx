@@ -36,7 +36,8 @@ export const Route = createFileRoute("/_wrap/json-formatter")({
   head: () =>
     getSeoMetadata({
       title: "Free JSON Formatter & Validator – No Upload",
-      description: "Format, beautify, validate, and minify JSON in your browser. No uploads, no accounts. Fast and private JSON tools for developers.",
+      description:
+        "Format, beautify, validate, and minify JSON in your browser. No uploads, no accounts. Fast and private JSON tools for developers.",
       keywords: ["json formatter", "json validator", "beautify json", "minify json", "json editor"],
       url: "/json-formatter",
       type: "software",

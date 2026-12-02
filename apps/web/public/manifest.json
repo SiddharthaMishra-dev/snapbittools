@@ -1,5 +1,5 @@
 {
-  "name": "SnapBit Tools - Developer Utilities",
+  "name": "SnapBit Tools",
   "short_name": "SnapBit Tools",
   "description": "Free online image processing tools. Convert images to Base64, compress files, change formats, crop images, and format JSON with data never leaving your device.",
   "icons": [
@@ -13,7 +13,6 @@
       "sizes": "512x512",
       "type": "image/png"
     }
-  ],
   ],
   "start_url": ".",
   "display": "standalone",

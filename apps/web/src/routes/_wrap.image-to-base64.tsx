@@ -36,7 +36,8 @@ export const Route = createFileRoute("/_wrap/image-to-base64")({
   head: () =>
     getSeoMetadata({
       title: "Image to Base64 Converter – Free & Private",
-      description: "Convert images to Base64 instantly in your browser. No uploads, no tracking. Free, fast, and private for developers and designers.",
+      description:
+        "Convert images to Base64 instantly in your browser. No uploads, no tracking. Free, fast, and private for developers and designers.",
       keywords: [
         "jpg to base64",
         "png to base64",
@@ -107,67 +108,68 @@ function RouteComponent() {
       <div className="w-full max-w-7xl flex-1 flex flex-col mx-auto">
         {/* <Breadcrumbs /> */}
         <div className="min-h-screen flex flex-col items-center justify-center">
-
-        <div className="w-full max-w-5xl mt-6  mb-12 text-center mx-auto">
-          <div className="text-center">
-            <h1 className="text-2xl sm:text-5xl font-bold text-theme-heading mb-2 tracking-tight text-shadow-sm">Image to Base64 Converter</h1>
-            {/* <p className="text-md text-theme-muted">Convert images to Base64 instantly. 100% private—no uploads, ever.</p> */}
-          </div>
-        </div>
-
-        <div className="w-full max-w-5xl flex-1 flex flex-col items-center  mx-auto">
-          <div className="rounded-xl shadow-lg mb-6 w-full max-w-5xl border border-theme-border bg-theme-surface px-0 py-4 sm:p-8">
-            <FileDropzone
-              title="Upload image"
-              description="Drag and drop a photo here, or choose a file to convert to Base64."
-              buttonLabel="Select Image"
-              accept="image/*"
-              onFiles={processFiles}
-            />
-          </div>
-
-          {base64Result && (
-            <div className="bg-theme-surface-muted w-full max-w-4xl rounded-xl shadow-lg p-6">
-              <div className="flex justify-between items-center mb-4">
-                <h3 className="text-xl font-semibold text-theme-heading">Base64 Data URI</h3>
-                <button
-                  onClick={copyToClipboard}
-                  className={`px-4 py-2 rounded-lg font-medium transition-all duration-300 cursor-pointer ${
-                    copySuccess
-                      ? "bg-linear-to-b from-green-800 to-green-700 ring-2 ring-green-800/80 shadow-lg text-green-200"
-                      : "bg-linear-to-b from-blue-700 to-blue-600 ring-2 ring-blue-700/80 shadow-lg hover:from-blue-800 hover:to-blue-700 hover:shadow-xl text-blue-100"
-                  }`}
-                >
-                  {copySuccess ? (
-                    <span className="flex items-center space-x-2">
-                      <IconCheck className="h-4 w-4" />
-                      <span>Copied!</span>
-                    </span>
-                  ) : (
-                    <span className="flex items-center space-x-2">
-                      <IconCopy className="h-4 w-4" />
-                      <span>Copy</span>
-                    </span>
-                  )}
-                </button>
-              </div>
-              <textarea
-                value={base64Result}
-                readOnly
-                rows={8}
-                className="w-full p-4 border border-gray-600 rounded-lg bg-theme-surface-muted text-theme-heading font-mono text-sm resize-none focus:outline-none focus:ring-2 focus:ring-blue-500"
-                placeholder="Base64 data will appear here..."
-              />
-              <p className="text-sm text-theme-muted mt-2">Data size: {new Blob([base64Result]).size.toLocaleString()} bytes</p>
+          <div className="w-full max-w-5xl mt-6  mb-12 text-center mx-auto">
+            <div className="text-center">
+              <h1 className="text-2xl sm:text-5xl font-bold text-theme-heading mb-2 tracking-tight text-shadow-sm">
+                Image to Base64 Converter
+              </h1>
+              {/* <p className="text-md text-theme-muted">Convert images to Base64 instantly. 100% private—no uploads, ever.</p> */}
             </div>
-          )}
-
-          <div className="text-center mt-2">
-            <p className="text-theme-muted text-xs">
-              <sup>*</sup>All major formats supported: JPG, PNG, GIF, SVG, WebP & more.
-            </p>
           </div>
-        </div>          
+
+          <div className="w-full max-w-5xl flex-1 flex flex-col items-center  mx-auto">
+            <div className="rounded-xl shadow-lg mb-6 w-full max-w-5xl border border-theme-border bg-theme-surface px-0 py-4 sm:p-8">
+              <FileDropzone
+                title="Upload image"
+                description="Drag and drop a photo here, or choose a file to convert to Base64."
+                buttonLabel="Select Image"
+                accept="image/*"
+                onFiles={processFiles}
+              />
+            </div>
+
+            {base64Result && (
+              <div className="bg-theme-surface-muted w-full max-w-4xl rounded-xl shadow-lg p-6">
+                <div className="flex justify-between items-center mb-4">
+                  <h3 className="text-xl font-semibold text-theme-heading">Base64 Data URI</h3>
+                  <button
+                    onClick={copyToClipboard}
+                    className={`px-4 py-2 rounded-lg font-medium transition-all duration-300 cursor-pointer ${
+                      copySuccess
+                        ? "bg-linear-to-b from-green-800 to-green-700 ring-2 ring-green-800/80 shadow-lg text-green-200"
+                        : "bg-linear-to-b from-blue-700 to-blue-600 ring-2 ring-blue-700/80 shadow-lg hover:from-blue-800 hover:to-blue-700 hover:shadow-xl text-blue-100"
+                    }`}
+                  >
+                    {copySuccess ? (
+                      <span className="flex items-center space-x-2">
+                        <IconCheck className="h-4 w-4" />
+                        <span>Copied!</span>
+                      </span>
+                    ) : (
+                      <span className="flex items-center space-x-2">
+                        <IconCopy className="h-4 w-4" />
+                        <span>Copy</span>
+                      </span>
+                    )}
+                  </button>
+                </div>
+                <textarea
+                  value={base64Result}
+                  readOnly
+                  rows={8}
+                  className="w-full p-4 border border-gray-600 rounded-lg bg-theme-surface-muted text-theme-heading font-mono text-sm resize-none focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  placeholder="Base64 data will appear here..."
+                />
+                <p className="text-sm text-theme-muted mt-2">Data size: {new Blob([base64Result]).size.toLocaleString()} bytes</p>
+              </div>
+            )}
+
+            <div className="text-center mt-2">
+              <p className="text-theme-muted text-xs">
+                <sup>*</sup>All major formats supported: JPG, PNG, GIF, SVG, WebP & more.
+              </p>
+            </div>
+          </div>
         </div>
 
         <ToolContentDisplay

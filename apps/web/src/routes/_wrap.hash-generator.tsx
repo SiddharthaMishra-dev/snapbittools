@@ -50,17 +50,8 @@ export const Route = createFileRoute("/_wrap/hash-generator")({
   head: () =>
     getSeoMetadata({
       title: "Hash Generator | SHA-256 Checksum Online | SnapBit Tools",
-      description:
-        "Generate SHA-256, SHA-384, SHA-512, and SHA-1 checksums for text or files in your browser. No upload, no account.",
-      keywords: [
-        "hash generator",
-        "sha256 online",
-        "sha256 checksum",
-        "file hash",
-        "sha512",
-        "sha1 checksum",
-        "checksum without upload",
-      ],
+      description: "Generate SHA-256, SHA-384, SHA-512, and SHA-1 checksums for text or files in your browser. No upload, no account.",
+      keywords: ["hash generator", "sha256 online", "sha256 checksum", "file hash", "sha512", "sha1 checksum", "checksum without upload"],
       url: "/hash-generator",
       type: "software",
       faqs,
@@ -195,12 +186,7 @@ function HashGeneratorPage() {
                   <IconTrash className="w-4 h-4" />
                   Clear
                 </button>
-                <input
-                  ref={fileInputRef}
-                  type="file"
-                  className="sr-only"
-                  onChange={(event) => takeFile(event.target.files?.[0])}
-                />
+                <input ref={fileInputRef} type="file" className="sr-only" onChange={(event) => takeFile(event.target.files?.[0])} />
               </div>
             </section>
 
@@ -240,8 +226,7 @@ function HashGeneratorPage() {
                   </p>
                   {file && (
                     <p className="mt-3 text-sm text-theme-heading">
-                      {file.name}{" "}
-                      <span className="text-theme-muted">({file.size.toLocaleString()} bytes)</span>
+                      {file.name} <span className="text-theme-muted">({file.size.toLocaleString()} bytes)</span>
                     </p>
                   )}
                 </div>
@@ -294,7 +279,11 @@ function HashGeneratorPage() {
                         <button
                           type="button"
                           onClick={() => void copyHex(row.algorithm, row.hex)}
-                          className={cn(tc.btn, "px-3 py-1.5 text-sm", copied === row.algorithm ? "theme-btn-success" : "theme-btn-secondary")}
+                          className={cn(
+                            tc.btn,
+                            "px-3 py-1.5 text-sm",
+                            copied === row.algorithm ? "theme-btn-success" : "theme-btn-secondary",
+                          )}
                         >
                           {copied === row.algorithm ? <IconCheck className="w-4 h-4" /> : <IconCopy className="w-4 h-4" />}
                           {copied === row.algorithm ? "Copied" : "Copy"}

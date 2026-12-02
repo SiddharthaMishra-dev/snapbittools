@@ -134,9 +134,7 @@ describe("styleWarnings", () => {
     expect(contrastRatio("#000000", "#ffffff")).toBeCloseTo(21);
     const ids = styleWarnings({ ...baseStyle, foreground: "#dddddd", background: "#ffffff" }, null).map((w) => w.id);
     expect(ids).toContain("contrast");
-    expect(styleWarnings({ ...baseStyle, foreground: "#ffffff", background: "#000000" }, null).map((w) => w.id)).toEqual([
-      "inverted",
-    ]);
+    expect(styleWarnings({ ...baseStyle, foreground: "#ffffff", background: "#000000" }, null).map((w) => w.id)).toEqual(["inverted"]);
     expect(styleWarnings(baseStyle, null)).toEqual([]);
   });
 });

@@ -34,10 +34,7 @@ export function HeroCategoryIcon({ category, tick, colorOffset, delay = 0 }: Her
   const shown = reduceMotion ? { opacity: 1 } : { opacity: 1, scale: 1, filter: "blur(0px)" };
 
   return (
-    <span
-      aria-hidden="true"
-      className="relative mx-[0.18em] inline-flex size-[0.9em] shrink-0 items-center justify-center align-[-0.12em]"
-    >
+    <span aria-hidden="true" className="relative mx-[0.18em] inline-flex size-[0.9em] shrink-0 items-center justify-center align-[-0.12em]">
       {/* Squircle background with Tailwind shadow-md equivalent (drop-shadow follows the SVG shape) */}
       <svg
         viewBox="0 0 100 100"
@@ -64,7 +61,7 @@ export function HeroCategoryIcon({ category, tick, colorOffset, delay = 0 }: Her
           transition={transition}
           className="absolute inset-0 flex items-center justify-center text-white will-change-[transform,filter,opacity]"
         >
-          <Icon className="size-[55%]" stroke={2} />
+          <Icon className="size-[55%]" stroke={2} play="mount" />
         </motion.span>
       </AnimatePresence>
     </span>

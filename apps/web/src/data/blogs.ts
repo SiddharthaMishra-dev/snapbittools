@@ -1,5 +1,14 @@
 export const blogPosts = [
   {
+    title: "Free QR Code Generator Guide: Features, Uses & How to Make a Custom QR Code (2026)",
+    description:
+      "How a free QR code generator works, where QR codes are used, and how to create a custom, scannable QR code with a logo. No sign-up, no expiration.",
+    href: "/free-qr-code-generator-guide",
+    category: "Utility Tools",
+    publishedAt: "December 2, 2026",
+    readTime: "11 min read",
+  },
+  {
     title: "How OCR Works in the Browser: Frontend Text Recognition Explained (2026)",
     description:
       "How OCR works in the frontend: image decoding, preprocessing, text detection, and recognition with WebAssembly, Web Workers, and on-device AI. No upload needed.",

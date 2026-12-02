@@ -43,11 +43,7 @@ export function escapeWifi(value: string): string {
 
 /** vCard text values escape backslash, comma, semicolon, and newlines. */
 export function escapeVcard(value: string): string {
-  return value
-    .replace(/\\/g, "\\\\")
-    .replace(/\r?\n/g, "\\n")
-    .replace(/,/g, "\\,")
-    .replace(/;/g, "\\;");
+  return value.replace(/\\/g, "\\\\").replace(/\r?\n/g, "\\n").replace(/,/g, "\\,").replace(/;/g, "\\;");
 }
 
 function cleanPhone(phone: string): string {
@@ -256,12 +252,9 @@ function blobModule(x: number, y: number, tl: boolean, tr: boolean, br: boolean,
 function dataPath(matrix: QrMatrix, style: Pick<QrStyle, "dotStyle">, cleared: Box | null): string {
   const { size } = matrix;
   const alignments = visibleAlignments(matrix.version, cleared);
-  const inAlignment = (row: number, col: number) =>
-    alignments.some(([r, c]) => row >= r && row < r + 5 && col >= c && col < c + 5);
-  const skip = (row: number, col: number) =>
-    isInFinder(row, col, size) || overlapsBox(row, col, 1, cleared) || inAlignment(row, col);
-  const on = (row: number, col: number) =>
-    row >= 0 && col >= 0 && row < size && col < size && !skip(row, col) && matrix.isDark(row, col);
+  const inAlignment = (row: number, col: number) => alignments.some(([r, c]) => row >= r && row < r + 5 && col >= c && col < c + 5);
+  const skip = (row: number, col: number) => isInFinder(row, col, size) || overlapsBox(row, col, 1, cleared) || inAlignment(row, col);
+  const on = (row: number, col: number) => row >= 0 && col >= 0 && row < size && col < size && !skip(row, col) && matrix.isDark(row, col);
 
   const parts: string[] = [];
 

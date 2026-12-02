@@ -254,15 +254,13 @@ export const Route = createFileRoute("/_wrap/free-pdf-tools-offline-merge-split-
           "@type": "WebPage",
           "@id": `${SITE}${PATH}`,
         },
-        keywords:
-          "free pdf tools that work offline, merge pdf without upload, split pdf offline, compress pdf without uploading",
+        keywords: "free pdf tools that work offline, merge pdf without upload, split pdf offline, compress pdf without uploading",
         articleSection: "PDF Tools",
         inLanguage: "en-US",
         about: {
           "@type": "Thing",
           name: "Offline PDF tools",
-          description:
-            "Browser tools that merge, split, and compress PDFs without uploading the file",
+          description: "Browser tools that merge, split, and compress PDFs without uploading the file",
         },
       },
     }),
@@ -279,10 +277,7 @@ function BlogPage() {
               PDF Tools
             </span>
             <span className="text-theme-body">·</span>
-            <time
-              dateTime={PUBLISHED_DATE}
-              className="text-theme-muted text-xs"
-            >
+            <time dateTime={PUBLISHED_DATE} className="text-theme-muted text-xs">
               November 4, 2026
             </time>
             <span className="text-theme-body">·</span>
@@ -294,16 +289,10 @@ function BlogPage() {
           </h1>
 
           <p className="text-lg text-theme-muted leading-relaxed">
-            A contract, a scan, and a slide deck should not have to leave your computer just to
-            become one file. This guide shows how to{" "}
-            <strong className="text-theme-heading font-medium">
-              merge, split, and compress PDFs without an upload
-            </strong>
-            , using the free tools on{" "}
-            <Link
-              to="/pdf-tools"
-              className="text-brand-primary hover:text-brand-hover hover:underline"
-            >
+            A contract, a scan, and a slide deck should not have to leave your computer just to become one file. This guide shows how to{" "}
+            <strong className="text-theme-heading font-medium">merge, split, and compress PDFs without an upload</strong>, using the free
+            tools on{" "}
+            <Link to="/pdf-tools" className="text-brand-primary hover:text-brand-hover hover:underline">
               SnapBit PDF tools
             </Link>
             . Every step runs in the browser.
@@ -316,10 +305,7 @@ function BlogPage() {
             <div>
               <p className="text-sm font-medium text-theme-heading">Siddhartha Mishra</p>
               <p className="text-xs text-theme-muted">
-                <a
-                  href={SITE}
-                  className="hover:text-brand-primary transition-colors"
-                >
+                <a href={SITE} className="hover:text-brand-primary transition-colors">
                   SnapBit Tools
                 </a>
               </p>
@@ -329,58 +315,28 @@ function BlogPage() {
 
         <div className="mb-10 p-5 bg-brand-primary/10 border border-brand-primary/30 rounded-lg flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <p className="text-sm text-theme-body leading-relaxed">
-            Start with the three jobs people do most: merge, split, and compress. All three stay on
-            your device.
+            Start with the three jobs people do most: merge, split, and compress. All three stay on your device.
           </p>
           <div className="flex flex-wrap gap-2 shrink-0">
-            <Link
-              to="/merge-pdf"
-              className={cn(
-                tc.btnPrimary,
-                "inline-flex items-center gap-2 font-semibold px-4 py-2.5",
-              )}
-            >
+            <Link to="/merge-pdf" className={cn(tc.btnPrimary, "inline-flex items-center gap-2 font-semibold px-4 py-2.5")}>
               Merge PDF
             </Link>
-            <Link
-              to="/split-pdf"
-              className={cn(
-                tc.btnSecondary,
-                "inline-flex items-center gap-2 font-semibold px-4 py-2.5",
-              )}
-            >
+            <Link to="/split-pdf" className={cn(tc.btnSecondary, "inline-flex items-center gap-2 font-semibold px-4 py-2.5")}>
               Split PDF
             </Link>
-            <Link
-              to="/pdf-compressor"
-              className={cn(
-                tc.btnSecondary,
-                "inline-flex items-center gap-2 font-semibold px-4 py-2.5",
-              )}
-            >
+            <Link to="/pdf-compressor" className={cn(tc.btnSecondary, "inline-flex items-center gap-2 font-semibold px-4 py-2.5")}>
               Compress PDF
             </Link>
           </div>
         </div>
 
-        <nav
-          className="mb-14 p-6 bg-theme-surface/50 border border-theme-border rounded-lg"
-          aria-label="Article contents"
-        >
-          <h2 className="text-xs font-semibold text-theme-muted uppercase tracking-wider mb-4">
-            Table of Contents
-          </h2>
+        <nav className="mb-14 p-6 bg-theme-surface/50 border border-theme-border rounded-lg" aria-label="Article contents">
+          <h2 className="text-xs font-semibold text-theme-muted uppercase tracking-wider mb-4">Table of Contents</h2>
           <ol className="space-y-2.5 text-sm">
             {tocItems.map(([href, text]) => (
-              <li
-                key={href}
-                className="flex items-center gap-1.5"
-              >
+              <li key={href} className="flex items-center gap-1.5">
                 <IconChevronRight className="w-3.5 h-3.5 text-theme-body shrink-0" />
-                <a
-                  href={href}
-                  className="text-brand-primary hover:text-brand-hover hover:underline transition-colors"
-                >
+                <a href={href} className="text-brand-primary hover:text-brand-hover hover:underline transition-colors">
                   {text}
                 </a>
               </li>
@@ -389,100 +345,70 @@ function BlogPage() {
         </nav>
 
         <article className="space-y-20">
-          <section
-            id="why-offline-pdf-tools"
-            className="scroll-mt-24"
-          >
-            <h2 className="text-2xl sm:text-3xl font-bold text-theme-heading mb-5">
-              Why offline PDF tools matter
-            </h2>
+          <section id="why-offline-pdf-tools" className="scroll-mt-24">
+            <h2 className="text-2xl sm:text-3xl font-bold text-theme-heading mb-5">Why offline PDF tools matter</h2>
             <p className="text-theme-body leading-relaxed mb-4">
-              PDFs carry the documents people are least willing to hand to a stranger: signed
-              agreements, medical notes, invoices, school records, and unpublished drafts. A typical
-              “free PDF” site still asks you to upload that file, wait in a queue, and download a
+              PDFs carry the documents people are least willing to hand to a stranger: signed agreements, medical notes, invoices, school
+              records, and unpublished drafts. A typical “free PDF” site still asks you to upload that file, wait in a queue, and download a
               result from their server. The page is free. The copy of your document is the price.
             </p>
             <p className="text-theme-body leading-relaxed mb-4">
-              Offline tools avoid that trade. You open a page, the work happens in the tab, and the
-              finished file downloads straight back to your disk. There is no account to create and
-              no archive of your paperwork sitting on someone else’s machine.
+              Offline tools avoid that trade. You open a page, the work happens in the tab, and the finished file downloads straight back to
+              your disk. There is no account to create and no archive of your paperwork sitting on someone else’s machine.
             </p>
             <p className="text-theme-body leading-relaxed">
-              That is the standard for the tools in this guide. If you only need one place to start,
-              the{" "}
-              <Link
-                to="/pdf-tools"
-                className="text-brand-primary hover:text-brand-hover hover:underline"
-              >
+              That is the standard for the tools in this guide. If you only need one place to start, the{" "}
+              <Link to="/pdf-tools" className="text-brand-primary hover:text-brand-hover hover:underline">
                 PDF tools
               </Link>{" "}
-              list has merge, split, reorder, compress, PDF to image, and image to PDF, all built
-              the same way: free PDF tools that work offline, in the browser, without an upload.
+              list has merge, split, reorder, compress, PDF to image, and image to PDF, all built the same way: free PDF tools that work
+              offline, in the browser, without an upload.
             </p>
           </section>
 
-          <section
-            id="what-offline-means"
-            className="scroll-mt-24"
-          >
-            <h2 className="text-2xl sm:text-3xl font-bold text-theme-heading mb-5">
-              What “works offline” means in the browser
-            </h2>
+          <section id="what-offline-means" className="scroll-mt-24">
+            <h2 className="text-2xl sm:text-3xl font-bold text-theme-heading mb-5">What “works offline” means in the browser</h2>
             <p className="text-theme-body leading-relaxed mb-4">
-              “Offline” here means the PDF never leaves the device. You still load the tool page
-              once, the same way you load any website. After that, the file you drop into the page
-              is read by your browser. Merging copies pages locally. Splitting writes new PDFs
-              locally. Compression redraws pages locally. The download is a file your browser
-              created, not a link emailed back from a server.
+              “Offline” here means the PDF never leaves the device. You still load the tool page once, the same way you load any website.
+              After that, the file you drop into the page is read by your browser. Merging copies pages locally. Splitting writes new PDFs
+              locally. Compression redraws pages locally. The download is a file your browser created, not a link emailed back from a
+              server.
             </p>
             <div className="grid sm:grid-cols-2 gap-4 mb-6">
               <div className="p-5 bg-theme-surface border border-theme-border rounded-lg">
-                <h3 className="font-semibold text-theme-heading mb-2">
-                  What stays on your computer
-                </h3>
+                <h3 className="font-semibold text-theme-heading mb-2">What stays on your computer</h3>
                 <p className="text-sm text-theme-muted leading-relaxed">
-                  The PDF itself, the page order you choose, and the file you download. SnapBit does
-                  not receive the document.
+                  The PDF itself, the page order you choose, and the file you download. SnapBit does not receive the document.
                 </p>
               </div>
               <div className="p-5 bg-theme-surface border border-theme-border rounded-lg">
                 <h3 className="font-semibold text-theme-heading mb-2">What you still need</h3>
                 <p className="text-sm text-theme-muted leading-relaxed">
-                  A current browser and enough memory for the file you open. A very large scan can
-                  feel slow because your own device is doing the work.
+                  A current browser and enough memory for the file you open. A very large scan can feel slow because your own device is
+                  doing the work.
                 </p>
               </div>
             </div>
             <p className="text-theme-body leading-relaxed">
-              If a site asks you to wait while it “uploads 100%,” it is not this kind of tool. The
-              jobs below are the ones you can finish when you want a merge, a split, or a smaller
-              PDF without uploading.
+              If a site asks you to wait while it “uploads 100%,” it is not this kind of tool. The jobs below are the ones you can finish
+              when you want a merge, a split, or a smaller PDF without uploading.
             </p>
           </section>
 
-          <section
-            id="merge-pdf"
-            className="scroll-mt-24"
-          >
-            <h2 className="text-2xl sm:text-3xl font-bold text-theme-heading mb-5">
-              Merge PDF files without an upload
-            </h2>
+          <section id="merge-pdf" className="scroll-mt-24">
+            <h2 className="text-2xl sm:text-3xl font-bold text-theme-heading mb-5">Merge PDF files without an upload</h2>
             <p className="text-theme-body leading-relaxed mb-4">
-              Merging is for the moment a packet is still in pieces: a proposal plus exhibits, a
-              resume plus a portfolio, three scanned chapters that should read as one document.{" "}
-              <Link
-                to="/merge-pdf"
-                className="text-brand-primary hover:text-brand-hover hover:underline"
-              >
+              Merging is for the moment a packet is still in pieces: a proposal plus exhibits, a resume plus a portfolio, three scanned
+              chapters that should read as one document.{" "}
+              <Link to="/merge-pdf" className="text-brand-primary hover:text-brand-hover hover:underline">
                 Merge PDF
               </Link>{" "}
               copies the pages from each file, in the order you set, into one new PDF.
             </p>
             <p className="text-theme-body leading-relaxed mb-8">
-              Because the pages are copied and not photographed, selectable text stays selectable.
-              Images stay images. Page size stays the page size of the source. Drag the files into
-              reading order before you run it. The first file in the list becomes the start of the
-              combined PDF.
+              Because the pages are copied and not photographed, selectable text stays selectable. Images stay images. Page size stays the
+              page size of the source. Drag the files into reading order before you run it. The first file in the list becomes the start of
+              the combined PDF.
             </p>
             <div className="space-y-4 mb-8">
               {mergeSteps.map(({ step, title, desc }) => (
@@ -501,49 +427,28 @@ function BlogPage() {
               ))}
             </div>
             <p className="text-theme-body leading-relaxed mb-6">
-              Need to drop a blank page or move a signature sheet before you combine anything? Do
-              that first with{" "}
-              <Link
-                to="/reorder-pdf"
-                className="text-brand-primary hover:text-brand-hover hover:underline"
-              >
+              Need to drop a blank page or move a signature sheet before you combine anything? Do that first with{" "}
+              <Link to="/reorder-pdf" className="text-brand-primary hover:text-brand-hover hover:underline">
                 Reorder PDF
               </Link>
               , then merge. If the source material is photos rather than PDFs, build the file with{" "}
-              <Link
-                to="/image-to-pdf"
-                className="text-brand-primary hover:text-brand-hover hover:underline"
-              >
+              <Link to="/image-to-pdf" className="text-brand-primary hover:text-brand-hover hover:underline">
                 Image to PDF
               </Link>{" "}
               and merge that result with the rest of the packet.
             </p>
-            <Link
-              to="/merge-pdf"
-              className={cn(
-                tc.btnPrimary,
-                "inline-flex items-center gap-2 font-semibold px-6 py-3 group",
-              )}
-            >
+            <Link to="/merge-pdf" className={cn(tc.btnPrimary, "inline-flex items-center gap-2 font-semibold px-6 py-3 group")}>
               Open Merge PDF
               <IconChevronRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
             </Link>
           </section>
 
-          <section
-            id="split-pdf"
-            className="scroll-mt-24"
-          >
-            <h2 className="text-2xl sm:text-3xl font-bold text-theme-heading mb-5">
-              Split a PDF and extract pages
-            </h2>
+          <section id="split-pdf" className="scroll-mt-24">
+            <h2 className="text-2xl sm:text-3xl font-bold text-theme-heading mb-5">Split a PDF and extract pages</h2>
             <p className="text-theme-body leading-relaxed mb-4">
-              Splitting is the opposite job, and it is just as common. Someone asks for “only the
-              signature page,” or you need to send chapter 2 without the rest of the report.{" "}
-              <Link
-                to="/split-pdf"
-                className="text-brand-primary hover:text-brand-hover hover:underline"
-              >
+              Splitting is the opposite job, and it is just as common. Someone asks for “only the signature page,” or you need to send
+              chapter 2 without the rest of the report.{" "}
+              <Link to="/split-pdf" className="text-brand-primary hover:text-brand-hover hover:underline">
                 Split PDF
               </Link>{" "}
               does that on your device in two ways.
@@ -552,16 +457,15 @@ function BlogPage() {
               <div className="p-5 bg-theme-surface border border-theme-border rounded-lg">
                 <h3 className="font-semibold text-theme-heading mb-2">Every page as its own PDF</h3>
                 <p className="text-sm text-theme-muted leading-relaxed">
-                  You download a ZIP named after the original file. Inside is one PDF per page.
-                  Useful when a scanner dumped a whole stack into a single file.
+                  You download a ZIP named after the original file. Inside is one PDF per page. Useful when a scanner dumped a whole stack
+                  into a single file.
                 </p>
               </div>
               <div className="p-5 bg-theme-surface border border-theme-border rounded-lg">
                 <h3 className="font-semibold text-theme-heading mb-2">Cut the file into two</h3>
                 <p className="text-sm text-theme-muted leading-relaxed">
-                  You choose the page where the document should break. The download is a ZIP with
-                  part 1 and part 2. Use this when the front matter and the appendix should travel
-                  separately.
+                  You choose the page where the document should break. The download is a ZIP with part 1 and part 2. Use this when the front
+                  matter and the appendix should travel separately.
                 </p>
               </div>
             </div>
@@ -582,62 +486,41 @@ function BlogPage() {
               ))}
             </div>
             <p className="text-theme-body leading-relaxed">
-              Both options copy pages, so the text in the new files can still be selected. If you
-              need one page as a picture instead of a PDF, switch to{" "}
-              <Link
-                to="/pdf-to-jpg"
-                className="text-brand-primary hover:text-brand-hover hover:underline"
-              >
+              Both options copy pages, so the text in the new files can still be selected. If you need one page as a picture instead of a
+              PDF, switch to{" "}
+              <Link to="/pdf-to-jpg" className="text-brand-primary hover:text-brand-hover hover:underline">
                 PDF to JPG
               </Link>{" "}
-              and export JPG or PNG. If the only thing you want is the photographs already embedded
-              in the file,{" "}
-              <Link
-                to="/pdf-extract-images"
-                className="text-brand-primary hover:text-brand-hover hover:underline"
-              >
+              and export JPG or PNG. If the only thing you want is the photographs already embedded in the file,{" "}
+              <Link to="/pdf-extract-images" className="text-brand-primary hover:text-brand-hover hover:underline">
                 PDF Image Extractor
               </Link>{" "}
-              saves those pictures in a ZIP. That is the private way to split a PDF offline and keep
-              only the pages you meant to share.
+              saves those pictures in a ZIP. That is the private way to split a PDF offline and keep only the pages you meant to share.
             </p>
           </section>
 
-          <section
-            id="compress-pdf"
-            className="scroll-mt-24"
-          >
-            <h2 className="text-2xl sm:text-3xl font-bold text-theme-heading mb-5">
-              Compress a PDF without uploading it
-            </h2>
+          <section id="compress-pdf" className="scroll-mt-24">
+            <h2 className="text-2xl sm:text-3xl font-bold text-theme-heading mb-5">Compress a PDF without uploading it</h2>
             <p className="text-theme-body leading-relaxed mb-4">
-              Mail servers and application forms still reject large PDFs. A 20 MB scan of a form is
-              a common reason people go looking for a compressor, and it is also the moment they are
-              most tempted to upload a sensitive file.{" "}
-              <Link
-                to="/pdf-compressor"
-                className="text-brand-primary hover:text-brand-hover hover:underline"
-              >
+              Mail servers and application forms still reject large PDFs. A 20 MB scan of a form is a common reason people go looking for a
+              compressor, and it is also the moment they are most tempted to upload a sensitive file.{" "}
+              <Link to="/pdf-compressor" className="text-brand-primary hover:text-brand-hover hover:underline">
                 PDF Compressor
               </Link>{" "}
               shrinks the file in the browser. The document is not uploaded.
             </p>
             <p className="text-theme-body leading-relaxed mb-6">
-              The method is specific, and it changes what the file can do afterward. Each page is
-              drawn and saved as a JPEG at the quality and resolution you pick, then those images
-              are assembled into a new PDF. That is why image-heavy files shrink. It is also why
-              text in the compressed copy is no longer selectable. Use compression when a smaller
-              file is the goal. Use merge or split when you still need to copy text out of the PDF.
+              The method is specific, and it changes what the file can do afterward. Each page is drawn and saved as a JPEG at the quality
+              and resolution you pick, then those images are assembled into a new PDF. That is why image-heavy files shrink. It is also why
+              text in the compressed copy is no longer selectable. Use compression when a smaller file is the goal. Use merge or split when
+              you still need to copy text out of the PDF.
             </p>
             <div className="overflow-x-auto rounded-lg border border-theme-border mb-8">
               <table className="w-full text-sm min-w-[640px]">
                 <thead className="bg-theme-surface">
                   <tr className="border-b border-theme-border">
                     {["Preset", "Settings", "Use it for"].map((heading) => (
-                      <th
-                        key={heading}
-                        className="text-left py-3 px-3 text-theme-muted font-medium text-xs uppercase tracking-wide"
-                      >
+                      <th key={heading} className="text-left py-3 px-3 text-theme-muted font-medium text-xs uppercase tracking-wide">
                         {heading}
                       </th>
                     ))}
@@ -646,28 +529,18 @@ function BlogPage() {
                 <tbody className="divide-y divide-theme-border">
                   <tr>
                     <td className="py-3 px-3 text-theme-heading font-medium text-xs">Balanced</td>
-                    <td className="py-3 px-3 text-theme-body text-xs">
-                      About 100 DPI, 72% JPEG quality
-                    </td>
-                    <td className="py-3 px-3 text-theme-muted text-xs">
-                      Most mixed documents. Start here.
-                    </td>
+                    <td className="py-3 px-3 text-theme-body text-xs">About 100 DPI, 72% JPEG quality</td>
+                    <td className="py-3 px-3 text-theme-muted text-xs">Most mixed documents. Start here.</td>
                   </tr>
                   <tr>
                     <td className="py-3 px-3 text-theme-heading font-medium text-xs">Strong</td>
                     <td className="py-3 px-3 text-theme-body text-xs">72 DPI, 55% JPEG quality</td>
-                    <td className="py-3 px-3 text-theme-muted text-xs">
-                      Email and forms with a strict size limit.
-                    </td>
+                    <td className="py-3 px-3 text-theme-muted text-xs">Email and forms with a strict size limit.</td>
                   </tr>
                   <tr>
-                    <td className="py-3 px-3 text-theme-heading font-medium text-xs">
-                      High quality
-                    </td>
+                    <td className="py-3 px-3 text-theme-heading font-medium text-xs">High quality</td>
                     <td className="py-3 px-3 text-theme-body text-xs">144 DPI, 85% JPEG quality</td>
-                    <td className="py-3 px-3 text-theme-muted text-xs">
-                      Scans and screenshots you still need to read closely.
-                    </td>
+                    <td className="py-3 px-3 text-theme-muted text-xs">Scans and screenshots you still need to read closely.</td>
                   </tr>
                 </tbody>
               </table>
@@ -689,43 +562,27 @@ function BlogPage() {
               ))}
             </div>
             <p className="text-theme-body leading-relaxed mb-6">
-              You can also move the JPEG quality and DPI controls yourself after you pick a preset.
-              If the result is larger than the file you started with, keep the original. Compressing
-              a PDF without uploading it only helps when the new file is actually smaller.
+              You can also move the JPEG quality and DPI controls yourself after you pick a preset. If the result is larger than the file
+              you started with, keep the original. Compressing a PDF without uploading it only helps when the new file is actually smaller.
             </p>
-            <Link
-              to="/pdf-compressor"
-              className={cn(
-                tc.btnPrimary,
-                "inline-flex items-center gap-2 font-semibold px-6 py-3 group",
-              )}
-            >
+            <Link to="/pdf-compressor" className={cn(tc.btnPrimary, "inline-flex items-center gap-2 font-semibold px-6 py-3 group")}>
               Open PDF Compressor
               <IconChevronRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
             </Link>
           </section>
 
-          <section
-            id="which-tool"
-            className="scroll-mt-24"
-          >
-            <h2 className="text-2xl sm:text-3xl font-bold text-theme-heading mb-5">
-              Merge, split, or compress: which job is which
-            </h2>
+          <section id="which-tool" className="scroll-mt-24">
+            <h2 className="text-2xl sm:text-3xl font-bold text-theme-heading mb-5">Merge, split, or compress: which job is which</h2>
             <p className="text-theme-body leading-relaxed mb-6">
-              People often open a compressor when they needed a split, or merge three files and then
-              discover the text can no longer be copied. Match the job first. The tool name is the
-              second column, and each one links to the page that does that job.
+              People often open a compressor when they needed a split, or merge three files and then discover the text can no longer be
+              copied. Match the job first. The tool name is the second column, and each one links to the page that does that job.
             </p>
             <div className="overflow-x-auto rounded-lg border border-theme-border">
               <table className="w-full text-sm min-w-[640px]">
                 <thead className="bg-theme-surface">
                   <tr className="border-b border-theme-border">
                     {["You need to", "Open", "What you keep"].map((heading) => (
-                      <th
-                        key={heading}
-                        className="text-left py-3 px-3 text-theme-muted font-medium text-xs uppercase tracking-wide"
-                      >
+                      <th key={heading} className="text-left py-3 px-3 text-theme-muted font-medium text-xs uppercase tracking-wide">
                         {heading}
                       </th>
                     ))}
@@ -733,18 +590,10 @@ function BlogPage() {
                 </thead>
                 <tbody className="divide-y divide-theme-border">
                   {toolChoice.map((row) => (
-                    <tr
-                      key={row.href}
-                      className="hover:bg-theme-surface-muted/20 transition-colors"
-                    >
-                      <td className="py-3 px-3 text-theme-heading font-medium text-xs">
-                        {row.job}
-                      </td>
+                    <tr key={row.href} className="hover:bg-theme-surface-muted/20 transition-colors">
+                      <td className="py-3 px-3 text-theme-heading font-medium text-xs">{row.job}</td>
                       <td className="py-3 px-3 text-xs">
-                        <Link
-                          to={row.href}
-                          className="text-brand-primary hover:text-brand-hover hover:underline font-medium"
-                        >
+                        <Link to={row.href} className="text-brand-primary hover:text-brand-hover hover:underline font-medium">
                           {row.tool}
                         </Link>
                       </td>
@@ -756,90 +605,62 @@ function BlogPage() {
             </div>
           </section>
 
-          <section
-            id="full-workflow"
-            className="scroll-mt-24"
-          >
-            <h2 className="text-2xl sm:text-3xl font-bold text-theme-heading mb-5">
-              A private PDF workflow from start to finish
-            </h2>
+          <section id="full-workflow" className="scroll-mt-24">
+            <h2 className="text-2xl sm:text-3xl font-bold text-theme-heading mb-5">A private PDF workflow from start to finish</h2>
             <p className="text-theme-body leading-relaxed mb-6">
-              A real packet rarely needs only one of these tools. This order keeps the text layer
-              intact until the moment you decide the file must get smaller.
+              A real packet rarely needs only one of these tools. This order keeps the text layer intact until the moment you decide the
+              file must get smaller.
             </p>
             <ol className="space-y-4 text-theme-body list-decimal list-inside mb-8">
               <li>
                 Turn loose photos into a PDF with{" "}
-                <Link
-                  to="/image-to-pdf"
-                  className="text-brand-primary hover:text-brand-hover hover:underline font-medium"
-                >
+                <Link to="/image-to-pdf" className="text-brand-primary hover:text-brand-hover hover:underline font-medium">
                   Image to PDF
                 </Link>{" "}
                 if they are not PDFs yet.
               </li>
               <li>
                 Fix page order and delete blanks with{" "}
-                <Link
-                  to="/reorder-pdf"
-                  className="text-brand-primary hover:text-brand-hover hover:underline font-medium"
-                >
+                <Link to="/reorder-pdf" className="text-brand-primary hover:text-brand-hover hover:underline font-medium">
                   Reorder PDF
                 </Link>
                 .
               </li>
               <li>
                 Combine the pieces with{" "}
-                <Link
-                  to="/merge-pdf"
-                  className="text-brand-primary hover:text-brand-hover hover:underline font-medium"
-                >
+                <Link to="/merge-pdf" className="text-brand-primary hover:text-brand-hover hover:underline font-medium">
                   Merge PDF
                 </Link>
                 .
               </li>
               <li>
                 If someone should only receive part of it,{" "}
-                <Link
-                  to="/split-pdf"
-                  className="text-brand-primary hover:text-brand-hover hover:underline font-medium"
-                >
+                <Link to="/split-pdf" className="text-brand-primary hover:text-brand-hover hover:underline font-medium">
                   split the PDF
                 </Link>{" "}
                 before you send it.
               </li>
               <li>
                 Compress the copy you are about to email with the{" "}
-                <Link
-                  to="/pdf-compressor"
-                  className="text-brand-primary hover:text-brand-hover hover:underline font-medium"
-                >
+                <Link to="/pdf-compressor" className="text-brand-primary hover:text-brand-hover hover:underline font-medium">
                   PDF Compressor
                 </Link>
                 . Keep the uncompressed original in your own folder.
               </li>
               <li>
                 Need a picture of a page, or the photos inside it? Use{" "}
-                <Link
-                  to="/pdf-to-jpg"
-                  className="text-brand-primary hover:text-brand-hover hover:underline font-medium"
-                >
+                <Link to="/pdf-to-jpg" className="text-brand-primary hover:text-brand-hover hover:underline font-medium">
                   PDF to JPG
                 </Link>{" "}
                 or the{" "}
-                <Link
-                  to="/pdf-extract-images"
-                  className="text-brand-primary hover:text-brand-hover hover:underline font-medium"
-                >
+                <Link to="/pdf-extract-images" className="text-brand-primary hover:text-brand-hover hover:underline font-medium">
                   PDF Image Extractor
                 </Link>
                 .
               </li>
             </ol>
             <div className={cn(tc.diffAdded, "p-6 border border-theme-border rounded-lg")}>
-              <h3 className="font-semibold text-[var(--theme-diff-added-text)] mb-3">
-                What you get from doing it in this order
-              </h3>
+              <h3 className="font-semibold text-[var(--theme-diff-added-text)] mb-3">What you get from doing it in this order</h3>
               <ul className="space-y-2 text-sm text-theme-body">
                 {[
                   "The file you keep still has selectable text",
@@ -847,10 +668,7 @@ function BlogPage() {
                   "Nothing in the packet was uploaded to finish the job",
                   "Every step is on the same site, with no account",
                 ].map((item) => (
-                  <li
-                    key={item}
-                    className="flex items-start gap-2"
-                  >
+                  <li key={item} className="flex items-start gap-2">
                     <span className="text-[var(--theme-diff-added-text)] shrink-0">✓</span>
                     <span>{item}</span>
                   </li>
@@ -859,39 +677,25 @@ function BlogPage() {
             </div>
           </section>
 
-          <section
-            id="limits"
-            className="scroll-mt-24"
-          >
-            <h2 className="text-2xl sm:text-3xl font-bold text-theme-heading mb-5">
-              Limits worth knowing before you start
-            </h2>
+          <section id="limits" className="scroll-mt-24">
+            <h2 className="text-2xl sm:text-3xl font-bold text-theme-heading mb-5">Limits worth knowing before you start</h2>
             <div className="space-y-3">
               {limits.map(({ title, fix }) => (
-                <div
-                  key={title}
-                  className="p-5 border border-theme-border rounded-lg bg-theme-surface"
-                >
+                <div key={title} className="p-5 border border-theme-border rounded-lg bg-theme-surface">
                   <h3 className="font-semibold text-theme-heading text-sm mb-1.5">{title}</h3>
                   <p className="text-sm text-theme-muted leading-relaxed">{fix}</p>
                 </div>
               ))}
             </div>
             <p className="text-theme-body leading-relaxed mt-6">
-              Those limits are why the tool list is split the way it is. Merge, split, and reorder
-              are for a PDF you still want to treat as a document. Compress, PDF to JPG, and image
-              extraction are for a PDF you are willing to treat as pictures. Picking the right one
-              is the whole of a careful offline PDF workflow.
+              Those limits are why the tool list is split the way it is. Merge, split, and reorder are for a PDF you still want to treat as
+              a document. Compress, PDF to JPG, and image extraction are for a PDF you are willing to treat as pictures. Picking the right
+              one is the whole of a careful offline PDF workflow.
             </p>
           </section>
 
-          <section
-            id="faqs"
-            className="scroll-mt-24"
-          >
-            <h2 className="text-2xl sm:text-3xl font-bold text-theme-heading mb-8">
-              Frequently asked questions
-            </h2>
+          <section id="faqs" className="scroll-mt-24">
+            <h2 className="text-2xl sm:text-3xl font-bold text-theme-heading mb-8">Frequently asked questions</h2>
             <div className="space-y-4">
               {faqs.map((faq) => (
                 <details
@@ -914,35 +718,16 @@ function BlogPage() {
                 Merge, split, and compress a PDF without uploading it
               </h2>
               <p className="text-theme-muted mb-5 text-sm max-w-lg mx-auto leading-relaxed">
-                The tools are free, they run in the browser, and the file stays on your device.
-                Start with the job you actually have.
+                The tools are free, they run in the browser, and the file stays on your device. Start with the job you actually have.
               </p>
               <div className="flex flex-wrap justify-center gap-3">
-                <Link
-                  to="/merge-pdf"
-                  className={cn(
-                    tc.btnPrimary,
-                    "inline-flex items-center gap-2 font-semibold px-6 py-3",
-                  )}
-                >
+                <Link to="/merge-pdf" className={cn(tc.btnPrimary, "inline-flex items-center gap-2 font-semibold px-6 py-3")}>
                   Merge PDF
                 </Link>
-                <Link
-                  to="/split-pdf"
-                  className={cn(
-                    tc.btnSecondary,
-                    "inline-flex items-center gap-2 font-semibold px-6 py-3",
-                  )}
-                >
+                <Link to="/split-pdf" className={cn(tc.btnSecondary, "inline-flex items-center gap-2 font-semibold px-6 py-3")}>
                   Split PDF
                 </Link>
-                <Link
-                  to="/pdf-compressor"
-                  className={cn(
-                    tc.btnSecondary,
-                    "inline-flex items-center gap-2 font-semibold px-6 py-3",
-                  )}
-                >
+                <Link to="/pdf-compressor" className={cn(tc.btnSecondary, "inline-flex items-center gap-2 font-semibold px-6 py-3")}>
                   Compress PDF
                 </Link>
               </div>
@@ -951,11 +736,7 @@ function BlogPage() {
         </article>
 
         <div className="mt-20">
-          <RelatedTools
-            currentToolSlug="pdf-compressor"
-            category="PDF"
-            maxTools={6}
-          />
+          <RelatedTools currentToolSlug="pdf-compressor" category="PDF" maxTools={6} />
         </div>
       </div>
     </div>

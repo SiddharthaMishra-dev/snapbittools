@@ -12,6 +12,9 @@ import { CANONICAL_TARGETS } from "./src/lib/seo.ts";
 /** Paths that stay reachable but must not be advertised in sitemap.xml. */
 const SITEMAP_EXCLUDED_PATHS = [...Object.keys(CANONICAL_TARGETS), "/privacy"];
 
+/** Dev-only pages (e.g. /dev/icons). They 404 in production, so never prerender or list them. */
+const DEV_ONLY_PATHS = ["/dev/icons"];
+
 function prerenderPath(path: string) {
   const trimmed = path.replace(/\/+$/, "");
   return trimmed === "" ? "/" : trimmed;
@@ -50,14 +53,20 @@ const config = defineConfig({
         // The file counter is read from Redis. A static homepage would keep the
         // count from the last build until the next deploy.
         { path: "/", prerender: { enabled: false } },
+        ...DEV_ONLY_PATHS.map((path) => ({
+          path,
+          prerender: { enabled: false },
+          sitemap: { exclude: true },
+        })),
       ],
       prerender: {
         enabled: true,
         crawlLinks: true,
         // /privacy would follow the 301 and ship as 200. / is rendered per request.
+        // /dev/* pages only exist in development.
         filter: (page) => {
           const path = prerenderPath(page.path);
-          return path !== "/privacy" && path !== "/";
+          return path !== "/privacy" && path !== "/" && !path.startsWith("/dev/");
         },
       },
       sitemap: {

@@ -210,8 +210,7 @@ export const Route = createFileRoute("/_wrap/best-image-converter-tool-2026")({
           "@type": "WebPage",
           "@id": `${SITE}/best-image-converter-tool-2026`,
         },
-        keywords:
-          "best image converter, jpg to webp, png to webp, client-side conversion, snapbittools",
+        keywords: "best image converter, jpg to webp, png to webp, client-side conversion, snapbittools",
         articleSection: "Image Conversion",
         inLanguage: "en-US",
         wordCount: 2400,
@@ -230,10 +229,7 @@ function BlogPage() {
               Image Conversion
             </span>
             <span className="text-theme-body">·</span>
-            <time
-              dateTime={PUBLISHED_DATE}
-              className="text-theme-muted text-xs"
-            >
+            <time dateTime={PUBLISHED_DATE} className="text-theme-muted text-xs">
               June 10, 2026
             </time>
             <span className="text-theme-body">·</span>
@@ -245,17 +241,13 @@ function BlogPage() {
           </h1>
 
           <p className="text-lg text-theme-muted leading-relaxed">
-            Need the best free{" "}
-            <strong className="text-theme-heading font-medium">image format converter</strong> that
-            keeps your files private? We benchmarked{" "}
-            <a
-              href={`${SITE}/image-format-converter`}
-              className="text-brand-primary hover:text-brand-hover hover:underline"
-            >
+            Need the best free <strong className="text-theme-heading font-medium">image format converter</strong> that keeps your files
+            private? We benchmarked{" "}
+            <a href={`${SITE}/image-format-converter`} className="text-brand-primary hover:text-brand-hover hover:underline">
               SnapBit Tools
             </a>
-            , CloudConvert, Convertio, Squoosh, iLoveIMG, and Zamzar on privacy, supported formats,
-            batch conversion, and everyday web workflows.
+            , CloudConvert, Convertio, Squoosh, iLoveIMG, and Zamzar on privacy, supported formats, batch conversion, and everyday web
+            workflows.
           </p>
 
           <div className="mt-6 flex items-center gap-3">
@@ -265,10 +257,7 @@ function BlogPage() {
             <div>
               <p className="text-sm font-medium text-theme-heading">Siddhartha Mishra</p>
               <p className="text-xs text-theme-muted">
-                <a
-                  href={SITE}
-                  className="hover:text-brand-primary transition-colors"
-                >
+                <a href={SITE} className="hover:text-brand-primary transition-colors">
                   SnapBit Tools
                 </a>
               </p>
@@ -276,24 +265,13 @@ function BlogPage() {
           </div>
         </header>
 
-        <nav
-          className="mb-14 p-6 bg-theme-surface/50 border border-theme-border rounded-lg"
-          aria-label="Article contents"
-        >
-          <h2 className="text-xs font-semibold text-theme-muted uppercase tracking-wider mb-4">
-            Table of Contents
-          </h2>
+        <nav className="mb-14 p-6 bg-theme-surface/50 border border-theme-border rounded-lg" aria-label="Article contents">
+          <h2 className="text-xs font-semibold text-theme-muted uppercase tracking-wider mb-4">Table of Contents</h2>
           <ol className="space-y-2.5 text-sm">
             {tocItems.map(([href, text]) => (
-              <li
-                key={href}
-                className="flex items-center gap-1.5"
-              >
+              <li key={href} className="flex items-center gap-1.5">
                 <IconChevronRight className="w-3.5 h-3.5 text-theme-body shrink-0" />
-                <a
-                  href={href}
-                  className="text-brand-primary hover:text-brand-hover hover:underline transition-colors"
-                >
+                <a href={href} className="text-brand-primary hover:text-brand-hover hover:underline transition-colors">
                   {text}
                 </a>
               </li>
@@ -302,70 +280,40 @@ function BlogPage() {
         </nav>
 
         <article className="space-y-20">
-          <section
-            id="why-convert"
-            className="scroll-mt-24"
-          >
-            <h2 className="text-2xl sm:text-3xl font-bold text-theme-heading mb-5">
-              Why Image Format Conversion Matters
-            </h2>
+          <section id="why-convert" className="scroll-mt-24">
+            <h2 className="text-2xl sm:text-3xl font-bold text-theme-heading mb-5">Why Image Format Conversion Matters</h2>
             <p className="text-theme-body leading-relaxed mb-4">
               Serving JPEG and PNG everywhere in 2026 leaves performance on the table. Converting to{" "}
-              <strong className="text-theme-heading">WebP</strong> or{" "}
-              <strong className="text-theme-heading">AVIF</strong> cuts file sizes dramatically —
-              often 30–50% — without visible quality loss. The right{" "}
-              <strong className="text-theme-heading">online image converter</strong> makes that
-              switch painless.
+              <strong className="text-theme-heading">WebP</strong> or <strong className="text-theme-heading">AVIF</strong> cuts file sizes
+              dramatically — often 30–50% — without visible quality loss. The right{" "}
+              <strong className="text-theme-heading">online image converter</strong> makes that switch painless.
             </p>
             <p className="text-theme-body leading-relaxed">
               Most popular converters still require uploading files to remote servers.{" "}
-              <Link
-                to="/image-format-converter"
-                className="text-brand-primary hover:text-brand-hover hover:underline"
-              >
+              <Link to="/image-format-converter" className="text-brand-primary hover:text-brand-hover hover:underline">
                 snapbittools.com/image-format-converter
               </Link>{" "}
-              runs entirely in your browser — the same privacy model as Squoosh, but with batch
-              support, dedicated conversion routes, and integration with{" "}
-              <Link
-                to="/image-compressor"
-                className="text-brand-primary hover:text-brand-hover hover:underline"
-              >
+              runs entirely in your browser — the same privacy model as Squoosh, but with batch support, dedicated conversion routes, and
+              integration with{" "}
+              <Link to="/image-compressor" className="text-brand-primary hover:text-brand-hover hover:underline">
                 compression tools
               </Link>
               .
             </p>
           </section>
 
-          <section
-            id="comparison"
-            className="scroll-mt-24"
-          >
-            <h2 className="text-2xl sm:text-3xl font-bold text-theme-heading mb-5">
-              Best Image Converter Tools Compared
-            </h2>
+          <section id="comparison" className="scroll-mt-24">
+            <h2 className="text-2xl sm:text-3xl font-bold text-theme-heading mb-5">Best Image Converter Tools Compared</h2>
             <p className="text-theme-body leading-relaxed mb-6">
-              Head-to-head look at the most searched{" "}
-              <strong className="text-theme-heading">free image converter</strong> tools:
+              Head-to-head look at the most searched <strong className="text-theme-heading">free image converter</strong> tools:
             </p>
 
             <div className="overflow-x-auto rounded-lg border border-theme-border">
               <table className="w-full text-sm min-w-[720px]">
                 <thead className="bg-theme-surface">
                   <tr className="border-b border-theme-border">
-                    {[
-                      "Tool",
-                      "Privacy",
-                      "Upload?",
-                      "Batch",
-                      "Free limits",
-                      "Formats",
-                      "Best for",
-                    ].map((h) => (
-                      <th
-                        key={h}
-                        className="text-left py-3 px-3 text-theme-muted font-medium text-xs uppercase tracking-wide"
-                      >
+                    {["Tool", "Privacy", "Upload?", "Batch", "Free limits", "Formats", "Best for"].map((h) => (
+                      <th key={h} className="text-left py-3 px-3 text-theme-muted font-medium text-xs uppercase tracking-wide">
                         {h}
                       </th>
                     ))}
@@ -375,23 +323,11 @@ function BlogPage() {
                   {competitorRows.map((row) => (
                     <tr
                       key={row.tool}
-                      className={cn(
-                        "hover:bg-theme-surface-muted/20 transition-colors",
-                        row.highlight && "bg-brand-primary/5",
-                      )}
+                      className={cn("hover:bg-theme-surface-muted/20 transition-colors", row.highlight && "bg-brand-primary/5")}
                     >
-                      <td
-                        className={cn(
-                          "py-3 px-3 font-medium text-xs",
-                          row.highlight ? "text-brand-primary" : "text-theme-heading",
-                        )}
-                      >
+                      <td className={cn("py-3 px-3 font-medium text-xs", row.highlight ? "text-brand-primary" : "text-theme-heading")}>
                         {row.tool}
-                        {row.highlight && (
-                          <span className="ml-1.5 text-[10px] uppercase tracking-wide text-brand-primary">
-                            ★ Pick
-                          </span>
-                        )}
+                        {row.highlight && <span className="ml-1.5 text-[10px] uppercase tracking-wide text-brand-primary">★ Pick</span>}
                       </td>
                       <td className="py-3 px-3 text-theme-body text-xs">{row.privacy}</td>
                       <td className="py-3 px-3 text-theme-muted text-xs">{row.upload}</td>
@@ -405,28 +341,20 @@ function BlogPage() {
               </table>
             </div>
             <p className="text-xs text-theme-muted mt-3">
-              * Free-tier limits reflect public documentation as of June 2026. CloudConvert supports
-              more exotic formats but requires server upload.
+              * Free-tier limits reflect public documentation as of June 2026. CloudConvert supports more exotic formats but requires server
+              upload.
             </p>
           </section>
 
-          <section
-            id="snapbit-review"
-            className="scroll-mt-24"
-          >
-            <h2 className="text-2xl sm:text-3xl font-bold text-theme-heading mb-5">
-              Why SnapBit Tools Wins for Web Use
-            </h2>
+          <section id="snapbit-review" className="scroll-mt-24">
+            <h2 className="text-2xl sm:text-3xl font-bold text-theme-heading mb-5">Why SnapBit Tools Wins for Web Use</h2>
             <p className="text-theme-body leading-relaxed mb-6">
               For developers, designers, and SEO-focused site owners,{" "}
-              <a
-                href={`${SITE}/image-format-converter`}
-                className="text-brand-primary hover:text-brand-hover hover:underline font-medium"
-              >
+              <a href={`${SITE}/image-format-converter`} className="text-brand-primary hover:text-brand-hover hover:underline font-medium">
                 SnapBit Tools
               </a>{" "}
-              hits the sweet spot: modern formats (WebP, AVIF), unlimited batch conversion, zero
-              upload, and dedicated routes for every common conversion pair.
+              hits the sweet spot: modern formats (WebP, AVIF), unlimited batch conversion, zero upload, and dedicated routes for every
+              common conversion pair.
             </p>
 
             <div className="grid sm:grid-cols-2 gap-4 mb-6">
@@ -439,10 +367,7 @@ function BlogPage() {
                 { vs: "vs Squoosh", win: "Batch processing + dedicated /jpg-to-webp routes" },
                 { vs: "vs Zamzar", win: "Instant download — no email wait, unlimited free use" },
               ].map(({ vs, win }) => (
-                <div
-                  key={vs}
-                  className="p-4 border border-theme-border rounded-lg bg-theme-surface"
-                >
+                <div key={vs} className="p-4 border border-theme-border rounded-lg bg-theme-surface">
                   <p className="text-xs font-semibold text-brand-primary mb-1">{vs}</p>
                   <p className="text-sm text-theme-muted leading-relaxed">{win}</p>
                 </div>
@@ -450,25 +375,17 @@ function BlogPage() {
             </div>
 
             <p className="text-theme-body leading-relaxed">
-              CloudConvert still wins for niche formats (RAW camera files, obscure archives). For
-              everyday JPG → WebP, PNG → WebP, and HEIC → JPG workflows,{" "}
-              <a
-                href={SITE}
-                className="text-brand-primary hover:text-brand-hover hover:underline"
-              >
+              CloudConvert still wins for niche formats (RAW camera files, obscure archives). For everyday JPG → WebP, PNG → WebP, and HEIC
+              → JPG workflows,{" "}
+              <a href={SITE} className="text-brand-primary hover:text-brand-hover hover:underline">
                 snapbittools.com
               </a>{" "}
               is faster and more private.
             </p>
           </section>
 
-          <section
-            id="format-guide"
-            className="scroll-mt-24"
-          >
-            <h2 className="text-2xl sm:text-3xl font-bold text-theme-heading mb-5">
-              Which Format Should You Convert To?
-            </h2>
+          <section id="format-guide" className="scroll-mt-24">
+            <h2 className="text-2xl sm:text-3xl font-bold text-theme-heading mb-5">Which Format Should You Convert To?</h2>
             <div className="space-y-3">
               {[
                 {
@@ -492,10 +409,7 @@ function BlogPage() {
                   tag: "JPEG",
                 },
               ].map(({ scenario, rec, tag }) => (
-                <div
-                  key={scenario}
-                  className="p-5 border border-theme-border rounded-lg bg-theme-surface-muted"
-                >
+                <div key={scenario} className="p-5 border border-theme-border rounded-lg bg-theme-surface-muted">
                   <div className="flex items-start justify-between gap-3 mb-2">
                     <h3 className="font-semibold text-theme-heading text-sm">{scenario}</h3>
                     <span className="text-xs font-bold text-brand-primary shrink-0">{tag}</span>
@@ -506,22 +420,14 @@ function BlogPage() {
             </div>
             <p className="text-sm text-theme-muted mt-6">
               Deep dive:{" "}
-              <Link
-                to="/best-free-image-format-converter-2026"
-                className="text-brand-primary hover:text-brand-hover hover:underline"
-              >
+              <Link to="/best-free-image-format-converter-2026" className="text-brand-primary hover:text-brand-hover hover:underline">
                 JPEG vs PNG vs WebP vs AVIF guide
               </Link>
             </p>
           </section>
 
-          <section
-            id="how-to-convert"
-            className="scroll-mt-24"
-          >
-            <h2 className="text-2xl sm:text-3xl font-bold text-theme-heading mb-5">
-              How to Convert Images with SnapBit Tools
-            </h2>
+          <section id="how-to-convert" className="scroll-mt-24">
+            <h2 className="text-2xl sm:text-3xl font-bold text-theme-heading mb-5">How to Convert Images with SnapBit Tools</h2>
             <div className="space-y-4 mb-8">
               {steps.map(({ step, title, desc }) => (
                 <div
@@ -541,18 +447,13 @@ function BlogPage() {
 
             <Link
               to="/image-format-converter"
-              className={cn(
-                tc.btnPrimary,
-                "inline-flex items-center gap-2 font-semibold px-6 py-3 group mb-10",
-              )}
+              className={cn(tc.btnPrimary, "inline-flex items-center gap-2 font-semibold px-6 py-3 group mb-10")}
             >
               Open Image Format Converter — Free
               <IconChevronRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
             </Link>
 
-            <h3 className="text-lg font-semibold text-theme-heading mb-4">
-              All Conversion Tools on SnapBit
-            </h3>
+            <h3 className="text-lg font-semibold text-theme-heading mb-4">All Conversion Tools on SnapBit</h3>
             <div className="grid sm:grid-cols-2 gap-3">
               {conversionTools.map(({ label, href, desc }) => (
                 <Link
@@ -573,29 +474,18 @@ function BlogPage() {
 
             <p className="text-sm text-theme-muted mt-8">
               Related:{" "}
-              <Link
-                to="/best-image-compressor-tool-2026"
-                className="text-brand-primary hover:text-brand-hover hover:underline"
-              >
+              <Link to="/best-image-compressor-tool-2026" className="text-brand-primary hover:text-brand-hover hover:underline">
                 Best image compressor tool 2026
               </Link>
               {" · "}
-              <Link
-                to="/reduce-your-image-size-for-free"
-                className="text-brand-primary hover:text-brand-hover hover:underline"
-              >
+              <Link to="/reduce-your-image-size-for-free" className="text-brand-primary hover:text-brand-hover hover:underline">
                 Reduce image size for free
               </Link>
             </p>
           </section>
 
-          <section
-            id="faqs"
-            className="scroll-mt-24"
-          >
-            <h2 className="text-2xl sm:text-3xl font-bold text-theme-heading mb-8">
-              Frequently Asked Questions
-            </h2>
+          <section id="faqs" className="scroll-mt-24">
+            <h2 className="text-2xl sm:text-3xl font-bold text-theme-heading mb-8">Frequently Asked Questions</h2>
             <div className="space-y-4">
               {faqs.map((faq, index) => (
                 <details
@@ -614,25 +504,17 @@ function BlogPage() {
 
           <section>
             <div className="p-6 bg-brand-primary/10 border border-brand-primary/30 rounded-lg text-center">
-              <h2 className="text-lg font-bold text-theme-heading mb-3">
-                Convert Images Free — No Upload
-              </h2>
+              <h2 className="text-lg font-bold text-theme-heading mb-3">Convert Images Free — No Upload</h2>
               <p className="text-theme-muted mb-5 text-sm max-w-md mx-auto">
                 Use{" "}
-                <a
-                  href={SITE}
-                  className="text-brand-primary hover:underline"
-                >
+                <a href={SITE} className="text-brand-primary hover:underline">
                   snapbittools.com
                 </a>{" "}
                 for private JPG, PNG, WebP, and AVIF conversion — unlimited and free.
               </p>
               <Link
                 to="/image-format-converter"
-                className={cn(
-                  tc.btnPrimary,
-                  "inline-flex items-center gap-2 font-semibold px-8 py-3 group",
-                )}
+                className={cn(tc.btnPrimary, "inline-flex items-center gap-2 font-semibold px-8 py-3 group")}
               >
                 Start Converting Now
                 <IconChevronRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
@@ -642,11 +524,7 @@ function BlogPage() {
         </article>
 
         <div className="mt-20">
-          <RelatedTools
-            currentToolSlug="image-format-converter"
-            category="Images"
-            maxTools={4}
-          />
+          <RelatedTools currentToolSlug="image-format-converter" category="Images" maxTools={4} />
         </div>
       </div>
     </div>

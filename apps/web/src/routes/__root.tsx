@@ -15,8 +15,7 @@ export const Route = createRootRoute({
   head: () => ({
     meta: [
       {
-        title:
-          "SnapBit Tools: Free Privacy-First Image Compressor & Data Converter | No Uploads Needed",
+        title: "SnapBit Tools: Free Privacy-First Image Compressor & Data Converter | No Uploads Needed",
       },
       {
         charSet: "utf-8",
@@ -45,8 +44,7 @@ export const Route = createRootRoute({
       },
       {
         property: "og:title",
-        content:
-          "SnapBit Tools: Free Privacy-First Image Compressor & Data Converter | No Uploads Needed",
+        content: "SnapBit Tools: Free Privacy-First Image Compressor & Data Converter | No Uploads Needed",
       },
       {
         property: "og:description",
@@ -75,8 +73,7 @@ export const Route = createRootRoute({
       },
       {
         name: "twitter:title",
-        content:
-          "SnapBit Tools: Free Privacy-First Image Compressor & Data Converter | No Uploads Needed",
+        content: "SnapBit Tools: Free Privacy-First Image Compressor & Data Converter | No Uploads Needed",
       },
       {
         name: "twitter:description",
@@ -162,10 +159,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
   }, [page.href, page.title]);
 
   return (
-    <html
-      lang="en"
-      suppressHydrationWarning
-    >
+    <html lang="en" suppressHydrationWarning>
       <head>
         <HeadContent />
         <style dangerouslySetInnerHTML={{ __html: appCss.replace(/<\/style/gi, "<\\/style") }} />
