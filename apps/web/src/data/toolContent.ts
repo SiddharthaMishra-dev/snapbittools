@@ -786,7 +786,7 @@ Every palette includes full WCAG 2.1 contrast ratio analysis. The color detail t
   "merge-pdf": {
     slug: "merge-pdf",
     title: "Merge PDF - Combine PDF Files Online Without Uploading",
-    intro: `Merge PDF files free in your browser with SnapBit. Add two or more documents, drag them into the order you want, and download one PDF. Pages are copied on your device, so the file is never uploaded.
+    intro: `Merge PDF files free in your browser with SnapBit. Add your documents, drag them into the order you want, and download one PDF. Need only part of each file? Switch to Pick pages to see every page as a thumbnail, keep the ones you need, and arrange pages from different PDFs in any order. Pages are copied on your device, so the file is never uploaded.
 
 People combine PDFs when a report, a signed form, and a scan need to travel as a single attachment. Most merge sites ask you to upload those files first. SnapBit reads each PDF locally, copies the pages in the order you set, and builds a new document in memory. Selectable text and embedded images stay in the result instead of being flattened into pictures.
 
@@ -796,6 +796,7 @@ Password-protected PDFs cannot be merged until the password is removed. Very lar
     benefits: [
       "Merge PDFs entirely in the browser — no uploads",
       "Drag files to set the page order",
+      "Pick, reorder, and delete individual pages with thumbnails",
       "Copies real PDF pages, so text stays selectable",
       "Shows each file’s page count before merging",
       "Free, with no account required",
@@ -806,6 +807,7 @@ Password-protected PDFs cannot be merged until the password is removed. Very lar
       "Joining scanned chapters into a single document",
       "Attaching invoices and receipts as one file",
       "Merging signed forms with supporting pages",
+      "Taking just the signature page from one PDF and adding it to another",
       "Building one handout from several exported PDFs",
       "Preparing a packet without sending files to a server",
     ],

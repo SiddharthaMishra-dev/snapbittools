@@ -24,6 +24,16 @@ const faqs = [
     answer: "Drag the files into the order you want before merging. The first file in the list becomes the start of the new PDF.",
   },
   {
+    question: "Can I merge only some pages from each PDF?",
+    answer:
+      "Yes. After adding your PDFs, switch to Pick pages. Every page appears as a thumbnail. Click a page to include or leave it out, delete pages you do not need, and drag pages from different files into any order. Only the selected pages go into the merged PDF.",
+  },
+  {
+    question: "Can I see a page up close before merging?",
+    answer:
+      "Yes. In Pick pages, use the eye button on a thumbnail to open a large preview. Move through pages with the arrow keys and include or exclude the page from there.",
+  },
+  {
     question: "Is my PDF uploaded anywhere?",
     answer: "No. Merging runs on your device. Nothing is sent to SnapBit servers.",
   },
@@ -33,7 +43,8 @@ export const Route = createFileRoute("/_wrap/merge-pdf")({
   head: () =>
     getSeoMetadata({
       title: "Merge PDF - Combine PDFs Online Free (No Upload)",
-      description: "Merge PDF files free in your browser. Reorder documents and download one PDF. Private — no uploads, no signup.",
+      description:
+        "Merge PDF files free in your browser. Combine whole files or pick, reorder, and delete pages with thumbnails. Private — no uploads, no signup.",
       keywords: [
         "merge pdf",
         "combine pdf",
@@ -41,6 +52,9 @@ export const Route = createFileRoute("/_wrap/merge-pdf")({
         "merge pdf free",
         "combine pdf files",
         "merge pdf no upload",
+        "merge pdf pages",
+        "combine pages from multiple pdfs",
+        "select pages to merge pdf",
         "join pdf",
         "private pdf merge",
         "snapbittools merge pdf",
@@ -74,7 +88,7 @@ function RouteComponent() {
 
         <ToolInfo
           title="Merge PDF"
-          description="Combine two or more PDFs into one document on your device. Drag files into order, then download a single PDF with the original pages intact."
+          description="Combine PDFs into one document on your device. Merge whole files, or pick the exact pages you want from each PDF, put them in any order, and download a single PDF with the original pages intact."
           features={[
             {
               title: "Private by Default",
@@ -82,8 +96,8 @@ function RouteComponent() {
               icon: IconLock,
             },
             {
-              title: "Your Order",
-              description: "Drag PDFs up or down so the merged file follows the sequence you need.",
+              title: "Pick Any Pages",
+              description: "See every page as a thumbnail. Keep the pages you need from each PDF and drag them into any order.",
               icon: IconArrowsSort,
             },
             {
@@ -93,9 +107,12 @@ function RouteComponent() {
             },
           ]}
           steps={[
-            { title: "Add PDFs", description: "Drop two or more PDF files, or pick them from your device." },
-            { title: "Set the order", description: "Drag each file into the position it should have in the result." },
-            { title: "Merge", description: "SnapBit copies every page into one new PDF on your device." },
+            { title: "Add PDFs", description: "Drop your PDF files, or pick them from your device." },
+            {
+              title: "Choose files or pages",
+              description: "Drag whole files into order, or switch to Pick pages to select, reorder, and delete individual pages.",
+            },
+            { title: "Merge", description: "SnapBit copies the pages you chose into one new PDF on your device." },
             { title: "Download", description: "Save the combined PDF when merging finishes." },
           ]}
           faqs={faqs}

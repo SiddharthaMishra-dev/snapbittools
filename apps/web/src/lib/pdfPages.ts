@@ -90,6 +90,53 @@ export async function mergePdfBuffers(buffers: ArrayBuffer[], onProgress?: (curr
   return tightBytes(await merged.save());
 }
 
+/** One page in a page-by-page merge: page `page` (0-based) of `sources[source]`. */
+export type PdfPagePick = { source: number; page: number };
+
+/**
+ * Builds one PDF from chosen pages of several PDFs, in the order given.
+ * Pages from the same source are copied in a single pass so shared fonts and
+ * images are stored once, then placed in the requested order.
+ */
+export async function mergeSelectedPdfPages(
+  sources: ArrayBuffer[],
+  picks: PdfPagePick[],
+  onProgress?: (current: number, total: number) => void,
+): Promise<Uint8Array> {
+  if (picks.length < 1) {
+    throw new Error("Select at least one page to merge.");
+  }
+
+  const used = [...new Set(picks.map((pick) => pick.source))];
+  const merged = await PDFDocument.create();
+  const copied = new Map<string, Awaited<ReturnType<PDFDocument["copyPages"]>>[number]>();
+
+  for (let step = 0; step < used.length; step++) {
+    const sourceIndex = used[step];
+    const data = sources[sourceIndex];
+    if (!data) throw new Error("One of the selected PDFs is missing.");
+
+    const source = await loadPdf(data);
+    const count = source.getPageCount();
+    const indexes = [...new Set(picks.filter((pick) => pick.source === sourceIndex).map((pick) => pick.page))];
+    if (indexes.some((index) => !Number.isInteger(index) || index < 0 || index >= count)) {
+      throw new Error("One of the selected pages is missing from its PDF.");
+    }
+
+    const pages = await merged.copyPages(source, indexes);
+    indexes.forEach((index, i) => copied.set(`${sourceIndex}:${index}`, pages[i]));
+    onProgress?.(step + 1, used.length);
+    await yieldToUi();
+  }
+
+  for (const pick of picks) {
+    const page = copied.get(`${pick.source}:${pick.page}`);
+    if (page) merged.addPage(page);
+  }
+
+  return tightBytes(await merged.save());
+}
+
 export async function splitPdfIntoPages(data: ArrayBuffer, onProgress?: (current: number, total: number) => void): Promise<Uint8Array[]> {
   const source = await loadPdf(data);
   const count = source.getPageCount();
