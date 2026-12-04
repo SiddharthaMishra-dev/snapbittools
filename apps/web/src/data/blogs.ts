@@ -1,5 +1,14 @@
 export const blogPosts = [
   {
+    title: "What Is a Base64 Image? Base64 vs PNG and JPG, Explained (2026)",
+    description:
+      "What a Base64 image is, why it exists, and when it beats a regular PNG or JPG. Real size tests, code examples, and free image to Base64 tools.",
+    href: "/what-is-base64-image",
+    category: "Developer Guides",
+    publishedAt: "December 4, 2026",
+    readTime: "13 min read",
+  },
+  {
     title: "Free QR Code Generator Guide: Features, Uses & How to Make a Custom QR Code (2026)",
     description:
       "How a free QR code generator works, where QR codes are used, and how to create a custom, scannable QR code with a logo. No sign-up, no expiration.",

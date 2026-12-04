@@ -84,6 +84,7 @@ import { Route as WrapSplitPdfRouteImport } from './routes/_wrap.split-pdf'
 import { Route as WrapValidateJsonOnlineRouteImport } from './routes/_wrap.validate-json-online'
 import { Route as WrapWebpToJpgRouteImport } from './routes/_wrap.webp-to-jpg'
 import { Route as WrapWebpToPngRouteImport } from './routes/_wrap.webp-to-png'
+import { Route as WrapWhatIsBase64ImageRouteImport } from './routes/_wrap.what-is-base64-image'
 import { Route as WrapWordCounterRouteImport } from './routes/_wrap.word-counter'
 import { Route as WrapDevIconsRouteImport } from './routes/_wrap.dev.icons'
 
@@ -478,6 +479,11 @@ const WrapWebpToPngRoute = WrapWebpToPngRouteImport.update({
   path: '/webp-to-png',
   getParentRoute: () => WrapRoute,
 } as any)
+const WrapWhatIsBase64ImageRoute = WrapWhatIsBase64ImageRouteImport.update({
+  id: '/what-is-base64-image',
+  path: '/what-is-base64-image',
+  getParentRoute: () => WrapRoute,
+} as any)
 const WrapWordCounterRoute = WrapWordCounterRouteImport.update({
   id: '/word-counter',
   path: '/word-counter',
@@ -564,6 +570,7 @@ export interface FileRoutesByFullPath {
   '/validate-json-online': typeof WrapValidateJsonOnlineRoute
   '/webp-to-jpg': typeof WrapWebpToJpgRoute
   '/webp-to-png': typeof WrapWebpToPngRoute
+  '/what-is-base64-image': typeof WrapWhatIsBase64ImageRoute
   '/word-counter': typeof WrapWordCounterRoute
   '/dev/icons': typeof WrapDevIconsRoute
 }
@@ -642,6 +649,7 @@ export interface FileRoutesByTo {
   '/validate-json-online': typeof WrapValidateJsonOnlineRoute
   '/webp-to-jpg': typeof WrapWebpToJpgRoute
   '/webp-to-png': typeof WrapWebpToPngRoute
+  '/what-is-base64-image': typeof WrapWhatIsBase64ImageRoute
   '/word-counter': typeof WrapWordCounterRoute
   '/dev/icons': typeof WrapDevIconsRoute
 }
@@ -722,6 +730,7 @@ export interface FileRoutesById {
   '/_wrap/validate-json-online': typeof WrapValidateJsonOnlineRoute
   '/_wrap/webp-to-jpg': typeof WrapWebpToJpgRoute
   '/_wrap/webp-to-png': typeof WrapWebpToPngRoute
+  '/_wrap/what-is-base64-image': typeof WrapWhatIsBase64ImageRoute
   '/_wrap/word-counter': typeof WrapWordCounterRoute
   '/_wrap/dev/icons': typeof WrapDevIconsRoute
 }
@@ -802,6 +811,7 @@ export interface FileRouteTypes {
     | '/validate-json-online'
     | '/webp-to-jpg'
     | '/webp-to-png'
+    | '/what-is-base64-image'
     | '/word-counter'
     | '/dev/icons'
   fileRoutesByTo: FileRoutesByTo
@@ -880,6 +890,7 @@ export interface FileRouteTypes {
     | '/validate-json-online'
     | '/webp-to-jpg'
     | '/webp-to-png'
+    | '/what-is-base64-image'
     | '/word-counter'
     | '/dev/icons'
   id:
@@ -959,6 +970,7 @@ export interface FileRouteTypes {
     | '/_wrap/validate-json-online'
     | '/_wrap/webp-to-jpg'
     | '/_wrap/webp-to-png'
+    | '/_wrap/what-is-base64-image'
     | '/_wrap/word-counter'
     | '/_wrap/dev/icons'
   fileRoutesById: FileRoutesById
@@ -1505,6 +1517,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WrapWebpToPngRouteImport
       parentRoute: typeof WrapRoute
     }
+    '/_wrap/what-is-base64-image': {
+      id: '/_wrap/what-is-base64-image'
+      path: '/what-is-base64-image'
+      fullPath: '/what-is-base64-image'
+      preLoaderRoute: typeof WrapWhatIsBase64ImageRouteImport
+      parentRoute: typeof WrapRoute
+    }
     '/_wrap/word-counter': {
       id: '/_wrap/word-counter'
       path: '/word-counter'
@@ -1586,6 +1605,7 @@ interface WrapRouteChildren {
   WrapValidateJsonOnlineRoute: typeof WrapValidateJsonOnlineRoute
   WrapWebpToJpgRoute: typeof WrapWebpToJpgRoute
   WrapWebpToPngRoute: typeof WrapWebpToPngRoute
+  WrapWhatIsBase64ImageRoute: typeof WrapWhatIsBase64ImageRoute
   WrapWordCounterRoute: typeof WrapWordCounterRoute
   WrapDevIconsRoute: typeof WrapDevIconsRoute
 }
@@ -1658,6 +1678,7 @@ const WrapRouteChildren: WrapRouteChildren = {
   WrapValidateJsonOnlineRoute: WrapValidateJsonOnlineRoute,
   WrapWebpToJpgRoute: WrapWebpToJpgRoute,
   WrapWebpToPngRoute: WrapWebpToPngRoute,
+  WrapWhatIsBase64ImageRoute: WrapWhatIsBase64ImageRoute,
   WrapWordCounterRoute: WrapWordCounterRoute,
   WrapDevIconsRoute: WrapDevIconsRoute,
 }
