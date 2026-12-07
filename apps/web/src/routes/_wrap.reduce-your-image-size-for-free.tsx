@@ -2,12 +2,14 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { IconChevronDown, IconChevronRight } from "@tabler/icons-react";
 
 import RelatedTools from "@/components/RelatedTools";
-import { getSeoMetadata } from "@/lib/seo";
+import ShareArticle from "@/components/ShareArticle";
+import { blogOgImage, getSeoMetadata } from "@/lib/seo";
 import { themeClasses as tc } from "@/lib/theme-classes";
 import { cn } from "@/lib/utils";
 
 const PUBLISHED_DATE = "2026-03-19";
 const MODIFIED_DATE = "2026-03-19";
+const PATH = "/reduce-your-image-size-for-free";
 
 const faqs = [
   {
@@ -71,7 +73,14 @@ export const Route = createFileRoute("/_wrap/reduce-your-image-size-for-free")({
         "reduce image size without quality loss",
       ],
       url: "/reduce-your-image-size-for-free",
-      type: "website",
+      type: "article",
+      image: blogOgImage(PATH),
+      imageAlt: "Why Image Compression Matters & How to Reduce Image Size",
+      article: {
+        publishedTime: PUBLISHED_DATE,
+        modifiedTime: MODIFIED_DATE,
+        section: "Image Optimization",
+      },
       faqs,
       breadcrumbs: [
         { name: "Home", path: "/" },
@@ -101,7 +110,12 @@ export const Route = createFileRoute("/_wrap/reduce-your-image-size-for-free")({
             url: "https://snapbittools.com/android-chrome-512x512.png",
           },
         },
-        image: "https://snapbittools.com/og.webp",
+        image: {
+          "@type": "ImageObject",
+          url: blogOgImage(PATH),
+          width: 1200,
+          height: 630,
+        },
         mainEntityOfPage: {
           "@type": "WebPage",
           "@id": "https://snapbittools.com/reduce-your-image-size-for-free",
@@ -250,7 +264,7 @@ function BlogPage() {
             image compression — and how to shrink your files in seconds using SnapBit Tools.
           </p>
 
-          <div className="mt-6 flex items-center gap-3">
+          <div className="mt-6 flex flex-wrap items-center gap-3">
             <div className="w-9 h-9 rounded-full bg-gradient-to-br from-brand-primary to-violet-600 flex items-center justify-center text-white text-sm font-bold shrink-0">
               S
             </div>
@@ -258,6 +272,7 @@ function BlogPage() {
               <p className="text-sm font-medium text-theme-heading">Siddhartha Mishra</p>
               <p className="text-xs text-theme-muted">SnapBit Tools</p>
             </div>
+            <ShareArticle title={"Why Image Compression Matters & How to Reduce Image Size"} description={"Learn how image compression improves page speed, SEO, and user experience, with a practical step-by-step workflow you can apply immediately."} path={PATH} className="ml-auto" />
           </div>
         </header>
 
@@ -496,6 +511,14 @@ function BlogPage() {
               </Link>
             </div>
           </section>
+
+          <aside className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 p-6 bg-theme-surface border border-theme-border rounded-lg">
+            <div>
+              <p className="font-semibold text-theme-heading mb-1">Found this guide useful?</p>
+              <p className="text-sm text-theme-muted">Share it with someone who could use it, or copy the link for later.</p>
+            </div>
+            <ShareArticle title={"Why Image Compression Matters & How to Reduce Image Size"} description={"Learn how image compression improves page speed, SEO, and user experience, with a practical step-by-step workflow you can apply immediately."} path={PATH} label="Share article" className="shrink-0 self-start sm:self-auto" />
+          </aside>
         </article>
 
         {/* Related Tools */}

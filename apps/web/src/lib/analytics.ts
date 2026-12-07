@@ -46,6 +46,12 @@ export function trackDownload(tool: string) {
   getClient().event("download", { tool });
 }
 
+/** GA4's recommended `share` event. */
+export function trackShare(method: string, itemId: string) {
+  if (!canTrack()) return;
+  getClient().event("share", { method, content_type: "article", item_id: itemId });
+}
+
 function ensureDownloadTracking() {
   if (downloadsListening || typeof document === "undefined") return;
   downloadsListening = true;

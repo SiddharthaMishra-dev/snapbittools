@@ -2,12 +2,14 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { IconChevronDown, IconChevronRight } from "@tabler/icons-react";
 
 import RelatedTools from "@/components/RelatedTools";
-import { getSeoMetadata } from "@/lib/seo";
+import ShareArticle from "@/components/ShareArticle";
+import { blogOgImage, getSeoMetadata } from "@/lib/seo";
 import { themeClasses as tc } from "@/lib/theme-classes";
 import { cn } from "@/lib/utils";
 
 const PUBLISHED_DATE = "2026-05-07";
 const MODIFIED_DATE = "2026-05-07";
+const PATH = "/best-free-image-format-converter-2026";
 
 const faqs = [
   {
@@ -78,7 +80,14 @@ export const Route = createFileRoute("/_wrap/best-free-image-format-converter-20
         "image format for website performance",
       ],
       url: "/best-free-image-format-converter-2026",
-      type: "website",
+      type: "article",
+      image: blogOgImage(PATH),
+      imageAlt: "Best Free Image Format Converter 2026: WebP vs AVIF vs JPEG",
+      article: {
+        publishedTime: PUBLISHED_DATE,
+        modifiedTime: MODIFIED_DATE,
+        section: "Image Optimization",
+      },
       faqs,
       breadcrumbs: [
         { name: "Home", path: "/" },
@@ -111,7 +120,12 @@ export const Route = createFileRoute("/_wrap/best-free-image-format-converter-20
             url: "https://snapbittools.com/android-chrome-512x512.png",
           },
         },
-        image: "https://snapbittools.com/og.webp",
+        image: {
+          "@type": "ImageObject",
+          url: blogOgImage(PATH),
+          width: 1200,
+          height: 630,
+        },
         mainEntityOfPage: {
           "@type": "WebPage",
           "@id": "https://snapbittools.com/best-free-image-format-converter-2026",
@@ -353,7 +367,7 @@ function BlogPage() {
             comparison of every major image format in 2026 — and a guide to converting between them for free, directly in your browser.
           </p>
 
-          <div className="mt-6 flex items-center gap-3">
+          <div className="mt-6 flex flex-wrap items-center gap-3">
             <div className="w-9 h-9 rounded-full bg-gradient-to-br from-brand-primary to-violet-600 flex items-center justify-center text-white text-sm font-bold shrink-0">
               S
             </div>
@@ -361,6 +375,7 @@ function BlogPage() {
               <p className="text-sm font-medium text-theme-heading">Siddhartha Mishra</p>
               <p className="text-xs text-theme-muted">SnapBit Tools</p>
             </div>
+            <ShareArticle title={"Best Free Image Format Converter 2026: WebP vs AVIF vs JPEG"} description={"A straight-to-the-point comparison of every major image format in 2026 — WebP, AVIF, JPEG, and PNG — with a practical conversion guide using SnapBit Tools."} path={PATH} className="ml-auto" />
           </div>
         </header>
 
@@ -813,6 +828,14 @@ function BlogPage() {
               </div>
             </div>
           </section>
+
+          <aside className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 p-6 bg-theme-surface border border-theme-border rounded-lg">
+            <div>
+              <p className="font-semibold text-theme-heading mb-1">Found this guide useful?</p>
+              <p className="text-sm text-theme-muted">Share it with someone who could use it, or copy the link for later.</p>
+            </div>
+            <ShareArticle title={"Best Free Image Format Converter 2026: WebP vs AVIF vs JPEG"} description={"A straight-to-the-point comparison of every major image format in 2026 — WebP, AVIF, JPEG, and PNG — with a practical conversion guide using SnapBit Tools."} path={PATH} label="Share article" className="shrink-0 self-start sm:self-auto" />
+          </aside>
         </article>
 
         {/* Related Tools */}

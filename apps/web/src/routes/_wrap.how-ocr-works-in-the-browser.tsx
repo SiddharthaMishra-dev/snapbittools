@@ -2,7 +2,8 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { IconChevronDown, IconChevronRight } from "@tabler/icons-react";
 
 import RelatedTools from "@/components/RelatedTools";
-import { getSeoMetadata } from "@/lib/seo";
+import ShareArticle from "@/components/ShareArticle";
+import { blogOgImage, getSeoMetadata } from "@/lib/seo";
 import { themeClasses as tc } from "@/lib/theme-classes";
 import { cn } from "@/lib/utils";
 
@@ -275,7 +276,14 @@ export const Route = createFileRoute("/_wrap/how-ocr-works-in-the-browser")({
         "snapbittools image to text",
       ],
       url: PATH,
-      type: "website",
+      type: "article",
+      image: blogOgImage(PATH),
+      imageAlt: TITLE,
+      article: {
+        publishedTime: PUBLISHED_DATE,
+        modifiedTime: MODIFIED_DATE,
+        section: "Developer Guides",
+      },
       faqs,
       breadcrumbs: [
         { name: "Home", path: "/" },
@@ -301,7 +309,12 @@ export const Route = createFileRoute("/_wrap/how-ocr-works-in-the-browser")({
           url: SITE,
           logo: { "@type": "ImageObject", url: `${SITE}/android-chrome-512x512.png` },
         },
-        image: `${SITE}/og.webp`,
+        image: {
+          "@type": "ImageObject",
+          url: blogOgImage(PATH),
+          width: 1200,
+          height: 630,
+        },
         mainEntityOfPage: {
           "@type": "WebPage",
           "@id": `${SITE}${PATH}`,
@@ -413,7 +426,7 @@ function BlogPage() {
             browser features make it possible, and how to build or choose a private OCR tool that runs on the user’s own device.
           </p>
 
-          <div className="mt-6 flex items-center gap-3">
+          <div className="mt-6 flex flex-wrap items-center gap-3">
             <div className="w-9 h-9 rounded-full bg-gradient-to-br from-brand-primary to-violet-600 flex items-center justify-center text-white text-sm font-bold shrink-0">
               S
             </div>
@@ -425,6 +438,7 @@ function BlogPage() {
                 </a>
               </p>
             </div>
+            <ShareArticle title={TITLE} description={DESCRIPTION} path={PATH} className="ml-auto" />
           </div>
         </header>
 
@@ -738,6 +752,14 @@ function BlogPage() {
               </div>
             </div>
           </section>
+
+          <aside className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 p-6 bg-theme-surface border border-theme-border rounded-lg">
+            <div>
+              <p className="font-semibold text-theme-heading mb-1">Found this guide useful?</p>
+              <p className="text-sm text-theme-muted">Share it with someone who could use it, or copy the link for later.</p>
+            </div>
+            <ShareArticle title={TITLE} description={DESCRIPTION} path={PATH} label="Share article" className="shrink-0 self-start sm:self-auto" />
+          </aside>
         </article>
 
         <div className="mt-20">
