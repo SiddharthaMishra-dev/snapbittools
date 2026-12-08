@@ -82,6 +82,9 @@
 }
 
 :root {
+  /* Motion tokens */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
   --brand-primary: #2563eb;
   --brand-hover: #1d4ed8;
   --brand-light: #93c5fd;
@@ -566,131 +569,34 @@ code {
   }
 }
 
-.flip-digit {
+/* Processed-count odometer: each digit is a 0–9 strip that rolls to its value. */
+.odo-digit {
   position: relative;
-  width: 2.85rem;
-  height: 3.9rem;
-  perspective: 280px;
-  font-size: 2.6rem;
-  font-weight: 800;
-  line-height: 1;
-  font-variant-numeric: tabular-nums;
-  color: var(--brand-primary);
-}
-
-@media (min-width: 640px) {
-  .flip-digit {
-    width: 3.4rem;
-    height: 4.6rem;
-    font-size: 3.15rem;
-  }
-}
-
-.flip-digit-face {
-  position: absolute;
-  inset: 0;
+  display: inline-block;
+  height: 1em;
   overflow: hidden;
-  border-radius: 0.7rem;
-  border: 1px solid var(--theme-border-strong);
-  box-shadow: 0 10px 22px rgba(17, 24, 39, 0.1);
+  /* Soften the strip's edges so rolling digits fade at the top and bottom. */
+  mask-image: linear-gradient(to bottom, transparent, black 18%, black 82%, transparent);
+  -webkit-mask-image: linear-gradient(to bottom, transparent, black 18%, black 82%, transparent);
 }
 
-.flip-digit-half,
-.flip-digit-flap {
+.odo-strip {
   position: absolute;
-  left: 0;
-  width: 100%;
-  height: 50%;
-  overflow: hidden;
-}
-
-.flip-digit-half > span,
-.flip-digit-flap > span {
-  position: absolute;
-  left: 0;
-  width: 100%;
-  height: 200%;
+  inset: 0 0 auto 0;
   display: flex;
-  align-items: center;
-  justify-content: center;
+  flex-direction: column;
+  transform: translateY(calc(var(--n, 0) * -10%));
+  transition: transform 700ms var(--ease-out);
 }
 
-.flip-digit-top,
-.flip-digit-flap-top {
-  border-top-left-radius: 0.7rem;
-  border-top-right-radius: 0.7rem;
-}
-
-.flip-digit-top {
-  top: 0;
-  background: var(--theme-surface);
-  border-bottom: 1px solid var(--theme-border);
-}
-
-.flip-digit-top > span,
-.flip-digit-flap-top > span {
-  top: 0;
-}
-
-.flip-digit-bottom,
-.flip-digit-flap-bottom {
-  border-bottom-left-radius: 0.7rem;
-  border-bottom-right-radius: 0.7rem;
-}
-
-.flip-digit-bottom {
-  top: 50%;
-  background: var(--theme-surface-muted);
-}
-
-.flip-digit-bottom > span,
-.flip-digit-flap-bottom > span {
-  bottom: 0;
-}
-
-.flip-digit-flap {
-  z-index: 2;
-  backface-visibility: hidden;
-}
-
-.flip-digit-flap-top {
-  top: 0;
-  transform-origin: center bottom;
-  background: var(--theme-surface);
-  border-bottom: 1px solid var(--theme-border);
-  animation: flip-digit-down 0.6s ease-in forwards;
-}
-
-.flip-digit-flap-bottom {
-  top: 50%;
-  transform-origin: center top;
-  background: var(--theme-surface-muted);
-  animation: flip-digit-up 0.6s ease-out forwards;
-}
-
-@keyframes flip-digit-down {
-  0% {
-    transform: rotateX(0deg);
-  }
-  100% {
-    transform: rotateX(-90deg);
-  }
-}
-
-@keyframes flip-digit-up {
-  0%,
-  45% {
-    transform: rotateX(90deg);
-  }
-  100% {
-    transform: rotateX(0deg);
-  }
+.odo-strip > span {
+  height: 1em;
+  line-height: 1;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .flip-digit-flap {
-    animation: none;
-    display: none;
+  .odo-strip {
+    transition: none;
   }
 }
 
@@ -782,5 +688,154 @@ code {
 @media (prefers-reduced-motion: reduce) {
   .animate-\[morph-float_6s_ease-in-out_infinite\] {
     animation: none;
+  }
+}
+
+/* ════════════════════════════════════════════
+   Homepage hero
+   One-shot entrance on CSS keyframes, so it runs on the compositor
+   from the server-rendered HTML with no hydration flash.
+   Each element sets --d (delay). Gaps shrink as the wave moves down.
+════════════════════════════════════════════ */
+.hero-in {
+  animation: hero-rise 700ms var(--ease-out) var(--d, 0ms) both;
+}
+/* Headline lines travel furthest and un-blur: they are the lead. */
+.hero-in-lead {
+  animation: hero-rise-lead 800ms var(--ease-out) var(--d, 0ms) both;
+}
+/* Decoration fades in place. */
+.hero-fade {
+  animation: hero-fade 600ms ease var(--d, 0ms) both;
+}
+
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+@keyframes hero-rise-lead {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+    filter: blur(6px);
+  }
+}
+@keyframes hero-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Hand-drawn underline under "device." draws once the headline lands. */
+.hero-underline path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: hero-draw 900ms var(--ease-in-out) 850ms forwards;
+}
+@keyframes hero-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Slow ambient glow behind the headline. Radial gradients, no filter: cheap to composite. */
+.hero-glow {
+  background:
+    radial-gradient(closest-side, color-mix(in srgb, var(--brand-primary) 22%, transparent), transparent),
+    radial-gradient(closest-side, rgb(139 92 246 / 0.16), transparent);
+  background-size: 60% 70%, 45% 60%;
+  background-position: 30% 40%, 72% 55%;
+  background-repeat: no-repeat;
+  animation:
+    hero-fade 1200ms ease 200ms both,
+    hero-drift 18s ease-in-out 1.4s infinite alternate;
+}
+.dark .hero-glow {
+  opacity: 0.8;
+}
+@keyframes hero-drift {
+  to {
+    transform: translate3d(2%, -3%, 0) scale(1.06);
+  }
+}
+
+/* ── Micro-interactions ─────────────────────── */
+.hero-cta {
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 160ms var(--ease-out),
+    box-shadow 200ms ease,
+    background-color 200ms ease;
+}
+.hero-cta:active {
+  transform: scale(0.97);
+}
+.hero-cta .hero-cta-arrow,
+.hero-pill .hero-pill-arrow {
+  transition: transform 200ms var(--ease-out);
+}
+/* Light sweep across the primary button. */
+.hero-cta-primary::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / 0.28) 50%, transparent 65%);
+  transform: translateX(-110%);
+  pointer-events: none;
+}
+.hero-pill {
+  transition:
+    transform 160ms var(--ease-out),
+    border-color 200ms ease,
+    background-color 200ms ease;
+}
+.hero-pill:active {
+  transform: scale(0.97);
+}
+.hero-badge svg {
+  transition: transform 200ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hero-cta:hover .hero-cta-arrow,
+  .hero-pill:hover .hero-pill-arrow {
+    transform: translateX(3px);
+  }
+  .hero-cta-primary:hover {
+    box-shadow:
+      0 10px 30px -8px color-mix(in srgb, var(--brand-primary) 65%, transparent),
+      inset 0 1px 0 rgb(255 255 255 / 0.25);
+  }
+  .hero-cta-primary:hover::after {
+    transform: translateX(110%);
+    transition: transform 750ms var(--ease-out);
+  }
+  .hero-pill:hover {
+    border-color: color-mix(in srgb, var(--brand-primary) 40%, var(--theme-border));
+  }
+  .hero-badge:hover svg {
+    transform: scale(1.18) rotate(-8deg);
+  }
+}
+
+/* Reduced motion: no travel, no blur, no drift. Everything fades in together. */
+@media (prefers-reduced-motion: reduce) {
+  .hero-in,
+  .hero-in-lead,
+  .hero-fade {
+    animation: hero-fade 300ms ease both;
+  }
+  .hero-glow {
+    animation: hero-fade 300ms ease both;
+  }
+  .hero-underline path {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+  .hero-cta-primary::after {
+    display: none;
   }
 }

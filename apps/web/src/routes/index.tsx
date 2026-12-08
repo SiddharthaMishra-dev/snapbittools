@@ -15,10 +15,16 @@ import { toSnapshot } from "@/lib/processedCount";
 import { getProcessedCount } from "@/server/processedCount";
 import React from "react";
 import Button from "@/components/ui/button";
-import { Button as MagneticButton } from "@/components/Magnetic-button";
+import { HeroBackdrop } from "@/components/HeroBackdrop";
 
 const jsonToCsvTool = tools.find((tool) => tool.slug === "json-to-csv");
 const featuredTools = [...(jsonToCsvTool ? [jsonToCsvTool] : []), ...tools.filter((tool) => tool.slug !== "json-to-csv")].slice(0, 6);
+
+/** Created once at module level so the link component keeps a stable identity across renders. */
+const ButtonLink = createLink(Button);
+
+/** Entrance delay for a hero element (see .hero-in in styles.css). */
+const d = (ms: number) => ({ "--d": `${ms}ms` }) as React.CSSProperties;
 
 export const Route = createFileRoute("/")({
   loader: async () => {
@@ -61,7 +67,6 @@ export const Route = createFileRoute("/")({
 
 function App() {
   const { processedCount } = Route.useLoaderData();
-  const ButtonLink = createLink(Button);
   const [tick, setTick] = React.useState(0);
 
   React.useEffect(() => {
@@ -77,63 +82,93 @@ function App() {
           HERO
       ════════════════════════════════ */}
       <section className="relative z-10 pt-28 sm:pt-0 pb-0 px-4 flex flex-col items-center text-center bg-theme-page">
-        <div className="max-w-4xl sm:h-screen  mx-auto space-y-6 flex flex-col items-center sm:justify-center">
-          {/* Open-source pill */}
+        <HeroBackdrop />
+
+        <div className="relative max-w-4xl sm:h-screen mx-auto space-y-6 flex flex-col items-center sm:justify-center">
+          {/* Open-source pill (decoration: fades in place) */}
           <a
             href="https://github.com/SiddharthaMishra-dev/js-dev-tools"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 border border-theme-border bg-theme-surface hover:bg-theme-surface-muted shadow-sm rounded-full px-4 py-1.5 text-xs font-semibold text-theme-body transition-colors no-underline"
+            style={d(0)}
+            className="hero-fade hero-pill inline-flex items-center gap-2 border border-theme-border bg-theme-surface/80 backdrop-blur hover:bg-theme-surface shadow-sm rounded-full px-4 py-1.5 text-xs font-semibold text-theme-body no-underline"
           >
             <IconBrandGithub className="h-3.5 w-3.5 text-theme-muted" />
             100% Open Source · Star on GitHub
-            <IconArrowRight className="h-3 w-3 text-brand-primary" />
+            <IconArrowRight className="hero-pill-arrow h-3 w-3 text-brand-primary" />
           </a>
 
-          {/* Headline: static H1 for crawlers/AT; cycling category icons are decorative */}
+          {/* Headline: static H1 for crawlers/AT; the visual copy below is decorative */}
           <h1 className="sr-only">Image, PDF &amp; data tools that stay on your device.</h1>
           <div
             aria-hidden="true"
             className="text-[2.6rem] sm:text-6xl lg:text-7xl font-bold text-theme-heading leading-[1.08] tracking-tighter text-balance"
           >
-            Image
-            <HeroCategoryIcon category="Images" tick={tick} colorOffset={0} />
-            PDF
-            <HeroCategoryIcon category="PDF" tick={tick} colorOffset={3} delay={0.15} />
-            <br />
-            &amp; data
-            <HeroCategoryIcon category="Data" tick={tick} colorOffset={5} delay={0.3} />
-            tools that
-            <br />
-            stay on your device.
+            <span className="hero-in-lead block" style={d(80)}>
+              Image
+              <HeroCategoryIcon category="Images" tick={tick} colorOffset={0} />
+              PDF
+              <HeroCategoryIcon category="PDF" tick={tick} colorOffset={3} delay={0.15} />
+            </span>
+            <span className="hero-in-lead block" style={d(190)}>
+              &amp; data
+              <HeroCategoryIcon category="Data" tick={tick} colorOffset={5} delay={0.3} />
+              tools that
+            </span>
+            <span className="hero-in-lead block" style={d(280)}>
+              stay on your{" "}
+              <span className="relative inline-block whitespace-nowrap">
+                <span className="bg-linear-to-r from-brand-primary via-indigo-500 to-sky-500 bg-clip-text text-transparent pb-[0.08em]">
+                  device.
+                </span>
+                <svg
+                  className="hero-underline absolute -bottom-[0.14em] left-0 h-[0.22em] w-full overflow-visible text-brand-primary/70"
+                  viewBox="0 0 200 12"
+                  preserveAspectRatio="none"
+                >
+                  <path
+                    d="M3 8.5C40 3.5 90 2.5 197 6.5"
+                    pathLength={1}
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="4"
+                    strokeLinecap="round"
+                    vectorEffect="non-scaling-stroke"
+                  />
+                </svg>
+              </span>
+            </span>
           </div>
 
           {/* Subheadline */}
-          <p className="text-base md:text-lg text-theme-muted max-w-2xl leading-relaxed">
+          <p className="hero-in text-base md:text-lg text-theme-muted max-w-2xl leading-relaxed" style={d(360)}>
             Professional browser tools for developers and designers. Convert, compress, format, and transform files — entirely on your
             device. No uploads. No accounts. Always free.
           </p>
 
           {/* CTA row */}
-          <div className="flex flex-col sm:flex-row items-center gap-3">
-            <MagneticButton>
-              <ButtonLink
-                to="/tools"
-                preload="intent"
-                className="inline-flex items-center gap-2 px-6 py-2.5 bg-linear-to-b from-brand-primary to-blue-500 ring-2 ring-brand-primary/80 shadow-lg hover:from-brand-hover hover:to-brand-primary hover:shadow-xl text-white rounded-xl text-sm font-semibold transition-all duration-300"
-              >
-                Browse all tools
-                <IconChevronRight className="h-4 w-4" />
-              </ButtonLink>
-            </MagneticButton>
+          <div className="hero-in flex flex-col sm:flex-row items-center gap-3" style={d(430)}>
+            <Link
+              to="/tools"
+              preload="intent"
+              className="hero-cta hero-cta-primary inline-flex items-center gap-2 px-6 py-3 bg-linear-to-b from-brand-primary to-blue-500 hover:from-brand-hover hover:to-brand-primary shadow-lg shadow-brand-primary/25 ring-1 ring-inset ring-white/15 text-white rounded-xl text-sm font-semibold"
+            >
+              Browse all tools
+              <IconChevronRight className="hero-cta-arrow h-4 w-4" />
+            </Link>
           </div>
 
-          <ProcessedCount initial={processedCount} />
+          <div className="hero-in" style={d(490)}>
+            <ProcessedCount initial={processedCount} />
+          </div>
 
-          {/* Trust badges */}
-          <div className="hidden sm:flex flex-wrap justify-center gap-x-6 gap-y-1.5 text-xs text-theme-muted font-medium pt-1">
+          {/* Trust badges (decoration) */}
+          <div
+            className="hero-fade hidden sm:flex flex-wrap justify-center gap-x-6 gap-y-1.5 text-xs text-theme-muted font-medium pt-1"
+            style={d(560)}
+          >
             {["100% Browser-Based", "No File Uploads", "Complete Privacy", "Free Forever"].map((badge) => (
-              <span key={badge} className="flex items-center gap-1.5">
+              <span key={badge} className="hero-badge flex items-center gap-1.5">
                 <IconCheck className="h-3.5 w-3.5 text-green-500 shrink-0" />
                 {badge}
               </span>

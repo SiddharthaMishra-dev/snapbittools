@@ -1,11 +1,10 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 
 import type { ProcessedCountSnapshot } from "@/lib/processedCount";
 import { getProcessedCount } from "@/server/processedCount";
 
 const POLL_MS = 20_000;
 const STEP_MS = 700;
-const FLIP_MS = 600;
 
 export function ProcessedCount({ initial }: { initial: ProcessedCountSnapshot }) {
   const [snapshot, setSnapshot] = useState(initial);
@@ -54,64 +53,46 @@ export function ProcessedCount({ initial }: { initial: ProcessedCountSnapshot })
   const characters = formatted.split("");
 
   return (
-    <div className="flex flex-col items-center gap-2.5" aria-label={label}>
-      <div className="flex items-end gap-1.5" aria-hidden="true">
+    <div className="flex flex-col items-center gap-2" aria-label={label}>
+      <div
+        aria-hidden="true"
+        className="flex items-baseline text-5xl sm:text-6xl font-bold leading-none tracking-tighter tabular-nums text-theme-heading"
+      >
         {characters.map((character, index) => {
           const place = characters.length - index;
           if (character === ",") {
             return (
-              <span key={`sep-${place}`} className="px-0.5 pb-1 text-3xl font-bold leading-none text-theme-muted sm:text-4xl">
+              <span key={`sep-${place}`} className="text-theme-subtle">
                 ,
               </span>
             );
           }
-          return <FlipDigit key={place} digit={character} />;
+          return <RollingDigit key={place} digit={Number(character)} />;
         })}
       </div>
-      <p className="text-sm font-semibold tracking-wide text-theme-muted sm:text-base">files processed</p>
+      <p aria-hidden="true" className="flex items-center gap-2 text-sm font-medium text-theme-muted">
+        <span className="relative flex size-2">
+          <span className="absolute inline-flex size-full rounded-full bg-emerald-500 opacity-60 motion-safe:animate-ping [animation-duration:2s]" />
+          <span className="relative inline-flex size-2 rounded-full bg-emerald-500" />
+        </span>
+        files processed
+      </p>
     </div>
   );
 }
 
-function FlipDigit({ digit }: { digit: string }) {
-  const [current, setCurrent] = useState(digit);
-  const [previous, setPrevious] = useState(digit);
-  const [flipping, setFlipping] = useState(false);
-  const currentRef = useRef(digit);
-
-  useEffect(() => {
-    if (digit === currentRef.current) return;
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    setPrevious(currentRef.current);
-    currentRef.current = digit;
-    setCurrent(digit);
-    if (reduceMotion) return;
-
-    setFlipping(true);
-    const id = window.setTimeout(() => setFlipping(false), FLIP_MS);
-    return () => window.clearTimeout(id);
-  }, [digit]);
-
+/** One odometer column: a 0–9 strip translated so `digit` shows. Rolls via CSS transition. */
+function RollingDigit({ digit }: { digit: number }) {
   return (
-    <span className="flip-digit">
-      <span className="flip-digit-face">
-        <span className="flip-digit-half flip-digit-top">
-          <span>{current}</span>
-        </span>
-        <span className="flip-digit-half flip-digit-bottom">
-          <span>{flipping ? previous : current}</span>
-        </span>
+    <span className="odo-digit">
+      <span className="invisible">0</span>
+      <span className="odo-strip" style={{ "--n": digit } as React.CSSProperties}>
+        {DIGITS.map((n) => (
+          <span key={n}>{n}</span>
+        ))}
       </span>
-      {flipping ? (
-        <>
-          <span className="flip-digit-flap flip-digit-flap-top">
-            <span>{previous}</span>
-          </span>
-          <span className="flip-digit-flap flip-digit-flap-bottom">
-            <span>{current}</span>
-          </span>
-        </>
-      ) : null}
     </span>
   );
 }
+
+const DIGITS = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
