@@ -38,6 +38,7 @@ import { Route as WrapCompressJpegOnlineRouteImport } from './routes/_wrap.compr
 import { Route as WrapCompressPngOnlineRouteImport } from './routes/_wrap.compress-png-online'
 import { Route as WrapCsvToJsonRouteImport } from './routes/_wrap.csv-to-json'
 import { Route as WrapCsvXlsxConverterRouteImport } from './routes/_wrap.csv-xlsx-converter'
+import { Route as WrapCurlRunnerRouteImport } from './routes/_wrap.curl-runner'
 import { Route as WrapDiffCheckerRouteImport } from './routes/_wrap.diff-checker'
 import { Route as WrapFaviconGeneratorRouteImport } from './routes/_wrap.favicon-generator'
 import { Route as WrapFormatJsonOnlineRouteImport } from './routes/_wrap.format-json-online'
@@ -238,6 +239,11 @@ const WrapCsvToJsonRoute = WrapCsvToJsonRouteImport.update({
 const WrapCsvXlsxConverterRoute = WrapCsvXlsxConverterRouteImport.update({
   id: '/csv-xlsx-converter',
   path: '/csv-xlsx-converter',
+  getParentRoute: () => WrapRoute,
+} as any)
+const WrapCurlRunnerRoute = WrapCurlRunnerRouteImport.update({
+  id: '/curl-runner',
+  path: '/curl-runner',
   getParentRoute: () => WrapRoute,
 } as any)
 const WrapDiffCheckerRoute = WrapDiffCheckerRouteImport.update({
@@ -524,6 +530,7 @@ export interface FileRoutesByFullPath {
   '/compress-png-online': typeof WrapCompressPngOnlineRoute
   '/csv-to-json': typeof WrapCsvToJsonRoute
   '/csv-xlsx-converter': typeof WrapCsvXlsxConverterRoute
+  '/curl-runner': typeof WrapCurlRunnerRoute
   '/diff-checker': typeof WrapDiffCheckerRoute
   '/favicon-generator': typeof WrapFaviconGeneratorRoute
   '/format-json-online': typeof WrapFormatJsonOnlineRoute
@@ -603,6 +610,7 @@ export interface FileRoutesByTo {
   '/compress-png-online': typeof WrapCompressPngOnlineRoute
   '/csv-to-json': typeof WrapCsvToJsonRoute
   '/csv-xlsx-converter': typeof WrapCsvXlsxConverterRoute
+  '/curl-runner': typeof WrapCurlRunnerRoute
   '/diff-checker': typeof WrapDiffCheckerRoute
   '/favicon-generator': typeof WrapFaviconGeneratorRoute
   '/format-json-online': typeof WrapFormatJsonOnlineRoute
@@ -684,6 +692,7 @@ export interface FileRoutesById {
   '/_wrap/compress-png-online': typeof WrapCompressPngOnlineRoute
   '/_wrap/csv-to-json': typeof WrapCsvToJsonRoute
   '/_wrap/csv-xlsx-converter': typeof WrapCsvXlsxConverterRoute
+  '/_wrap/curl-runner': typeof WrapCurlRunnerRoute
   '/_wrap/diff-checker': typeof WrapDiffCheckerRoute
   '/_wrap/favicon-generator': typeof WrapFaviconGeneratorRoute
   '/_wrap/format-json-online': typeof WrapFormatJsonOnlineRoute
@@ -765,6 +774,7 @@ export interface FileRouteTypes {
     | '/compress-png-online'
     | '/csv-to-json'
     | '/csv-xlsx-converter'
+    | '/curl-runner'
     | '/diff-checker'
     | '/favicon-generator'
     | '/format-json-online'
@@ -844,6 +854,7 @@ export interface FileRouteTypes {
     | '/compress-png-online'
     | '/csv-to-json'
     | '/csv-xlsx-converter'
+    | '/curl-runner'
     | '/diff-checker'
     | '/favicon-generator'
     | '/format-json-online'
@@ -924,6 +935,7 @@ export interface FileRouteTypes {
     | '/_wrap/compress-png-online'
     | '/_wrap/csv-to-json'
     | '/_wrap/csv-xlsx-converter'
+    | '/_wrap/curl-runner'
     | '/_wrap/diff-checker'
     | '/_wrap/favicon-generator'
     | '/_wrap/format-json-online'
@@ -1193,6 +1205,13 @@ declare module '@tanstack/react-router' {
       path: '/csv-xlsx-converter'
       fullPath: '/csv-xlsx-converter'
       preLoaderRoute: typeof WrapCsvXlsxConverterRouteImport
+      parentRoute: typeof WrapRoute
+    }
+    '/_wrap/curl-runner': {
+      id: '/_wrap/curl-runner'
+      path: '/curl-runner'
+      fullPath: '/curl-runner'
+      preLoaderRoute: typeof WrapCurlRunnerRouteImport
       parentRoute: typeof WrapRoute
     }
     '/_wrap/diff-checker': {
@@ -1559,6 +1578,7 @@ interface WrapRouteChildren {
   WrapCompressPngOnlineRoute: typeof WrapCompressPngOnlineRoute
   WrapCsvToJsonRoute: typeof WrapCsvToJsonRoute
   WrapCsvXlsxConverterRoute: typeof WrapCsvXlsxConverterRoute
+  WrapCurlRunnerRoute: typeof WrapCurlRunnerRoute
   WrapDiffCheckerRoute: typeof WrapDiffCheckerRoute
   WrapFaviconGeneratorRoute: typeof WrapFaviconGeneratorRoute
   WrapFormatJsonOnlineRoute: typeof WrapFormatJsonOnlineRoute
@@ -1630,6 +1650,7 @@ const WrapRouteChildren: WrapRouteChildren = {
   WrapCompressPngOnlineRoute: WrapCompressPngOnlineRoute,
   WrapCsvToJsonRoute: WrapCsvToJsonRoute,
   WrapCsvXlsxConverterRoute: WrapCsvXlsxConverterRoute,
+  WrapCurlRunnerRoute: WrapCurlRunnerRoute,
   WrapDiffCheckerRoute: WrapDiffCheckerRoute,
   WrapFaviconGeneratorRoute: WrapFaviconGeneratorRoute,
   WrapFormatJsonOnlineRoute: WrapFormatJsonOnlineRoute,

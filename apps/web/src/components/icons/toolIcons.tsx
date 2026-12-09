@@ -371,6 +371,16 @@ export const TOOL_ICONS = {
       { d: "M4 15h15", anim: "nudge", dx: -1.5 },
     ],
   },
+  "curl-runner": {
+    label: "cURL",
+    duration: 1000,
+    parts: [
+      { d: roundedRect(2, 4, 20, 16, 2) },
+      // Prompt chevron nudges forward, then the cursor blinks in
+      { d: "M6 9l3 3l-3 3", anim: "nudge", dx: 1 },
+      { d: "M12 15h5", anim: "draw", delay: 250 },
+    ],
+  },
   "html-minifier": {
     label: "Minify HTML",
     duration: 900,

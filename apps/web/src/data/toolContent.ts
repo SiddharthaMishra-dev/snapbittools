@@ -723,6 +723,34 @@ Paste an expected checksum under the results to check a match. Spaces and a trai
     ],
   },
 
+  "curl-runner": {
+    slug: "curl-runner",
+    title: "cURL Runner - Run cURL Commands Online in Your Browser",
+    intro: `Paste a cURL command and run it from your browser. SnapBit reads the command, lays it out as an editable request, and shows the response with the status, timing, headers, and body. JSON is pretty-printed with colours. Images, audio, video, and PDFs are previewed in the page, and any other file can be downloaded or copied as Base64.
+
+API docs, Postman, and every browser's dev tools can print a request as cURL, so it is the common format for sharing one. Running it usually means a terminal, and editing it means fighting shell quoting. Here the command becomes a form: change the method, edit the URL, switch query parameters on and off, add or remove headers, and rewrite the body as raw text, URL-encoded fields, or a multipart form with real file uploads. The edited request can be copied back out as a clean cURL command.
+
+The parser follows shell rules the way cURL sees them: single and double quotes, $'…' strings, backslash line continuations, and grouped flags such as -sSL or -XPOST. It understands -X, -H, -d, --data-raw, --data-binary, --data-urlencode, --json, -F, --form-string, -u, -b, -A, -e, -G, -I, and --url. Options that only make sense in a terminal, such as -o, -k, or reading a body from @file, are listed so nothing is dropped without notice.
+
+The request goes from your browser straight to the API. There is no SnapBit proxy, so tokens and responses never touch our servers. That also means browser rules apply. The API has to allow cross-origin requests (CORS), and browsers won't let a page set headers such as Cookie, Host, or User-Agent. When a request fails because of CORS, the tool says so and explains what to check.`,
+    benefits: [
+      "Paste any cURL command and get an editable request",
+      "Edit method, URL, query params, headers, and body",
+      "Pretty-printed JSON with a raw view",
+      "Previews images, audio, video, PDFs, and HTML",
+      "Copy the response, copy images, or download any file",
+      "No proxy: requests go from your browser to the API",
+    ],
+    useCases: [
+      "Trying an API example from the docs without a terminal",
+      "Replaying a request copied from Chrome or Firefox dev tools",
+      "Tweaking query parameters to see how a response changes",
+      "Checking which status code and headers an endpoint returns",
+      "Downloading an image or file returned by an API",
+      "Turning an edited request back into a clean cURL command",
+    ],
+  },
+
   "html-minifier": {
     slug: "html-minifier",
     title: "HTML Minifier - Minify HTML Code Online",

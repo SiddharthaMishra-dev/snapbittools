@@ -455,6 +455,16 @@ export const tools: ToolDefinition[] = [
     isNew: true,
   },
   {
+    slug: "curl-runner",
+    name: "cURL Runner",
+    href: "/curl-runner",
+    description: "Paste a cURL command, edit params, headers, and body, and run it in your browser. JSON, images, and files.",
+    icon: toolIcon("curl-runner"),
+    category: "Data",
+    keywords: ["curl", "run curl online", "api client", "http request", "rest api tester", "curl to json", "postman alternative"],
+    isNew: true,
+  },
+  {
     slug: "html-minifier",
     name: "HTML Minifier",
     href: "/html-minifier",
