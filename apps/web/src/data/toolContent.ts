@@ -753,29 +753,33 @@ The request goes from your browser straight to the API. There is no SnapBit prox
 
   "html-minifier": {
     slug: "html-minifier",
-    title: "HTML Minifier - Minify HTML Code Online",
-    intro: `Minify HTML instantly with our free browser-based HTML Minifier. Remove comments, collapse unnecessary whitespace, and reduce page size for faster delivery. Everything runs locally in your browser, so your markup never leaves your device.
+    title: "HTML Minifier Online - Free HTML Code Minifier",
+    intro: `SnapBit's HTML minifier is a free online tool that shrinks HTML code in your browser. Paste your markup, press Minify, and it removes comments, line breaks, and extra spaces between tags. Copy the result or download it as an .html file. Nothing is uploaded, and there is nothing to install.
 
-HTML minification is a practical performance step for frontend teams. Extra spaces, new lines, and comments increase transfer size without adding runtime value in production. Smaller HTML files are quicker to download, parse, and render, especially on mobile networks and lower-powered devices. Even small improvements can help Core Web Vitals and improve user experience across landing pages, static sites, server-rendered apps, and template-based systems.
+What is an HTML minifier? It is a tool that strips the characters a browser doesn't need. Indentation and comments help people read code, but they add bytes to every page load. Removing them makes the file smaller, so it downloads and parses faster, especially on mobile connections. The page looks and behaves the same.
 
-SnapBit's HTML Minifier focuses on safe, predictable cleanup for common workflows. You can choose whether to remove comments and whether to collapse whitespace. The minifier preserves content in sensitive blocks like script, style, pre, and textarea, so code and literal text remain intact while surrounding markup is compacted. This makes it suitable for real-world templates, snippets, and production build checks.
+Can HTML be minified without breaking it? In most cases, yes. This minifier keeps script, style, pre, and textarea blocks exactly as written, so inline JavaScript, CSS, and preformatted text are not touched. You choose whether to remove comments and whether to collapse whitespace. Collapsing whitespace also removes spaces between tags, so check text where two inline elements sit side by side. It does not minify the CSS or JavaScript inside those blocks. For a full HTML, CSS, and JS minifier, use a build tool.
 
-Use this tool when preparing hand-written HTML, auditing generated templates, or quickly shrinking markup before deployment. Copy the minified result directly or download it as an .html file. There is no signup, no server processing, and no file upload step. Whether you are a frontend developer, SEO specialist, performance engineer, or content publisher, this tool gives you a fast private way to optimize HTML output.`,
+It works well as an HTML email minifier. Email clients such as Gmail clip messages larger than about 102 KB, and minifying is the quickest way to get under that limit. Outlook conditional comments like <!--[if mso]> are kept when other comments are removed.
+
+For build pipelines, developers usually reach for an npm package. html-minifier-terser runs from the command line, from JS, or inside webpack, Vite, and gulp, and it can also minify inline CSS and JS. The original html-minifier package by kangax is no longer maintained and has an open ReDoS advisory (CVE-2022-37620), which is why most projects switched to the terser fork. When you only need to minify one file or check a template, this online HTML minifier is the faster alternative: no npm install, no config, and it runs on Windows, macOS, and Linux in any browser.
+
+It also works the other way. The De-minify button is an HTML un-minifier: it turns one-line markup into indented, readable code, which helps when you debug a production page or review generated HTML.`,
     benefits: [
-      "Minify HTML instantly with zero server uploads",
-      "Remove comments and collapse extra whitespace",
-      "Preserves script, style, pre, and textarea blocks",
-      "See file size savings in real time",
-      "Copy output or download as .html",
-      "100% privacy-first browser processing",
+      "Free HTML minifier online, with no account or limits",
+      "Removes comments and collapses extra whitespace",
+      "Keeps script, style, pre, and textarea blocks unchanged",
+      "Keeps Outlook conditional comments for HTML email",
+      "Un-minify HTML back to readable, indented code",
+      "Runs in the browser: no upload and no npm install",
     ],
     useCases: [
-      "Optimizing landing page HTML before deployment",
-      "Reducing payload size for static website hosting",
-      "Cleaning generated template output",
-      "Preparing lightweight HTML for email workflows",
-      "Auditing markup during frontend performance tuning",
-      "Minifying snippets for CMS and no-code embeds",
+      "Minifying HTML code online before deploying a landing page",
+      "Shrinking HTML email so Gmail doesn't clip it",
+      "Minifying a single HTML file without setting up html-minifier-terser",
+      "Un-minifying production HTML to debug or review it",
+      "Checking how much a template shrinks before adding a build step",
+      "Compacting snippets for CMS and no-code embeds",
     ],
   },
 

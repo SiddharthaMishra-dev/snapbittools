@@ -52,7 +52,7 @@ All tools run in the browser. Nothing is uploaded.
 - [JSON Formatter](https://snapbittools.com/json-formatter) — Format, validate, and minify JSON securely in your browser.
 - [CSV ↔ XLSX](https://snapbittools.com/csv-xlsx-converter) — Convert CSV to Excel and back with batch support and zero uploads.
 - [cURL Runner](https://snapbittools.com/curl-runner) — Paste a cURL command, edit params, headers, and body, and run it in your browser. JSON, images, and files.
-- [HTML Minifier](https://snapbittools.com/html-minifier) — Minify HTML by removing comments and extra whitespace. Fast, private, browser-based.
+- [HTML Minifier](https://snapbittools.com/html-minifier) — Free HTML minifier online. Remove comments and whitespace, or un-minify HTML. Runs in your browser.
 - [JSON to CSV](https://snapbittools.com/json-to-csv) — Convert nested JSON arrays to CSV instantly. Flatten objects and handle large files.
 - [CSV to JSON](https://snapbittools.com/csv-to-json) — Convert CSV data to structured JSON objects instantly. Handle headers and quoted fields.
 

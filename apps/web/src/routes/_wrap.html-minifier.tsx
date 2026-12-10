@@ -21,34 +21,76 @@ import { cn } from "@/lib/utils";
 
 const faqs = [
   {
-    question: "Is this HTML minifier private?",
+    question: "What is an HTML minifier?",
     answer:
-      "Yes. The tool runs entirely in your browser. Your HTML is never uploaded to any server, so you can minify sensitive templates with full privacy.",
+      "An HTML minifier removes characters the browser doesn't need, such as comments, line breaks, and extra spaces between tags. The page looks and works the same, but the file is smaller, so it downloads and parses faster.",
   },
   {
-    question: "Does it remove HTML comments?",
-    answer: "By default, yes. You can turn comment removal on or off at any time before minifying.",
+    question: "Can HTML be minified safely?",
+    answer:
+      "Yes, for most pages. This tool keeps script, style, pre, and textarea blocks exactly as written, so code and preformatted text are not changed. Collapsing whitespace removes spaces between tags, which can join two inline words such as <b>one</b> <i>two</i>. Check pages that rely on those spaces, or turn off Collapse whitespace.",
   },
   {
-    question: "Will it break script, style, or pre blocks?",
-    answer: "No. The tool preserves content inside script, style, pre, and textarea blocks while minifying the surrounding HTML.",
+    question: "Is this online HTML minifier free and private?",
+    answer:
+      "Yes. It is free, with no account and no limit on use. The HTML minifier runs in your browser, so your code is never uploaded to a server. That makes it safe for private templates and client work.",
   },
   {
-    question: "Can I minify and de-minify HTML here?",
-    answer: "Yes. You can generate either minified or de-minified output, then copy it or download it as an .html file instantly.",
+    question: "Does it minify CSS and JavaScript too?",
+    answer:
+      "No. It minifies the HTML and leaves inline <style> and <script> content untouched, which avoids breaking code. For a full HTML, CSS, and JS minifier in a build, use a tool such as html-minifier-terser with its minifyCSS and minifyJS options.",
+  },
+  {
+    question: "Can I use it as an HTML email minifier?",
+    answer:
+      "Yes. Minifying helps keep email HTML under Gmail's clipping limit of about 102 KB. The tool keeps Outlook conditional comments such as <!--[if mso]> … <![endif]--> when it removes other comments. Test the result in your email client before sending.",
+  },
+  {
+    question: "Can I un-minify HTML?",
+    answer:
+      "Yes. Paste minified HTML and press De-minify to get indented, readable markup. It is useful for debugging a production page or reviewing generated templates.",
+  },
+  {
+    question: "How is this different from html-minifier or html-minifier-terser on npm?",
+    answer:
+      "The npm packages run from the command line or inside webpack, Vite, or gulp, and minify files as part of a build. This page is for quick jobs with nothing to install: paste HTML code, minify it, and copy or download the file. The original html-minifier package by kangax is no longer maintained and has an open ReDoS advisory (CVE-2022-37620), so most projects now use html-minifier-terser instead.",
+  },
+  {
+    question: "How do I minify an HTML file?",
+    answer:
+      "Open the file in any text editor, copy its contents, and paste them into the input box. Press Minify, then use Download to save the minified version as an .html file.",
   },
 ];
 
 export const Route = createFileRoute("/_wrap/html-minifier")({
   head: () =>
     getSeoMetadata({
-      title: "HTML Minifier Online | Minify HTML Code Instantly | SnapBit Tools",
+      title: "HTML Minifier Online – Free HTML Code Minifier",
       description:
-        "Minify HTML code instantly by removing comments and extra whitespace. 100% private, browser-based, and works without uploads.",
-      keywords: ["html minifier", "minify html", "compress html", "html optimizer", "remove html comments"],
+        "Free HTML minifier online. Minify HTML code in your browser: remove comments and whitespace, or un-minify it. No upload, no npm install.",
+      keywords: [
+        "html minifier",
+        "html minifier online",
+        "html code minifier online",
+        "minify html",
+        "free html minifier",
+        "best html minifier",
+        "html file minifier",
+        "html email minifier",
+        "html un minifier",
+        "html minifier browser",
+        "html minifier alternative",
+        "html minifier terser online",
+        "what is html minifier",
+      ],
       url: "/html-minifier",
       type: "software",
       faqs,
+      breadcrumbs: [
+        { name: "Home", path: "/" },
+        { name: "Data tools", path: "/data-tools" },
+        { name: "HTML Minifier", path: "/html-minifier" },
+      ],
     }),
   component: RouteComponent,
 });
@@ -223,116 +265,130 @@ function RouteComponent() {
 
           <div className="w-full max-w-5xl mt-6 mb-12 text-center mx-auto">
             <div className="text-center">
-              <h1 className="text-2xl sm:text-5xl font-bold text-theme-heading mb-2 tracking-tight text-shadow-sm">HTML Minifier</h1>
-              {/* <p className="text-md text-theme-body">
-            Minify HTML instantly by removing comments and unnecessary spaces in a private workflow.
-          </p> */}
+              <h1 className="text-2xl sm:text-5xl font-bold text-theme-heading mb-2 tracking-tight text-shadow-sm">HTML Minifier Online</h1>
+              <p className="text-md text-theme-body max-w-2xl mx-auto">
+                Free HTML code minifier that runs in your browser. Remove comments and extra whitespace, or un-minify HTML back to readable
+                code. No upload, no npm install.
+              </p>
             </div>
           </div>
 
-          <main className="w-full max-w-5xl mx-auto space-y-6">
-            <section className="rounded-xl shadow-lg mb-6 w-full max-w-5xl border border-theme-border bg-theme-surface px-0 py-4 sm:p-8">
-              <div className="flex flex-wrap gap-3 justify-center">
-                <label className="inline-flex items-center gap-2 text-sm text-theme-body bg-theme-surface-muted border border-theme-border rounded-lg px-3 py-2">
-                  <input
-                    type="checkbox"
-                    checked={removeComments}
-                    onChange={(e) => setRemoveComments(e.target.checked)}
-                    className="accent-brand-primary"
-                  />
-                  Remove comments
-                </label>
-                <label className="inline-flex items-center gap-2 text-sm text-theme-body bg-theme-surface-muted border border-theme-border rounded-lg px-3 py-2">
-                  <input
-                    type="checkbox"
-                    checked={collapseWhitespace}
-                    onChange={(e) => setCollapseWhitespace(e.target.checked)}
-                    className="accent-brand-primary"
-                  />
-                  Collapse whitespace
-                </label>
-                <button type="button" onClick={handleMinify} className={cn(tc.btnPrimary, "px-4 py-2")}>
-                  <IconArrowsMinimize className="w-4 h-4" />
-                  Minify
-                </button>
-                <button type="button" onClick={handleDeminify} className={cn(tc.btnSecondary, "px-4 py-2")}>
-                  <IconSparkles className="w-4 h-4" />
-                  De-minify
-                </button>
-                <button type="button" onClick={handleDownload} className={cn(tc.btnPrimary, "px-4 py-2")}>
-                  <IconDownload className="w-4 h-4" />
-                  Download
-                </button>
-                <button
-                  type="button"
-                  onClick={handleCopy}
-                  className={cn(tc.btn, "px-4 py-2", copySuccess ? "theme-btn-success" : "theme-btn-secondary")}
-                >
-                  {copySuccess ? <IconCheck className="w-4 h-4" /> : <IconCopy className="w-4 h-4" />}
-                  {copySuccess ? "Copied" : "Copy"}
-                </button>
-                <button type="button" onClick={handleClear} className={cn(tc.btnDanger, "px-4 py-2")}>
-                  <IconTrash className="w-4 h-4" />
-                  Clear
-                </button>
+          <main className="w-full max-w-7xl mx-auto space-y-6">
+            {/* 1. Settings and actions */}
+            <section className="rounded-xl shadow-lg w-full border border-theme-border bg-theme-surface p-4 sm:px-6 sm:py-5">
+              <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                <fieldset className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3">
+                  <legend className="sr-only">Minify options</legend>
+                  <span aria-hidden="true" className="text-xs font-semibold uppercase tracking-wide text-theme-muted sm:mr-1">
+                    Options
+                  </span>
+                  <div className="flex flex-wrap gap-2">
+                    <OptionToggle label="Remove comments" checked={removeComments} onChange={setRemoveComments} />
+                    <OptionToggle label="Collapse whitespace" checked={collapseWhitespace} onChange={setCollapseWhitespace} />
+                  </div>
+                </fieldset>
+
+                <div className="flex flex-wrap items-center gap-2 md:border-l md:border-theme-border md:pl-6">
+                  <button type="button" onClick={handleMinify} disabled={!input.trim()} className={cn(tc.btnPrimary, "px-5 py-2")}>
+                    <IconArrowsMinimize className="w-4 h-4" />
+                    Minify
+                  </button>
+                  <button type="button" onClick={handleDeminify} disabled={!input.trim()} className={cn(tc.btnSecondary, "px-5 py-2")}>
+                    <IconSparkles className="w-4 h-4" />
+                    De-minify
+                  </button>
+                </div>
               </div>
             </section>
 
-            <section className="grid grid-cols-1 gap-6">
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                <div className="rounded-xl">
-                  <div className="flex items-center justify-between mb-3">
-                    <h2 className="text-lg font-semibold text-theme-heading flex items-center gap-2">
-                      <IconCode className="w-5 h-5 text-brand-primary" />
-                      Input HTML
-                    </h2>
-                    <span className="text-xs text-theme-muted">{originalBytes.toLocaleString()} bytes</span>
+            {/* 2. Input and output, each with its own actions */}
+            <section className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <div className="rounded-xl border border-theme-border bg-theme-surface p-4 sm:p-5 flex flex-col">
+                <div className="flex items-center justify-between gap-2 mb-3 min-h-9">
+                  <h2 className="text-lg font-semibold text-theme-heading flex items-center gap-2">
+                    <IconCode className="w-5 h-5 text-brand-primary" />
+                    Input HTML
+                  </h2>
+                  <div className="flex items-center gap-3">
+                    <span className="text-xs text-theme-muted tabular-nums">{originalBytes.toLocaleString()} bytes</span>
+                    <button
+                      type="button"
+                      onClick={handleClear}
+                      disabled={!input && !output}
+                      className={cn(tc.btnDanger, "px-3 py-1.5 text-sm")}
+                    >
+                      <IconTrash className="w-4 h-4" />
+                      Clear
+                    </button>
                   </div>
-                  <textarea
-                    value={input}
-                    onChange={(e) => setInput(e.target.value)}
-                    placeholder="Paste your HTML markup here..."
-                    className={cn(tc.field, "w-full h-96 p-4 font-mono text-sm resize-y")}
-                    spellCheck={false}
-                  />
                 </div>
-
-                <div className="rounded-xl">
-                  <div className="flex items-center justify-between gap-2 mb-3">
-                    <h2 className="text-lg font-semibold text-theme-heading flex items-center gap-2">
-                      <IconSparkles className="w-5 h-5 text-brand-primary" />
-                      {outputMode === "minified" ? "Minified Output" : "De-minified Output"}
-                    </h2>
-                    <span className="text-xs text-theme-muted">{outputBytes.toLocaleString()} bytes</span>
-                  </div>
-                  <textarea
-                    value={output}
-                    readOnly
-                    placeholder="Processed HTML output will appear here..."
-                    className={cn(
-                      tc.field,
-                      "w-full h-96 p-4 font-mono text-sm resize-y bg-theme-code-bg text-theme-code-text focus:ring-0",
-                    )}
-                    spellCheck={false}
-                  />
-                </div>
+                <textarea
+                  value={input}
+                  onChange={(e) => setInput(e.target.value)}
+                  placeholder="Paste your HTML markup here..."
+                  className={cn(tc.field, "w-full h-[28rem] p-4 font-mono text-sm resize-y")}
+                  spellCheck={false}
+                  aria-label="Input HTML"
+                />
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                <StatCard title="Original Size" value={`${originalBytes.toLocaleString()} bytes`} icon={<IconCode className="w-4 h-4" />} />
-                <StatCard
-                  title={outputMode === "minified" ? "Minified Size" : "De-minified Size"}
-                  value={`${outputBytes.toLocaleString()} bytes`}
-                  icon={outputMode === "minified" ? <IconArrowsMinimize className="w-4 h-4" /> : <IconSparkles className="w-4 h-4" />}
-                />
-                <StatCard title="Saved" value={`${savings}%`} icon={<IconBolt className="w-4 h-4" />} highlight />
-
-                <div className="col-span-3 bg-theme-surface-muted border border-theme-border rounded-lg p-3 flex items-start gap-3">
-                  <IconShieldLock className="w-5 h-5 text-brand-primary shrink-0 mt-0.5" />
-                  <div className="text-sm text-theme-body">
-                    <p className="font-semibold ">100% Private Processing</p>
-                    <p className="mt-1 text-theme-muted">Everything runs locally in your browser. Your HTML never leaves your device.</p>
+              <div className="rounded-xl border border-theme-border bg-theme-surface p-4 sm:p-5 flex flex-col">
+                <div className="flex items-center justify-between gap-2 mb-3 min-h-9">
+                  <h2 className="text-lg font-semibold text-theme-heading flex items-center gap-2">
+                    <IconSparkles className="w-5 h-5 text-brand-primary" />
+                    {outputMode === "minified" ? "Minified Output" : "De-minified Output"}
+                  </h2>
+                  <div className="flex items-center gap-3">
+                    <span className="text-xs text-theme-muted tabular-nums">{outputBytes.toLocaleString()} bytes</span>
+                    <button
+                      type="button"
+                      onClick={handleCopy}
+                      disabled={!output}
+                      className={cn(tc.btn, "px-3 py-1.5 text-sm", copySuccess ? "theme-btn-success" : "theme-btn-secondary")}
+                    >
+                      {copySuccess ? <IconCheck className="w-4 h-4" /> : <IconCopy className="w-4 h-4" />}
+                      {copySuccess ? "Copied" : "Copy"}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleDownload}
+                      disabled={!output}
+                      className={cn(tc.btnSecondary, "px-3 py-1.5 text-sm")}
+                    >
+                      <IconDownload className="w-4 h-4" />
+                      Download
+                    </button>
                   </div>
+                </div>
+                <textarea
+                  value={output}
+                  readOnly
+                  placeholder="Press Minify or De-minify to see the result here..."
+                  className={cn(
+                    tc.field,
+                    "w-full h-[28rem] p-4 font-mono text-sm resize-y bg-theme-code-bg text-theme-code-text focus:ring-0",
+                  )}
+                  spellCheck={false}
+                  aria-label={outputMode === "minified" ? "Minified output" : "De-minified output"}
+                />
+              </div>
+            </section>
+
+            {/* 3. Results */}
+            <section className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <StatCard title="Original Size" value={`${originalBytes.toLocaleString()} bytes`} icon={<IconCode className="w-4 h-4" />} />
+              <StatCard
+                title={outputMode === "minified" ? "Minified Size" : "De-minified Size"}
+                value={`${outputBytes.toLocaleString()} bytes`}
+                icon={outputMode === "minified" ? <IconArrowsMinimize className="w-4 h-4" /> : <IconSparkles className="w-4 h-4" />}
+              />
+              <StatCard title="Saved" value={`${savings}%`} icon={<IconBolt className="w-4 h-4" />} highlight />
+
+              <div className="sm:col-span-3 bg-theme-surface-muted border border-theme-border rounded-lg p-3 flex items-start gap-3">
+                <IconShieldLock className="w-5 h-5 text-brand-primary shrink-0 mt-0.5" />
+                <div className="text-sm text-theme-body">
+                  <p className="font-semibold">100% Private Processing</p>
+                  <p className="mt-1 text-theme-muted">Everything runs locally in your browser. Your HTML never leaves your device.</p>
                 </div>
               </div>
             </section>
@@ -347,8 +403,8 @@ function RouteComponent() {
         />
 
         <ToolInfo
-          title="HTML Minification for Faster Delivery"
-          description="Reduce HTML payload size and clean up markup for production without leaving your browser. Great for landing pages, templates, static sites, and email markup workflows."
+          title="A free HTML minifier in your browser"
+          description="Minify HTML code online without installing html-minifier-terser from npm. Shrink landing pages, templates, static sites, and HTML email, then copy the result or download the file."
           features={[
             {
               title: "Comment Removal",
@@ -361,20 +417,20 @@ function RouteComponent() {
               icon: IconArrowsMinimize,
             },
             {
-              title: "Readable De-minify",
-              description: "Expand compact HTML into a structured, readable format for debugging and reviews.",
+              title: "HTML Un-minifier",
+              description: "De-minify compact HTML into indented, readable code for debugging and reviews.",
               icon: IconSparkles,
             },
             {
-              title: "Private by Default",
-              description: "All minification happens locally with no uploads, logs, or backend processing.",
+              title: "Runs in the Browser",
+              description: "The HTML minifier works locally, with no uploads, logs, or server processing.",
               icon: IconShieldLock,
             },
           ]}
           steps={[
             {
-              title: "Paste HTML",
-              description: "Add your raw HTML code into the input panel.",
+              title: "Paste HTML Code",
+              description: "Paste HTML code, or the contents of an HTML file, into the input panel.",
             },
             {
               title: "Set Options",
@@ -386,7 +442,7 @@ function RouteComponent() {
             },
             {
               title: "Copy or Download",
-              description: "Copy the minified result or download a production-ready .html file.",
+              description: "Copy the minified HTML or download it as an .html file.",
             },
           ]}
           privacyInfo="All HTML processing is fully client-side. Nothing is uploaded or stored."
@@ -396,6 +452,15 @@ function RouteComponent() {
         <RelatedTools currentToolSlug="html-minifier" category="Data" />
       </div>
     </div>
+  );
+}
+
+function OptionToggle({ label, checked, onChange }: { label: string; checked: boolean; onChange: (checked: boolean) => void }) {
+  return (
+    <label className="inline-flex items-center gap-2 text-sm text-theme-body bg-theme-surface-muted border border-theme-border rounded-lg px-3 py-2 cursor-pointer select-none">
+      <input type="checkbox" checked={checked} onChange={(e) => onChange(e.target.checked)} className="accent-brand-primary" />
+      {label}
+    </label>
   );
 }
 
