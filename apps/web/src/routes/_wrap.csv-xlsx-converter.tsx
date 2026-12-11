@@ -1,5 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { IconCircleX, IconDownload, IconFileSpreadsheet, IconLock, IconArrowsExchange, IconFileText } from "@tabler/icons-react";
+import {
+  IconCircleX,
+  IconDownload,
+  IconFileSpreadsheet,
+  IconLock,
+  IconArrowsExchange,
+  IconFileText,
+} from "@tabler/icons-react";
 import { useCallback, useEffect, useState } from "react";
 import * as XLSX from "xlsx";
 import { FileDropzone } from "@/components/FileDropzone";
@@ -59,7 +66,7 @@ const faqs = [
 export const Route = createFileRoute("/_wrap/csv-xlsx-converter")({
   head: () =>
     getSeoMetadata({
-      title: "Convert XLSX to CSV & CSV to XLSX Online Free | SnapBit Tools",
+      title: "CSV to XLSX Converter | Convert CSV to Excel Online Free | SnapBit Tools",
       description:
         "Convert XLSX to CSV or CSV to XLSX in seconds. Free batch Excel XLSX to CSV converter that runs in your browser: no uploads, no sign-up, 100% private.",
       keywords: [
@@ -205,12 +212,18 @@ function RouteComponent() {
     let completed = 0;
     for (const item of itemsToConvert) {
       try {
-        setConversions((prev) => prev.map((conv) => (conv.id === item.id ? { ...conv, status: "converting" } : conv)));
+        setConversions((prev) =>
+          prev.map((conv) => (conv.id === item.id ? { ...conv, status: "converting" } : conv)),
+        );
         await convertFile(item);
         completed += 1;
       } catch (error) {
         setConversions((prev) =>
-          prev.map((conv) => (conv.id === item.id ? { ...conv, status: "error", error: (error as Error).message } : conv)),
+          prev.map((conv) =>
+            conv.id === item.id
+              ? { ...conv, status: "error", error: (error as Error).message }
+              : conv,
+          ),
         );
       }
     }
@@ -219,7 +232,11 @@ function RouteComponent() {
   };
 
   const renameFile = (id: string, baseName: string) => {
-    setConversions((prev) => prev.map((conv) => (conv.id === id ? { ...conv, name: `${baseName}.${conv.targetFormat}` } : conv)));
+    setConversions((prev) =>
+      prev.map((conv) =>
+        conv.id === id ? { ...conv, name: `${baseName}.${conv.targetFormat}` } : conv,
+      ),
+    );
   };
 
   const downloadFile = (item: ConversionItem) => {
@@ -259,7 +276,7 @@ function RouteComponent() {
           <div className="w-full max-w-5xl mt-6 mb-12 text-center mx-auto">
             <div className="text-center">
               <h1 className="text-2xl sm:text-5xl font-bold text-theme-heading mb-2 tracking-tight text-shadow-sm">
-                XLSX to CSV &amp; CSV to XLSX Converter
+                CSV to XLSX Converter – Convert CSV to Excel Online Free
               </h1>
               <p className="text-md text-theme-body">
                 Convert Excel XLSX to CSV or change CSV to XLSX instantly. No uploads, 100% private.
@@ -281,8 +298,13 @@ function RouteComponent() {
               ) : (
                 <>
                   <div className="w-full flex justify-between items-center mb-3">
-                    <h3 className="text-xl font-semibold text-theme-heading mb-4">Files ({conversions.length})</h3>
-                    <button onClick={clearAll} className={cn(tc.btnDanger, "px-4 py-2")}>
+                    <h3 className="text-xl font-semibold text-theme-heading mb-4">
+                      Files ({conversions.length})
+                    </h3>
+                    <button
+                      onClick={clearAll}
+                      className={cn(tc.btnDanger, "px-4 py-2")}
+                    >
                       Clear All
                     </button>
                   </div>
@@ -316,7 +338,9 @@ function RouteComponent() {
                                     "min-w-0 flex-1 max-w-sm font-medium border rounded-md px-2 py-1 text-sm focus:outline-none focus:ring-2 focus:ring-brand-primary",
                                   )}
                                 />
-                                <span className="ml-1 text-sm text-theme-muted shrink-0">.{item.targetFormat}</span>
+                                <span className="ml-1 text-sm text-theme-muted shrink-0">
+                                  .{item.targetFormat}
+                                </span>
                               </div>
                             ) : (
                               <p className="font-medium text-theme-heading truncate">{item.name}</p>
@@ -325,11 +349,17 @@ function RouteComponent() {
                               {item.originalFormat} → {item.targetFormat.toUpperCase()}
                             </span>
                           </div>
-                          {item.error && <p className="text-xs text-[var(--theme-alert-error-text)] mt-1">{item.error}</p>}
+                          {item.error && (
+                            <p className="text-xs text-[var(--theme-alert-error-text)] mt-1">
+                              {item.error}
+                            </p>
+                          )}
                         </div>
 
                         <div className="flex items-center space-x-3 ml-4">
-                          {item.status === "pending" && <span className="text-theme-muted text-sm">Pending</span>}
+                          {item.status === "pending" && (
+                            <span className="text-theme-muted text-sm">Pending</span>
+                          )}
                           {item.status === "converting" && (
                             <div className="flex items-center space-x-2">
                               <div className="w-4 h-4 border-2 border-brand-primary border-t-transparent rounded-full animate-spin"></div>
@@ -345,7 +375,9 @@ function RouteComponent() {
                               <IconDownload className="w-4 h-4" />
                             </button>
                           )}
-                          {item.status === "error" && <IconCircleX className="w-4 h-4 text-[var(--theme-alert-error-icon)]" />}
+                          {item.status === "error" && (
+                            <IconCircleX className="w-4 h-4 text-[var(--theme-alert-error-icon)]" />
+                          )}
                         </div>
                       </div>
                     ))}
@@ -374,37 +406,46 @@ function RouteComponent() {
             },
             {
               title: "Client-Side Only",
-              description: "Every CSV to XLSX conversion happens in your browser. Your spreadsheet data never touches a server.",
+              description:
+                "Every CSV to XLSX conversion happens in your browser. Your spreadsheet data never touches a server.",
               icon: IconLock,
             },
             {
               title: "Batch Processing",
-              description: "Convert multiple .xlsx files to CSV, or change many CSV files to XLSX, in a single batch.",
+              description:
+                "Convert multiple .xlsx files to CSV, or change many CSV files to XLSX, in a single batch.",
               icon: IconFileSpreadsheet,
             },
           ]}
           steps={[
             {
               title: "Add Your Files",
-              description: "Drag and drop .xlsx files to convert to CSV, or .csv files to convert to XLSX.",
+              description:
+                "Drag and drop .xlsx files to convert to CSV, or .csv files to convert to XLSX.",
             },
             {
               title: "Automatic Detection",
-              description: "The tool reads each file's extension and picks the right conversion: XLSX to CSV or CSV to XLSX.",
+              description:
+                "The tool reads each file's extension and picks the right conversion: XLSX to CSV or CSV to XLSX.",
             },
             {
               title: "Instant Conversion",
-              description: "Conversion starts immediately in your browser. No uploads and no waiting on a server.",
+              description:
+                "Conversion starts immediately in your browser. No uploads and no waiting on a server.",
             },
             {
               title: "Download",
-              description: "Click the download button next to each file to save your converted CSV or XLSX.",
+              description:
+                "Click the download button next to each file to save your converted CSV or XLSX.",
             },
           ]}
           faqs={faqs}
         />
 
-        <RelatedTools currentToolSlug="csv-xlsx-converter" category="Data" />
+        <RelatedTools
+          currentToolSlug="csv-xlsx-converter"
+          category="Data"
+        />
       </div>
     </div>
   );
