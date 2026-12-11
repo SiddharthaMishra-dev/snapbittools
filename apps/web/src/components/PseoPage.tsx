@@ -37,7 +37,7 @@ export default function PseoPage({ variant, toolComponent: ToolComponent }: Pseo
         </section>
 
         <section className="mb-16 w-full">
-          <div className="max-w-7xl mx-auto px-8 py-10 theme-pseo-panel rounded-xl backdrop-blur-sm hover:border-brand-primary/20 transition-all duration-300">
+          <div className="max-w-7xl mx-auto px-8 py-10 theme-pseo-panel rounded-xl backdrop-blur-sm transition-all duration-300">
             <div
               className="prose prose-lg max-w-none text-theme-body [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:text-theme-heading [&_h2]:mb-4 [&_ul]:space-y-3 [&_li]:text-theme-body"
               dangerouslySetInnerHTML={{ __html: sections[1].content }}
@@ -46,7 +46,7 @@ export default function PseoPage({ variant, toolComponent: ToolComponent }: Pseo
         </section>
 
         <section className="mb-16 w-full">
-          <div className="max-w-7xl mx-auto px-8 py-10 theme-pseo-accent-panel rounded-xl backdrop-blur-sm hover:border-brand-primary/30 transition-all duration-300">
+          <div className="max-w-7xl mx-auto px-8 py-10 theme-pseo-accent-panel rounded-xl backdrop-blur-sm transition-all duration-300">
             <div
               className="prose prose-lg max-w-none text-theme-body [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:text-[var(--theme-pseo-accent-heading)] [&_h2]:mb-4 [&_ol]:space-y-3 [&_li]:text-theme-body"
               dangerouslySetInnerHTML={{ __html: sections[2].content }}
@@ -55,7 +55,7 @@ export default function PseoPage({ variant, toolComponent: ToolComponent }: Pseo
         </section>
 
         <section className="mb-16 w-full">
-          <div className="max-w-7xl mx-auto px-8 py-10 theme-pseo-panel rounded-xl backdrop-blur-sm hover:border-brand-primary/20 transition-all duration-300">
+          <div className="max-w-7xl mx-auto px-8 py-10 theme-pseo-panel rounded-xl backdrop-blur-sm transition-all duration-300">
             <div
               className="prose prose-lg max-w-none text-theme-body [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:text-theme-heading [&_h2]:mb-4 [&_ul]:space-y-3 [&_li]:text-theme-body"
               dangerouslySetInnerHTML={{ __html: sections[3].content }}
@@ -75,10 +75,7 @@ export default function PseoPage({ variant, toolComponent: ToolComponent }: Pseo
             <h2 className="text-3xl font-bold mb-8 text-center text-theme-heading">Frequently Asked Questions</h2>
             <div className="space-y-4">
               {faqs.map((faq, index) => (
-                <details
-                  key={index}
-                  className="group theme-panel rounded-lg p-6 cursor-pointer hover:border-brand-primary/30 transition-all duration-200"
-                >
+                <details key={index} className="group bg-[var(--theme-panel-bg)] rounded-lg p-6 cursor-pointer transition-all duration-200">
                   <summary className="font-semibold text-lg flex items-center justify-between text-theme-heading cursor-pointer">
                     {faq.question}
                     <IconChevronDown className="w-5 h-5 text-theme-muted group-hover:text-brand-primary transition-transform duration-300" />

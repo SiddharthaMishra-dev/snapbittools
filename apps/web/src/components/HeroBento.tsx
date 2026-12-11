@@ -347,10 +347,7 @@ export function HeroBento() {
             viewport={{ once: true, amount: 0.3 }}
             transition={{ duration: 0.5, delay: (index % 3) * 0.1, ease }}
           >
-            <Link
-              to={tile.to}
-              className="group flex h-full flex-col rounded-2xl bg-theme-surface-muted/70 p-5 no-underline ring-1 ring-transparent transition hover:ring-brand-primary/30"
-            >
+            <Link to={tile.to} className="group flex h-full flex-col rounded-2xl bg-theme-surface-muted/70 p-5 no-underline transition">
               <div aria-hidden="true" className="pointer-events-none flex h-44 md:h-52 select-none items-center justify-center">
                 {tile.art}
               </div>

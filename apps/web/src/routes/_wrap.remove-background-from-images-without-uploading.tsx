@@ -102,7 +102,8 @@ const steps = [
 const useCases = [
   {
     title: "Store catalog photos",
-    detail: "Cut the product out, then drop it on a clean white or brand color for marketplace listings.",
+    detail:
+      "Cut the product out, then drop it on a clean white or brand color for marketplace listings.",
   },
   {
     title: "Profile photos and avatars",
@@ -110,7 +111,8 @@ const useCases = [
   },
   {
     title: "Stickers and thumbnails",
-    detail: "A transparent PNG is the starting file for stickers, YouTube end cards, and collage layouts.",
+    detail:
+      "A transparent PNG is the starting file for stickers, YouTube end cards, and collage layouts.",
   },
   {
     title: "Pitch decks and ads",
@@ -121,7 +123,8 @@ const useCases = [
 const photoTips = [
   {
     title: "One clear subject",
-    detail: "A single person, product, or pet against a simple backdrop gives the model a clean edge to follow.",
+    detail:
+      "A single person, product, or pet against a simple backdrop gives the model a clean edge to follow.",
   },
   {
     title: "Contrast between subject and background",
@@ -232,14 +235,16 @@ export const Route = createFileRoute("/_wrap/remove-background-from-images-witho
           "@type": "WebPage",
           "@id": `${SITE}${PATH}`,
         },
-        keywords: "remove background no upload, private background remover, free ai background remover browser, transparent PNG",
+        keywords:
+          "remove background no upload, private background remover, free ai background remover browser, transparent PNG",
         articleSection: "Image Editing",
         inLanguage: "en-US",
         wordCount: 1300,
         about: {
           "@type": "Thing",
           name: "Private background removal",
-          description: "Removing an image background with on-device AI so the photo never leaves the browser",
+          description:
+            "Removing an image background with on-device AI so the photo never leaves the browser",
         },
       },
     }),
@@ -256,7 +261,10 @@ function BlogPage() {
               Image Editing
             </span>
             <span className="text-theme-body">·</span>
-            <time dateTime={PUBLISHED_DATE} className="text-theme-muted text-xs">
+            <time
+              dateTime={PUBLISHED_DATE}
+              className="text-theme-muted text-xs"
+            >
               October 30, 2026
             </time>
             <span className="text-theme-body">·</span>
@@ -268,11 +276,21 @@ function BlogPage() {
           </h1>
 
           <p className="text-lg text-theme-muted leading-relaxed">
-            Need to <strong className="text-theme-heading font-medium">remove background from images without uploading</strong> them? This
-            guide walks through a <strong className="text-theme-heading font-medium">private background remover</strong> that runs as a{" "}
-            <strong className="text-theme-heading font-medium">free AI background remover in your browser</strong>. You get a transparent
-            PNG from the{" "}
-            <Link to="/image-background-remover" className="text-brand-primary hover:text-brand-hover hover:underline">
+            Need to{" "}
+            <strong className="text-theme-heading font-medium">
+              remove background from images without uploading
+            </strong>{" "}
+            them? This guide walks through a{" "}
+            <strong className="text-theme-heading font-medium">private background remover</strong>{" "}
+            that runs as a{" "}
+            <strong className="text-theme-heading font-medium">
+              free AI background remover in your browser
+            </strong>
+            . You get a transparent PNG from the{" "}
+            <Link
+              to="/image-background-remover"
+              className="text-brand-primary hover:text-brand-hover hover:underline"
+            >
               Background Remover
             </Link>
             , then tighten the file and the colors around it with the rest of SnapBit Tools.
@@ -285,12 +303,22 @@ function BlogPage() {
             <div>
               <p className="text-sm font-medium text-theme-heading">Siddhartha Mishra</p>
               <p className="text-xs text-theme-muted">
-                <a href={SITE} className="hover:text-brand-primary transition-colors">
+                <a
+                  href={SITE}
+                  className="hover:text-brand-primary transition-colors"
+                >
                   SnapBit Tools
                 </a>
               </p>
             </div>
-            <ShareArticle title={"How to Remove Background from Images Without Uploading (Private Method)"} description={"Remove background from images without uploading. A private background remover and free AI background remover in the browser, with a transparent PNG download."} path={PATH} className="ml-auto" />
+            <ShareArticle
+              title={"How to Remove Background from Images Without Uploading (Private Method)"}
+              description={
+                "Remove background from images without uploading. A private background remover and free AI background remover in the browser, with a transparent PNG download."
+              }
+              path={PATH}
+              className="ml-auto"
+            />
           </div>
         </header>
 
@@ -300,20 +328,34 @@ function BlogPage() {
           </p>
           <Link
             to="/image-background-remover"
-            className={cn(tc.btnPrimary, "inline-flex items-center gap-2 font-semibold px-5 py-2.5 shrink-0 group")}
+            className={cn(
+              tc.btnPrimary,
+              "inline-flex items-center gap-2 font-semibold px-5 py-2.5 shrink-0 group",
+            )}
           >
             Open Background Remover
             <IconChevronRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
           </Link>
         </div>
 
-        <nav className="mb-14 p-6 bg-theme-surface/50 border border-theme-border rounded-lg" aria-label="Article contents">
-          <h2 className="text-xs font-semibold text-theme-muted uppercase tracking-wider mb-4">Table of Contents</h2>
+        <nav
+          className="mb-14 p-6 bg-theme-surface/50 border border-theme-border rounded-lg"
+          aria-label="Article contents"
+        >
+          <h2 className="text-xs font-semibold text-theme-muted uppercase tracking-wider mb-4">
+            Table of Contents
+          </h2>
           <ol className="space-y-2.5 text-sm">
             {tocItems.map(([href, text]) => (
-              <li key={href} className="flex items-center gap-1.5">
+              <li
+                key={href}
+                className="flex items-center gap-1.5"
+              >
                 <IconChevronRight className="w-3.5 h-3.5 text-theme-body shrink-0" />
-                <a href={href} className="text-brand-primary hover:text-brand-hover hover:underline transition-colors">
+                <a
+                  href={href}
+                  className="text-brand-primary hover:text-brand-hover hover:underline transition-colors"
+                >
                   {text}
                 </a>
               </li>
@@ -322,38 +364,58 @@ function BlogPage() {
         </nav>
 
         <article className="space-y-20">
-          <section id="why-no-upload" className="scroll-mt-24">
-            <h2 className="text-2xl sm:text-3xl font-bold text-theme-heading mb-5">Why Remove a Background Without Uploading</h2>
+          <section
+            id="why-no-upload"
+            className="scroll-mt-24"
+          >
+            <h2 className="text-2xl sm:text-3xl font-bold text-theme-heading mb-5">
+              Why Remove a Background Without Uploading
+            </h2>
             <p className="text-theme-body leading-relaxed mb-4">
-              Background removal is one of the most common image jobs on the web: marketplace photos, profile pictures, pitch-deck
-              portraits, stickers, and ad creatives all need the subject alone. Most online removers ask you to upload the file to their API
-              before you see a cutout. That is a poor fit for client work, ID-style photos, unreleased products, and anything you would
-              rather keep on your own machine.
+              Background removal is one of the most common image jobs on the web: marketplace
+              photos, profile pictures, pitch-deck portraits, stickers, and ad creatives all need
+              the subject alone. Most online removers ask you to upload the file to their API before
+              you see a cutout. That is a poor fit for client work, ID-style photos, unreleased
+              products, and anything you would rather keep on your own machine.
             </p>
             <p className="text-theme-body leading-relaxed mb-4">
-              That is the <strong className="text-theme-heading">remove background no upload</strong> method. The photo is read in the
-              browser, the subject is separated on the device, and you download the result locally. You still get an AI cutout, with no
-              account, no per-image credit, and no copy of the file on someone else’s server.
+              That is the{" "}
+              <strong className="text-theme-heading">remove background no upload</strong> method.
+              The photo is read in the browser, the subject is separated on the device, and you
+              download the result locally. You still get an AI cutout, with no account, no per-image
+              credit, and no copy of the file on someone else’s server.
             </p>
             <p className="text-theme-body leading-relaxed">
-              That privacy difference is the reason to prefer a browser tool when the image is sensitive or simply yours. SnapBit’s{" "}
-              <Link to="/image-background-remover" className="text-brand-primary hover:text-brand-hover hover:underline">
+              That privacy difference is the reason to prefer a browser tool when the image is
+              sensitive or simply yours. SnapBit’s{" "}
+              <Link
+                to="/image-background-remover"
+                className="text-brand-primary hover:text-brand-hover hover:underline"
+              >
                 Background Remover
               </Link>{" "}
-              is built for that job: free, on-device, and aimed at a transparent PNG you can use immediately.
+              is built for that job: free, on-device, and aimed at a transparent PNG you can use
+              immediately.
             </p>
           </section>
 
-          <section id="how-it-works" className="scroll-mt-24">
-            <h2 className="text-2xl sm:text-3xl font-bold text-theme-heading mb-5">How a Private Background Remover Works</h2>
+          <section
+            id="how-it-works"
+            className="scroll-mt-24"
+          >
+            <h2 className="text-2xl sm:text-3xl font-bold text-theme-heading mb-5">
+              How a Private Background Remover Works
+            </h2>
             <p className="text-theme-body leading-relaxed mb-4">
               SnapBit’s remover runs on-device segmentation powered by the open-source{" "}
-              <strong className="text-theme-heading">@imgly/background-removal</strong> library. The neural network executes in a Web Worker
-              through ONNX Runtime, so the page stays responsive while the model traces the subject. Your image pixels stay on the device.
+              <strong className="text-theme-heading">@imgly/background-removal</strong> library. The
+              neural network executes in a Web Worker through ONNX Runtime, so the page stays
+              responsive while the model traces the subject. Your image pixels stay on the device.
             </p>
             <p className="text-theme-body leading-relaxed mb-4">
-              The first run downloads the model files and stores them in the browser’s IndexedDB cache. That is the only network step, and
-              it is about the model — the photo is still local. Later removals reuse the cache and finish much faster. After the model is
+              The first run downloads the model files and stores them in the browser’s IndexedDB
+              cache. That is the only network step, and it is about the model — the photo is still
+              local. Later removals reuse the cache and finish much faster. After the model is
               cached, the tool is offline-friendly for the next photos in the same browser.
             </p>
             <div className="grid sm:grid-cols-3 gap-4">
@@ -371,7 +433,10 @@ function BlogPage() {
                   body: "Segmentation runs in a Web Worker, with progress while the cutout is built.",
                 },
               ].map((item) => (
-                <div key={item.title} className="p-5 bg-theme-surface border border-theme-border rounded-lg">
+                <div
+                  key={item.title}
+                  className="p-5 bg-theme-surface border border-theme-border rounded-lg"
+                >
                   <h3 className="font-semibold text-theme-heading mb-2">{item.title}</h3>
                   <p className="text-sm text-theme-muted leading-relaxed">{item.body}</p>
                 </div>
@@ -379,21 +444,31 @@ function BlogPage() {
             </div>
           </section>
 
-          <section id="what-you-get" className="scroll-mt-24">
-            <h2 className="text-2xl sm:text-3xl font-bold text-theme-heading mb-5">What the Free AI Background Remover Returns</h2>
+          <section
+            id="what-you-get"
+            className="scroll-mt-24"
+          >
+            <h2 className="text-2xl sm:text-3xl font-bold text-theme-heading mb-5">
+              What the Free AI Background Remover Returns
+            </h2>
             <p className="text-theme-body leading-relaxed mb-4">
-              The output is a PNG with an alpha channel: the subject in the foreground, the background removed. That file is ready for
-              e-commerce listings, presentations, social graphics, and design tools. Because the background is transparent, you can place
-              the same cutout on white, on a brand color, or on a layout you design later.
+              The output is a PNG with an alpha channel: the subject in the foreground, the
+              background removed. That file is ready for e-commerce listings, presentations, social
+              graphics, and design tools. Because the background is transparent, you can place the
+              same cutout on white, on a brand color, or on a layout you design later.
             </p>
             <p className="text-theme-body leading-relaxed mb-6">
-              It accepts common photo formats, including JPG, PNG, and WebP. There is no account and no per-image fee. Sellers preparing
-              catalog images, creators making stickers and thumbnails, and anyone who wants a private alternative to a cloud remover can run
-              the job in the browser and keep the original untouched on disk.
+              It accepts common photo formats, including JPG, PNG, and WebP. There is no account and
+              no per-image fee. Sellers preparing catalog images, creators making stickers and
+              thumbnails, and anyone who wants a private alternative to a cloud remover can run the
+              job in the browser and keep the original untouched on disk.
             </p>
             <div className="grid sm:grid-cols-2 gap-4">
               {useCases.map((item) => (
-                <div key={item.title} className="p-5 bg-theme-surface-muted border border-theme-border/40 rounded-lg">
+                <div
+                  key={item.title}
+                  className="p-5 bg-theme-surface-muted border border-theme-border/40 rounded-lg"
+                >
                   <h3 className="font-semibold text-theme-heading text-sm mb-2">{item.title}</h3>
                   <p className="text-sm text-theme-muted leading-relaxed">{item.detail}</p>
                 </div>
@@ -401,11 +476,20 @@ function BlogPage() {
             </div>
           </section>
 
-          <section id="step-by-step" className="scroll-mt-24">
-            <h2 className="text-2xl sm:text-3xl font-bold text-theme-heading mb-5">Step-by-Step: Remove Background With No Upload</h2>
+          <section
+            id="step-by-step"
+            className="scroll-mt-24"
+          >
+            <h2 className="text-2xl sm:text-3xl font-bold text-theme-heading mb-5">
+              Step-by-Step: Remove Background With No Upload
+            </h2>
             <p className="text-theme-body leading-relaxed mb-8">
-              Use this sequence whenever you need a cutout and the file should stay on your computer. The whole path lives in the{" "}
-              <Link to="/image-background-remover" className="text-brand-primary hover:text-brand-hover hover:underline">
+              Use this sequence whenever you need a cutout and the file should stay on your
+              computer. The whole path lives in the{" "}
+              <Link
+                to="/image-background-remover"
+                className="text-brand-primary hover:text-brand-hover hover:underline"
+              >
                 Background Remover
               </Link>
               .
@@ -415,7 +499,7 @@ function BlogPage() {
               {steps.map(({ step, title, desc }) => (
                 <div
                   key={step}
-                  className="flex gap-4 p-5 bg-theme-surface-muted border border-theme-border/40 rounded-lg hover:border-brand-primary/30 transition-all"
+                  className="flex gap-4 p-5 bg-theme-surface-muted border border-theme-border/40 rounded-lg transition-all"
                 >
                   <div className="w-8 h-8 rounded-full bg-brand-primary/20 border border-brand-primary/30 flex items-center justify-center text-brand-primary font-bold text-sm shrink-0">
                     {step}
@@ -431,26 +515,43 @@ function BlogPage() {
             <div className="flex flex-wrap gap-3">
               <Link
                 to="/image-background-remover"
-                className={cn(tc.btnPrimary, "inline-flex items-center gap-2 font-semibold px-6 py-3 group")}
+                className={cn(
+                  tc.btnPrimary,
+                  "inline-flex items-center gap-2 font-semibold px-6 py-3 group",
+                )}
               >
                 Remove a Background Free
                 <IconChevronRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
               </Link>
-              <Link to="/image-compressor" className={cn(tc.btnSecondary, "inline-flex items-center gap-2 font-semibold px-6 py-3")}>
+              <Link
+                to="/image-compressor"
+                className={cn(
+                  tc.btnSecondary,
+                  "inline-flex items-center gap-2 font-semibold px-6 py-3",
+                )}
+              >
                 Open Image Compressor
               </Link>
             </div>
           </section>
 
-          <section id="best-photos" className="scroll-mt-24">
-            <h2 className="text-2xl sm:text-3xl font-bold text-theme-heading mb-5">Photos That Cut Out Cleanly</h2>
+          <section
+            id="best-photos"
+            className="scroll-mt-24"
+          >
+            <h2 className="text-2xl sm:text-3xl font-bold text-theme-heading mb-5">
+              Photos That Cut Out Cleanly
+            </h2>
             <p className="text-theme-body leading-relaxed mb-6">
-              The model is strong on a distinct subject and weaker where the edge is ambiguous. A minute of photo choice saves a round of
-              manual cleanup.
+              The model is strong on a distinct subject and weaker where the edge is ambiguous. A
+              minute of photo choice saves a round of manual cleanup.
             </p>
             <div className="space-y-3">
               {photoTips.map((tip) => (
-                <div key={tip.title} className="p-5 border border-theme-border rounded-lg bg-theme-surface">
+                <div
+                  key={tip.title}
+                  className="p-5 border border-theme-border rounded-lg bg-theme-surface"
+                >
                   <h3 className="font-semibold text-theme-heading text-sm mb-1.5">{tip.title}</h3>
                   <p className="text-sm text-theme-muted leading-relaxed">{tip.detail}</p>
                 </div>
@@ -458,39 +559,56 @@ function BlogPage() {
             </div>
           </section>
 
-          <section id="after-the-cutout" className="scroll-mt-24">
-            <h2 className="text-2xl sm:text-3xl font-bold text-theme-heading mb-5">Finish the Asset: Compress It and Pick Colors</h2>
+          <section
+            id="after-the-cutout"
+            className="scroll-mt-24"
+          >
+            <h2 className="text-2xl sm:text-3xl font-bold text-theme-heading mb-5">
+              Finish the Asset: Compress It and Pick Colors
+            </h2>
             <p className="text-theme-body leading-relaxed mb-4">
-              A transparent PNG is the right master file. It is often the wrong delivery file. Camera-sized cutouts stay heavy, and a naked
-              subject still needs a background color that fits the page, the ad, or the brand.
+              A transparent PNG is the right master file. It is often the wrong delivery file.
+              Camera-sized cutouts stay heavy, and a naked subject still needs a background color
+              that fits the page, the ad, or the brand.
             </p>
             <ol className="space-y-4 text-theme-body list-decimal list-inside mb-8">
               <li>
                 Cut the subject out with the{" "}
-                <Link to="/image-background-remover" className="text-brand-primary hover:text-brand-hover hover:underline font-medium">
+                <Link
+                  to="/image-background-remover"
+                  className="text-brand-primary hover:text-brand-hover hover:underline font-medium"
+                >
                   Background Remover
                 </Link>{" "}
                 and download the PNG.
               </li>
               <li>
                 Shrink that PNG with the{" "}
-                <Link to="/image-compressor" className="text-brand-primary hover:text-brand-hover hover:underline font-medium">
+                <Link
+                  to="/image-compressor"
+                  className="text-brand-primary hover:text-brand-hover hover:underline font-medium"
+                >
                   Image Compressor
                 </Link>{" "}
-                before it goes on a product page, email, or landing page. Compression also runs in the browser, so the cutout stays private
-                while the file gets smaller.
+                before it goes on a product page, email, or landing page. Compression also runs in
+                the browser, so the cutout stays private while the file gets smaller.
               </li>
               <li>
                 Choose the colors behind the subject with the{" "}
-                <Link to="/color-palette-generator" className="text-brand-primary hover:text-brand-hover hover:underline font-medium">
+                <Link
+                  to="/color-palette-generator"
+                  className="text-brand-primary hover:text-brand-hover hover:underline font-medium"
+                >
                   Color Palette Generator
                 </Link>
-                . Complementary, analogous, and brand modes give you a set you can export as CSS, JSON, or a Tailwind snippet, with WCAG
-                contrast shown for each swatch.
+                . Complementary, analogous, and brand modes give you a set you can export as CSS,
+                JSON, or a Tailwind snippet, with WCAG contrast shown for each swatch.
               </li>
             </ol>
             <div className={cn(tc.diffAdded, "p-6 border border-theme-border rounded-lg")}>
-              <h3 className="font-semibold text-[var(--theme-diff-added-text)] mb-3">Why this stays a private workflow</h3>
+              <h3 className="font-semibold text-[var(--theme-diff-added-text)] mb-3">
+                Why this stays a private workflow
+              </h3>
               <ul className="space-y-2 text-sm text-theme-body">
                 {[
                   "Background removal runs in the browser — the photo is not uploaded to SnapBit",
@@ -498,7 +616,10 @@ function BlogPage() {
                   "The Image Compressor and Color Palette Generator are client-side as well",
                   "No account, and no per-image fee, for the cutout",
                 ].map((item) => (
-                  <li key={item} className="flex items-start gap-2">
+                  <li
+                    key={item}
+                    className="flex items-start gap-2"
+                  >
                     <span className="text-[var(--theme-diff-added-text)] shrink-0">✓</span>
                     <span>{item}</span>
                   </li>
@@ -507,11 +628,19 @@ function BlogPage() {
             </div>
           </section>
 
-          <section id="common-mistakes" className="scroll-mt-24">
-            <h2 className="text-2xl sm:text-3xl font-bold text-theme-heading mb-5">Mistakes That Weaken a Cutout</h2>
+          <section
+            id="common-mistakes"
+            className="scroll-mt-24"
+          >
+            <h2 className="text-2xl sm:text-3xl font-bold text-theme-heading mb-5">
+              Mistakes That Weaken a Cutout
+            </h2>
             <div className="space-y-3">
               {mistakes.map(({ title, fix }) => (
-                <div key={title} className="p-5 border border-theme-border rounded-lg bg-theme-surface">
+                <div
+                  key={title}
+                  className="p-5 border border-theme-border rounded-lg bg-theme-surface"
+                >
                   <h3 className="font-semibold text-theme-heading text-sm mb-1.5">{title}</h3>
                   <p className="text-sm text-theme-muted leading-relaxed">{fix}</p>
                 </div>
@@ -519,13 +648,18 @@ function BlogPage() {
             </div>
           </section>
 
-          <section id="faqs" className="scroll-mt-24">
-            <h2 className="text-2xl sm:text-3xl font-bold text-theme-heading mb-8">Frequently Asked Questions</h2>
+          <section
+            id="faqs"
+            className="scroll-mt-24"
+          >
+            <h2 className="text-2xl sm:text-3xl font-bold text-theme-heading mb-8">
+              Frequently Asked Questions
+            </h2>
             <div className="space-y-4">
               {faqs.map((faq) => (
                 <details
                   key={faq.question}
-                  className="group bg-theme-surface-muted border border-theme-border rounded-lg p-6 cursor-pointer hover:border-brand-primary/50 transition-all"
+                  className="group bg-theme-surface-muted  rounded-lg p-6 cursor-pointer transition-all"
                 >
                   <summary className="font-semibold text-base flex items-center justify-between text-theme-heading cursor-pointer list-none">
                     {faq.question}
@@ -539,25 +673,39 @@ function BlogPage() {
 
           <section>
             <div className="p-6 bg-brand-primary/10 border border-brand-primary/30 rounded-lg text-center">
-              <h2 className="text-lg sm:text-xl font-bold text-theme-heading mb-3">Remove a Background — Private, Free, In the Browser</h2>
+              <h2 className="text-lg sm:text-xl font-bold text-theme-heading mb-3">
+                Remove a Background — Private, Free, In the Browser
+              </h2>
               <p className="text-theme-muted mb-5 text-sm max-w-lg mx-auto leading-relaxed">
                 Use the{" "}
-                <Link to="/image-background-remover" className="text-brand-primary hover:underline">
+                <Link
+                  to="/image-background-remover"
+                  className="text-brand-primary hover:underline"
+                >
                   Background Remover
                 </Link>{" "}
                 for the cutout, the{" "}
-                <Link to="/image-compressor" className="text-brand-primary hover:underline">
+                <Link
+                  to="/image-compressor"
+                  className="text-brand-primary hover:underline"
+                >
                   Image Compressor
                 </Link>{" "}
                 to slim the PNG, and the{" "}
-                <Link to="/color-palette-generator" className="text-brand-primary hover:underline">
+                <Link
+                  to="/color-palette-generator"
+                  className="text-brand-primary hover:underline"
+                >
                   Color Palette Generator
                 </Link>{" "}
                 for the colors behind it.
               </p>
               <Link
                 to="/image-background-remover"
-                className={cn(tc.btnPrimary, "inline-flex items-center gap-2 font-semibold px-8 py-3 group")}
+                className={cn(
+                  tc.btnPrimary,
+                  "inline-flex items-center gap-2 font-semibold px-8 py-3 group",
+                )}
               >
                 Try the Background Remover
                 <IconChevronRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
@@ -568,14 +716,28 @@ function BlogPage() {
           <aside className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 p-6 bg-theme-surface border border-theme-border rounded-lg">
             <div>
               <p className="font-semibold text-theme-heading mb-1">Found this guide useful?</p>
-              <p className="text-sm text-theme-muted">Share it with someone who could use it, or copy the link for later.</p>
+              <p className="text-sm text-theme-muted">
+                Share it with someone who could use it, or copy the link for later.
+              </p>
             </div>
-            <ShareArticle title={"How to Remove Background from Images Without Uploading (Private Method)"} description={"Remove background from images without uploading. A private background remover and free AI background remover in the browser, with a transparent PNG download."} path={PATH} label="Share article" className="shrink-0 self-start sm:self-auto" />
+            <ShareArticle
+              title={"How to Remove Background from Images Without Uploading (Private Method)"}
+              description={
+                "Remove background from images without uploading. A private background remover and free AI background remover in the browser, with a transparent PNG download."
+              }
+              path={PATH}
+              label="Share article"
+              className="shrink-0 self-start sm:self-auto"
+            />
           </aside>
         </article>
 
         <div className="mt-20">
-          <RelatedTools currentToolSlug="image-background-remover" category="Images" maxTools={4} />
+          <RelatedTools
+            currentToolSlug="image-background-remover"
+            category="Images"
+            maxTools={4}
+          />
         </div>
       </div>
     </div>

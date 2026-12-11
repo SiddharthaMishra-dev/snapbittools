@@ -63,15 +63,15 @@ function RelatedToolCard({ tool }: { tool: ToolDefinition }) {
   return (
     <Link
       to={tool.href}
-      className="group flex items-center gap-3 p-4 rounded-lg border border-[var(--theme-related-card-border)] bg-[var(--theme-related-card-bg)] hover:bg-[var(--theme-related-card-hover-bg)] hover:border-brand-primary/50 transition-all duration-200"
+      className="group flex items-center gap-3 p-4 rounded-lg border border-[var(--theme-related-card-border)] bg-[var(--theme-related-card-bg)] hover:bg-[var(--theme-related-card-hover-bg)] transition-all duration-200"
     >
-      <div className="shrink-0 w-11 h-11 bg-linear-to-b from-red-500 to-red-600 ring-2 ring-red-500/80 shadow-lg rounded-lg flex items-center justify-center group-hover:bg-brand-primary transition-colors">
+      <div className="shrink-0 w-11 h-11 bg-linear-to-b from-red-500 to-red-600 ring-2 ring-red-500/80 shadow-lg rounded-lg flex items-center justify-center">
         <Icon className="w-6 h-6 text-white" />
       </div>
       <div className="flex-1 min-w-0">
-        <h3 className="text-base font-semibold text-theme-heading group-hover:text-brand-primary transition-colors">{tool.name}</h3>
+        <h3 className="text-base font-semibold text-theme-heading">{tool.name}</h3>
       </div>
-      <IconChevronRight className="w-5 h-5 text-theme-muted group-hover:text-brand-primary group-hover:translate-x-1 transition-all shrink-0 mt-1" />
+      <IconChevronRight className="w-5 h-5 text-theme-muted group-hover:text-theme-heading group-hover:translate-x-1 transition-all shrink-0 mt-1" />
     </Link>
   );
 }

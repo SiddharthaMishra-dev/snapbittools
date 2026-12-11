@@ -494,7 +494,7 @@ function BlogPage() {
               {steps.map(({ step, title, desc }) => (
                 <div
                   key={step}
-                  className="flex gap-4 p-5 bg-theme-surface-muted border border-theme-border/40 rounded-lg hover:border-brand-primary/30 transition-all"
+                  className="flex gap-4 p-5 bg-theme-surface-muted border border-theme-border/40 rounded-lg transition-all"
                 >
                   <div className="w-8 h-8 rounded-full bg-brand-primary/20 border border-brand-primary/30 flex items-center justify-center text-brand-primary font-bold text-sm shrink-0">
                     {step}
@@ -626,7 +626,7 @@ function BlogPage() {
               {faqs.map((faq, index) => (
                 <details
                   key={index}
-                  className="group bg-theme-surface-muted border border-theme-border rounded-lg p-6 cursor-pointer hover:border-brand-primary/50 transition-all"
+                  className="group bg-theme-surface-muted rounded-lg p-6 cursor-pointer transition-all"
                 >
                   <summary className="font-semibold text-base flex items-center justify-between text-theme-heading cursor-pointer list-none">
                     {faq.question}

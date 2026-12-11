@@ -210,7 +210,7 @@ function App() {
                 <Link
                   key={tool.slug}
                   to={tool.href}
-                  className="group relative flex items-start gap-4 p-5 rounded-xl border border-theme-border bg-theme-card hover:border-brand-primary/40 hover:shadow-md hover:shadow-blue-50 transition-all duration-200 no-underline"
+                  className="group relative flex items-start gap-4 p-5 rounded-xl border border-theme-border bg-theme-card hover:shadow-md hover:shadow-blue-50 transition-all duration-200 no-underline"
                 >
                   <div className="w-11 h-11 rounded-lg bg-linear-to-b from-brand-primary to-brand-hover  ring-2 ring-brand-primary/80 shadow-lg flex items-center justify-center shrink-0 group-hover:bg-brand-hover transition-colors">
                     <Icon className="text-white" size={24} />
@@ -286,10 +286,7 @@ function App() {
                   "Convert CSV to JSON and vice versa, format and validate JSON data, work with spreadsheets offline, all securely in your browser.",
               },
             ].map(({ title, description }) => (
-              <div
-                key={title}
-                className="rounded-xl border border-theme-border bg-theme-card p-6 hover:border-brand-primary/30 hover:shadow-sm transition-all"
-              >
+              <div key={title} className="rounded-xl border border-theme-border bg-theme-card p-6 hover:shadow-sm transition-all">
                 <h4 className="text-base font-bold text-theme-heading mb-2">{title}</h4>
                 <p className="text-sm text-theme-muted leading-relaxed">{description}</p>
               </div>
@@ -341,7 +338,7 @@ function App() {
 
 function LightFeatureCard({ icon, title, description }: { icon: ReactNode; title: string; description: string }) {
   return (
-    <div className="flex flex-col gap-3 p-6 rounded-xl border border-theme-border bg-theme-card hover:border-brand-primary/30 hover:shadow-sm transition-all">
+    <div className="flex flex-col gap-3 p-6 rounded-xl border border-theme-border bg-theme-card hover:shadow-sm transition-all">
       <div className="w-9 h-9 rounded-lg bg-linear-to-b from-red-500 to-red-600 flex items-center justify-center shadow-lg ring-2 ring-red-500/80">
         {icon}
       </div>

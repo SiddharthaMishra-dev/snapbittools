@@ -55,7 +55,7 @@ export function FileDropzone({
       }}
       className={cn(
         "border-3 border-dashed rounded-lg p-12 text-center transition-all duration-300",
-        isDragging ? "border-brand-primary bg-brand-primary/20" : "border-theme-border hover:border-brand-primary/40",
+        isDragging ? "border-brand-primary bg-brand-primary/20" : "border-theme-border",
         disabled && "pointer-events-none opacity-60",
         className,
       )}

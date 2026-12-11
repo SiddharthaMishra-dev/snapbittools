@@ -36,7 +36,7 @@ export default function GlowCard({ to, children, className = "", icon: Icon, isN
     <Link
       ref={cardRef}
       to={to}
-      className={`group relative bg-[var(--theme-glow-card-bg)] border border-[var(--theme-glow-card-border)] hover:border-brand-primary/25 hover:inset-ring hover:inset-ring-brand-primary/50 rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 p-4 sm:p-6 overflow-hidden ${className}`}
+      className={`group relative bg-[var(--theme-glow-card-bg)] border border-[var(--theme-glow-card-border)] rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 p-4 sm:p-6 overflow-hidden ${className}`}
       // onMouseMove={handleMouseMove}
       // onMouseEnter={handleMouseEnter}
       // onMouseLeave={handleMouseLeave}

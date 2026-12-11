@@ -1,5 +1,14 @@
 export const blogPosts = [
   {
+    title: "What Is an HTML Minifier? How It Works, Benefits, and When to Use One (2026)",
+    description:
+      "What an HTML minifier does, what it removes, and when to use one. Online minifier vs html-minifier-terser on npm, HTML email tips, and how to un-minify HTML.",
+    href: "/what-is-html-minifier",
+    category: "Developer Guides",
+    publishedAt: "December 11, 2026",
+    readTime: "8 min read",
+  },
+  {
     title: "What Is a Base64 Image? Base64 vs PNG and JPG, Explained (2026)",
     description:
       "What a Base64 image is, why it exists, and when it beats a regular PNG or JPG. Real size tests, code examples, and free image to Base64 tools.",

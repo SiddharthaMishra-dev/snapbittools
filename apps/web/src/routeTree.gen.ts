@@ -86,6 +86,7 @@ import { Route as WrapValidateJsonOnlineRouteImport } from './routes/_wrap.valid
 import { Route as WrapWebpToJpgRouteImport } from './routes/_wrap.webp-to-jpg'
 import { Route as WrapWebpToPngRouteImport } from './routes/_wrap.webp-to-png'
 import { Route as WrapWhatIsBase64ImageRouteImport } from './routes/_wrap.what-is-base64-image'
+import { Route as WrapWhatIsHtmlMinifierRouteImport } from './routes/_wrap.what-is-html-minifier'
 import { Route as WrapWordCounterRouteImport } from './routes/_wrap.word-counter'
 import { Route as WrapDevIconsRouteImport } from './routes/_wrap.dev.icons'
 
@@ -490,6 +491,11 @@ const WrapWhatIsBase64ImageRoute = WrapWhatIsBase64ImageRouteImport.update({
   path: '/what-is-base64-image',
   getParentRoute: () => WrapRoute,
 } as any)
+const WrapWhatIsHtmlMinifierRoute = WrapWhatIsHtmlMinifierRouteImport.update({
+  id: '/what-is-html-minifier',
+  path: '/what-is-html-minifier',
+  getParentRoute: () => WrapRoute,
+} as any)
 const WrapWordCounterRoute = WrapWordCounterRouteImport.update({
   id: '/word-counter',
   path: '/word-counter',
@@ -578,6 +584,7 @@ export interface FileRoutesByFullPath {
   '/webp-to-jpg': typeof WrapWebpToJpgRoute
   '/webp-to-png': typeof WrapWebpToPngRoute
   '/what-is-base64-image': typeof WrapWhatIsBase64ImageRoute
+  '/what-is-html-minifier': typeof WrapWhatIsHtmlMinifierRoute
   '/word-counter': typeof WrapWordCounterRoute
   '/dev/icons': typeof WrapDevIconsRoute
 }
@@ -658,6 +665,7 @@ export interface FileRoutesByTo {
   '/webp-to-jpg': typeof WrapWebpToJpgRoute
   '/webp-to-png': typeof WrapWebpToPngRoute
   '/what-is-base64-image': typeof WrapWhatIsBase64ImageRoute
+  '/what-is-html-minifier': typeof WrapWhatIsHtmlMinifierRoute
   '/word-counter': typeof WrapWordCounterRoute
   '/dev/icons': typeof WrapDevIconsRoute
 }
@@ -740,6 +748,7 @@ export interface FileRoutesById {
   '/_wrap/webp-to-jpg': typeof WrapWebpToJpgRoute
   '/_wrap/webp-to-png': typeof WrapWebpToPngRoute
   '/_wrap/what-is-base64-image': typeof WrapWhatIsBase64ImageRoute
+  '/_wrap/what-is-html-minifier': typeof WrapWhatIsHtmlMinifierRoute
   '/_wrap/word-counter': typeof WrapWordCounterRoute
   '/_wrap/dev/icons': typeof WrapDevIconsRoute
 }
@@ -822,6 +831,7 @@ export interface FileRouteTypes {
     | '/webp-to-jpg'
     | '/webp-to-png'
     | '/what-is-base64-image'
+    | '/what-is-html-minifier'
     | '/word-counter'
     | '/dev/icons'
   fileRoutesByTo: FileRoutesByTo
@@ -902,6 +912,7 @@ export interface FileRouteTypes {
     | '/webp-to-jpg'
     | '/webp-to-png'
     | '/what-is-base64-image'
+    | '/what-is-html-minifier'
     | '/word-counter'
     | '/dev/icons'
   id:
@@ -983,6 +994,7 @@ export interface FileRouteTypes {
     | '/_wrap/webp-to-jpg'
     | '/_wrap/webp-to-png'
     | '/_wrap/what-is-base64-image'
+    | '/_wrap/what-is-html-minifier'
     | '/_wrap/word-counter'
     | '/_wrap/dev/icons'
   fileRoutesById: FileRoutesById
@@ -1543,6 +1555,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WrapWhatIsBase64ImageRouteImport
       parentRoute: typeof WrapRoute
     }
+    '/_wrap/what-is-html-minifier': {
+      id: '/_wrap/what-is-html-minifier'
+      path: '/what-is-html-minifier'
+      fullPath: '/what-is-html-minifier'
+      preLoaderRoute: typeof WrapWhatIsHtmlMinifierRouteImport
+      parentRoute: typeof WrapRoute
+    }
     '/_wrap/word-counter': {
       id: '/_wrap/word-counter'
       path: '/word-counter'
@@ -1626,6 +1645,7 @@ interface WrapRouteChildren {
   WrapWebpToJpgRoute: typeof WrapWebpToJpgRoute
   WrapWebpToPngRoute: typeof WrapWebpToPngRoute
   WrapWhatIsBase64ImageRoute: typeof WrapWhatIsBase64ImageRoute
+  WrapWhatIsHtmlMinifierRoute: typeof WrapWhatIsHtmlMinifierRoute
   WrapWordCounterRoute: typeof WrapWordCounterRoute
   WrapDevIconsRoute: typeof WrapDevIconsRoute
 }
@@ -1700,6 +1720,7 @@ const WrapRouteChildren: WrapRouteChildren = {
   WrapWebpToJpgRoute: WrapWebpToJpgRoute,
   WrapWebpToPngRoute: WrapWebpToPngRoute,
   WrapWhatIsBase64ImageRoute: WrapWhatIsBase64ImageRoute,
+  WrapWhatIsHtmlMinifierRoute: WrapWhatIsHtmlMinifierRoute,
   WrapWordCounterRoute: WrapWordCounterRoute,
   WrapDevIconsRoute: WrapDevIconsRoute,
 }

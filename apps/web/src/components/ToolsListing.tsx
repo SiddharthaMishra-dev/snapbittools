@@ -9,7 +9,7 @@ function ToolCard({ tool }: { tool: ToolDefinition }) {
   return (
     <Link
       to={tool.href}
-      className="group relative flex items-start gap-4 p-5 rounded-xl border border-theme-border bg-theme-card hover:border-brand-primary/40 hover:shadow-md transition-all duration-200 no-underline theme-card-hover"
+      className="group relative flex items-start gap-4 p-5 rounded-xl border border-theme-border bg-theme-card hover:shadow-md transition-all duration-200 no-underline theme-card-hover"
     >
       <div className="w-11 h-11 rounded-lg bg-linear-to-b from-brand-primary to-brand-hover ring-2 ring-brand-primary/80 shadow-lg flex items-center justify-center shrink-0 group-hover:bg-brand-hover transition-colors">
         <Icon className="text-white" size={24} />

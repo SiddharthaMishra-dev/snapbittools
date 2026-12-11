@@ -101,7 +101,7 @@ export default function SiteFooter() {
                     href={href}
                     target="_blank"
                     rel={rel}
-                    className="inline-flex items-center gap-1.5 rounded-md border border-theme-border bg-theme-surface px-2 py-1 text-xs text-theme-muted no-underline transition-colors hover:border-brand-primary/40 hover:text-theme-heading"
+                    className="inline-flex items-center gap-1.5 rounded-md border border-theme-border bg-theme-surface px-2 py-1 text-xs text-theme-muted no-underline transition-colors hover:text-theme-heading"
                   >
                     <Icon className="w-3.5 h-3.5 shrink-0" style={{ color }} aria-hidden="true" />
                     {name}

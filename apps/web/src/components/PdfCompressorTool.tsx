@@ -186,9 +186,7 @@ export function PdfCompressorTool() {
                       onClick={() => applyPreset(key)}
                       className={cn(
                         "text-left p-4 rounded-lg border transition-all",
-                        active
-                          ? "border-brand-primary bg-brand-primary/10"
-                          : "border-theme-border bg-theme-surface-muted/30 hover:border-brand-primary/40",
+                        active ? "border-brand-primary bg-brand-primary/10" : "border-theme-border bg-theme-surface-muted/30",
                       )}
                     >
                       <p className="font-semibold text-theme-heading text-sm">{p.label}</p>

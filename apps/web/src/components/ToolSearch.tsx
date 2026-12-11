@@ -31,7 +31,9 @@ function Highlight({ text, query }: { text: string; query: string }) {
   return (
     <>
       {text.slice(0, index)}
-      <mark className="bg-transparent text-brand-primary p-0 font-semibold">{text.slice(index, index + needle.length)}</mark>
+      <mark className="bg-transparent text-brand-primary p-0 font-semibold">
+        {text.slice(index, index + needle.length)}
+      </mark>
       {text.slice(index + needle.length)}
     </>
   );
@@ -73,25 +75,40 @@ export function ToolSearch() {
         title={`Search tools (${shortcutLabel(isMac)})`}
         aria-expanded={open}
         className={cn(
-          "inline-flex items-center gap-2 px-2.5 py-2 rounded-lg shrink-0 border text-brand-primary transition-colors duration-200",
-          "bg-brand-primary/10 border-brand-primary/20 dark:bg-brand-primary/20 dark:border-brand-primary/35",
-          "hover:bg-brand-primary/15 hover:border-brand-primary/30 dark:hover:bg-brand-primary/25",
+          "inline-flex items-center gap-2 px-2.5 py-2 rounded-lg shrink-0 text-brand-primary transition-colors duration-200",
+          "bg-brand-primary/10  dark:bg-brand-primary/20 dark:border-brand-primary/35",
+          "hover:bg-brand-primary/15 dark:hover:bg-brand-primary/25",
           "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary",
           open && "bg-brand-primary/20 border-brand-primary/40 dark:bg-brand-primary/30",
         )}
       >
-        <IconSearch size={18} stroke={1.75} />
+        <IconSearch
+          size={18}
+          stroke={1.75}
+        />
         <span className="hidden xl:inline text-sm font-medium">Search</span>
         <kbd className="hidden lg:inline-flex items-center rounded-md border border-brand-primary/20 bg-brand-primary/10 px-1.5 py-0.5 text-[10px] font-semibold tracking-wide text-brand-primary">
           {shortcutLabel(isMac)}
         </kbd>
       </button>
-      <ToolSearchDialog open={open} onOpenChange={setOpen} isMac={isMac} />
+      <ToolSearchDialog
+        open={open}
+        onOpenChange={setOpen}
+        isMac={isMac}
+      />
     </>
   );
 }
 
-function ToolSearchDialog({ open, onOpenChange, isMac }: { open: boolean; onOpenChange: (open: boolean) => void; isMac: boolean }) {
+function ToolSearchDialog({
+  open,
+  onOpenChange,
+  isMac,
+}: {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  isMac: boolean;
+}) {
   const navigate = useNavigate();
   const inputRef = React.useRef<HTMLInputElement>(null);
   const [query, setQuery] = React.useState("");
@@ -145,7 +162,10 @@ function ToolSearchDialog({ open, onOpenChange, isMac }: { open: boolean; onOpen
   };
 
   return (
-    <Dialog.Root open={open} onOpenChange={onOpenChange}>
+    <Dialog.Root
+      open={open}
+      onOpenChange={onOpenChange}
+    >
       <Dialog.Portal>
         <Dialog.Overlay className="fixed inset-0 z-[80] bg-black/50" />
         <Dialog.Content
@@ -160,7 +180,11 @@ function ToolSearchDialog({ open, onOpenChange, isMac }: { open: boolean; onOpen
           <Dialog.Title className="sr-only">Search tools</Dialog.Title>
 
           <div className="flex items-center gap-3 border-b border-theme-border px-4">
-            <IconSearch className="text-theme-muted shrink-0" size={20} stroke={1.75} />
+            <IconSearch
+              className="text-theme-muted shrink-0"
+              size={20}
+              stroke={1.75}
+            />
             <input
               ref={inputRef}
               value={query}
@@ -172,7 +196,11 @@ function ToolSearchDialog({ open, onOpenChange, isMac }: { open: boolean; onOpen
               spellCheck={false}
               aria-autocomplete="list"
               aria-controls="tool-search-results"
-              aria-activedescendant={hasQuery && results[activeIndex] ? `tool-search-option-${results[activeIndex].slug}` : undefined}
+              aria-activedescendant={
+                hasQuery && results[activeIndex]
+                  ? `tool-search-option-${results[activeIndex].slug}`
+                  : undefined
+              }
               className="w-full bg-transparent py-3.5 text-base text-theme-heading placeholder:text-theme-muted outline-none"
             />
             <kbd className="hidden sm:inline-flex shrink-0 items-center rounded-md border border-theme-border bg-theme-surface-muted px-1.5 py-0.5 text-[10px] font-semibold text-theme-muted">
@@ -183,7 +211,9 @@ function ToolSearchDialog({ open, onOpenChange, isMac }: { open: boolean; onOpen
           <div className="max-h-[min(24rem,52vh)] overflow-y-auto p-2">
             {!hasQuery && recents.length > 0 ? (
               <div className="mb-1">
-                <p className="px-2.5 py-1.5 text-[11px] font-semibold uppercase tracking-wide text-theme-muted">Recent</p>
+                <p className="px-2.5 py-1.5 text-[11px] font-semibold uppercase tracking-wide text-theme-muted">
+                  Recent
+                </p>
                 <ul className="space-y-0.5">
                   {recents.map((recent) => (
                     <li key={recent}>
@@ -195,7 +225,11 @@ function ToolSearchDialog({ open, onOpenChange, isMac }: { open: boolean; onOpen
                         }}
                         className="flex w-full items-center gap-3 rounded-xl px-2.5 py-2 text-left text-sm text-theme-heading hover:bg-theme-nav-link-hover-bg"
                       >
-                        <IconClock className="text-theme-muted shrink-0" size={16} stroke={1.75} />
+                        <IconClock
+                          className="text-theme-muted shrink-0"
+                          size={16}
+                          stroke={1.75}
+                        />
                         <span className="truncate">{recent}</span>
                       </button>
                     </li>
@@ -218,12 +252,19 @@ function ToolSearchDialog({ open, onOpenChange, isMac }: { open: boolean; onOpen
             ) : null}
 
             {hasQuery && results.length > 0 ? (
-              <ul id="tool-search-results" role="listbox" aria-label="Tools">
+              <ul
+                id="tool-search-results"
+                role="listbox"
+                aria-label="Tools"
+              >
                 {results.map((tool, index) => {
                   const Icon = tool.icon;
                   const active = index === activeIndex;
                   return (
-                    <li key={tool.slug} role="presentation">
+                    <li
+                      key={tool.slug}
+                      role="presentation"
+                    >
                       <button
                         type="button"
                         role="option"
@@ -231,7 +272,13 @@ function ToolSearchDialog({ open, onOpenChange, isMac }: { open: boolean; onOpen
                         aria-selected={active}
                         onMouseEnter={() => setActiveIndex(index)}
                         onPointerDown={(event) => {
-                          if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey) return;
+                          if (
+                            event.button !== 0 ||
+                            event.metaKey ||
+                            event.ctrlKey ||
+                            event.shiftKey
+                          )
+                            return;
                           event.preventDefault();
                           goToTool(tool);
                         }}
@@ -250,13 +297,18 @@ function ToolSearchDialog({ open, onOpenChange, isMac }: { open: boolean; onOpen
                         <span className="min-w-0 flex-1">
                           <span className="flex items-center gap-2">
                             <span className="truncate text-sm font-semibold text-theme-heading">
-                              <Highlight text={tool.name} query={query} />
+                              <Highlight
+                                text={tool.name}
+                                query={query}
+                              />
                             </span>
                             <span className="shrink-0 rounded-full bg-theme-surface-muted px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-theme-muted">
                               {tool.category}
                             </span>
                           </span>
-                          <span className="mt-0.5 line-clamp-1 block text-xs text-theme-muted">{tool.description}</span>
+                          <span className="mt-0.5 line-clamp-1 block text-xs text-theme-muted">
+                            {tool.description}
+                          </span>
                         </span>
                       </button>
                     </li>

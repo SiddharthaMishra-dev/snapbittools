@@ -92,13 +92,29 @@ const tocItems: [string, string][] = [
 
 const comparison = [
   ["File size", "33% bigger than the original (less after gzip)", "The original size"],
-  ["HTTP requests", "None: it ships inside the HTML, CSS, or JSON", "One per image (cheap with HTTP/2 and HTTP/3)"],
-  ["Browser caching", "Cached only as part of the file it lives in", "Cached on its own, reused across pages"],
-  ["Lazy loading", "Not possible: it downloads with the page", "Works with loading=\"lazy\""],
-  ["Render blocking", "Inside CSS or the <head>, it delays first paint", "Loads alongside the page"],
+  [
+    "HTTP requests",
+    "None: it ships inside the HTML, CSS, or JSON",
+    "One per image (cheap with HTTP/2 and HTTP/3)",
+  ],
+  [
+    "Browser caching",
+    "Cached only as part of the file it lives in",
+    "Cached on its own, reused across pages",
+  ],
+  ["Lazy loading", "Not possible: it downloads with the page", 'Works with loading="lazy"'],
+  [
+    "Render blocking",
+    "Inside CSS or the <head>, it delays first paint",
+    "Loads alongside the page",
+  ],
   ["Works offline in one file", "Yes", "No, the files travel separately"],
   ["Fits in JSON, XML, or a text field", "Yes", "No, it needs multipart upload or a URL"],
-  ["Shows in Google Images", "Unlikely: it has no URL of its own", "Yes, with good file names and alt text"],
+  [
+    "Shows in Google Images",
+    "Unlikely: it has no URL of its own",
+    "Yes, with good file names and alt text",
+  ],
   ["Easy to edit and diff", "No, it’s a wall of text", "Yes"],
 ];
 
@@ -149,7 +165,7 @@ const goodUses = [
 const badUses = [
   {
     title: "Photos and hero images",
-    desc: "A 200 KB photo becomes about 267 KB of text that blocks your page from rendering. Serve it as a compressed WebP or AVIF file with loading=\"lazy\" instead.",
+    desc: 'A 200 KB photo becomes about 267 KB of text that blocks your page from rendering. Serve it as a compressed WebP or AVIF file with loading="lazy" instead.',
   },
   {
     title: "Anything reused across pages",
@@ -372,7 +388,8 @@ export const Route = createFileRoute("/_wrap/what-is-base64-image")({
           "@type": "WebPage",
           "@id": `${SITE}${PATH}`,
         },
-        keywords: "base64 image, image to base64, base64 to image, base64 encode image, png base64, svg to base64, jpg to base64",
+        keywords:
+          "base64 image, image to base64, base64 to image, base64 encode image, png base64, svg to base64, jpg to base64",
         articleSection: "Developer Guides",
         proficiencyLevel: "Beginner",
         inLanguage: "en-US",
@@ -408,7 +425,7 @@ function StepList({ items }: { items: { step: string; title: string; desc: strin
       {items.map(({ step, title, desc }) => (
         <li
           key={step}
-          className="flex gap-4 p-5 bg-theme-surface-muted border border-theme-border/40 rounded-lg hover:border-brand-primary/30 transition-all"
+          className="flex gap-4 p-5 bg-theme-surface-muted border border-theme-border/40 rounded-lg transition-all"
         >
           <div className="w-8 h-8 rounded-full bg-brand-primary/20 border border-brand-primary/30 flex items-center justify-center text-brand-primary font-bold text-sm shrink-0">
             {step}
@@ -427,7 +444,10 @@ function CardGrid({ items }: { items: { title: string; desc: string }[] }) {
   return (
     <div className="grid sm:grid-cols-2 gap-4">
       {items.map(({ title, desc }) => (
-        <div key={title} className="p-5 bg-theme-surface border border-theme-border rounded-lg">
+        <div
+          key={title}
+          className="p-5 bg-theme-surface border border-theme-border rounded-lg"
+        >
           <h3 className="font-semibold text-theme-heading mb-2">{title}</h3>
           <p className="text-sm text-theme-muted leading-relaxed">{desc}</p>
         </div>
@@ -443,7 +463,10 @@ function Table({ headings, rows, mono }: { headings: string[]; rows: string[][];
         <thead className="bg-theme-surface">
           <tr className="border-b border-theme-border">
             {headings.map((heading) => (
-              <th key={heading} className="text-left py-3 px-3 text-theme-muted font-medium text-xs uppercase tracking-wide">
+              <th
+                key={heading}
+                className="text-left py-3 px-3 text-theme-muted font-medium text-xs uppercase tracking-wide"
+              >
                 {heading}
               </th>
             ))}
@@ -454,7 +477,10 @@ function Table({ headings, rows, mono }: { headings: string[]; rows: string[][];
             <tr key={label}>
               <td className="py-3 px-3 text-theme-heading font-medium text-xs">{label}</td>
               {cells.map((cell, i) => (
-                <td key={i} className={cn("py-3 px-3 text-theme-body text-xs", mono === i + 1 && "font-mono")}>
+                <td
+                  key={i}
+                  className={cn("py-3 px-3 text-theme-body text-xs", mono === i + 1 && "font-mono")}
+                >
                   {cell}
                 </td>
               ))}
@@ -484,7 +510,10 @@ function BlogPage() {
               Developer Guides
             </span>
             <span className="text-theme-body">·</span>
-            <time dateTime={PUBLISHED_DATE} className="text-theme-muted text-xs">
+            <time
+              dateTime={PUBLISHED_DATE}
+              className="text-theme-muted text-xs"
+            >
               December 4, 2026
             </time>
             <span className="text-theme-body">·</span>
@@ -497,10 +526,12 @@ function BlogPage() {
 
           <p className="text-lg text-theme-muted leading-relaxed">
             You’ve probably seen one: a giant blob of letters starting with{" "}
-            <code className={inlineCode}>data:image/png;base64,iVBORw0KGgo…</code> sitting in someone’s HTML. That’s a{" "}
-            <strong className="text-theme-heading font-medium">Base64 image</strong>. In this guide we’ll unpack what it actually is, why
-            it exists, when it’s genuinely better than a plain PNG or JPG, and when it quietly makes your site slower. We even ran the
-            numbers on real files.
+            <code className={inlineCode}>data:image/png;base64,iVBORw0KGgo…</code> sitting in
+            someone’s HTML. That’s a{" "}
+            <strong className="text-theme-heading font-medium">Base64 image</strong>. In this guide
+            we’ll unpack what it actually is, why it exists, when it’s genuinely better than a plain
+            PNG or JPG, and when it quietly makes your site slower. We even ran the numbers on real
+            files.
           </p>
 
           <div className="mt-6 flex flex-wrap items-center gap-3">
@@ -510,38 +541,69 @@ function BlogPage() {
             <div>
               <p className="text-sm font-medium text-theme-heading">Siddhartha Mishra</p>
               <p className="text-xs text-theme-muted">
-                <a href={SITE} className="hover:text-brand-primary transition-colors">
+                <a
+                  href={SITE}
+                  className="hover:text-brand-primary transition-colors"
+                >
                   SnapBit Tools
                 </a>
               </p>
             </div>
-            <ShareArticle title={TITLE} description={DESCRIPTION} path={PATH} className="ml-auto" />
+            <ShareArticle
+              title={TITLE}
+              description={DESCRIPTION}
+              path={PATH}
+              className="ml-auto"
+            />
           </div>
         </header>
 
         <div className="mb-10 p-5 bg-brand-primary/10 border border-brand-primary/30 rounded-lg flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <p className="text-sm text-theme-body leading-relaxed">
-            Just need the string? Drop an image into the free converter and copy the result. It runs in your browser, so nothing is
-            uploaded.
+            Just need the string? Drop an image into the free converter and copy the result. It runs
+            in your browser, so nothing is uploaded.
           </p>
           <div className="flex flex-wrap gap-2 shrink-0">
-            <Link to="/image-to-base64" className={cn(tc.btnPrimary, "inline-flex items-center gap-2 font-semibold px-4 py-2.5")}>
+            <Link
+              to="/image-to-base64"
+              className={cn(
+                tc.btnPrimary,
+                "inline-flex items-center gap-2 font-semibold px-4 py-2.5",
+              )}
+            >
               Image to Base64
               <IconChevronRight className="w-4 h-4" />
             </Link>
-            <Link to="/base64-to-file" className={cn(tc.btnSecondary, "inline-flex items-center gap-2 font-semibold px-4 py-2.5")}>
+            <Link
+              to="/base64-to-file"
+              className={cn(
+                tc.btnSecondary,
+                "inline-flex items-center gap-2 font-semibold px-4 py-2.5",
+              )}
+            >
               Base64 to image
             </Link>
           </div>
         </div>
 
-        <nav className="mb-14 p-6 bg-theme-surface/50 border border-theme-border rounded-lg" aria-label="Article contents">
-          <h2 className="text-xs font-semibold text-theme-muted uppercase tracking-wider mb-4">Table of Contents</h2>
+        <nav
+          className="mb-14 p-6 bg-theme-surface/50 border border-theme-border rounded-lg"
+          aria-label="Article contents"
+        >
+          <h2 className="text-xs font-semibold text-theme-muted uppercase tracking-wider mb-4">
+            Table of Contents
+          </h2>
           <ol className="space-y-2.5 text-sm">
             {tocItems.map(([href, text]) => (
-              <li key={href} className="flex items-center gap-1.5">
+              <li
+                key={href}
+                className="flex items-center gap-1.5"
+              >
                 <IconChevronRight className="w-3.5 h-3.5 text-theme-body shrink-0" />
-                <a href={href} className="text-brand-primary hover:text-brand-hover hover:underline transition-colors">
+                <a
+                  href={href}
+                  className="text-brand-primary hover:text-brand-hover hover:underline transition-colors"
+                >
                   {text}
                 </a>
               </li>
@@ -550,250 +612,383 @@ function BlogPage() {
         </nav>
 
         <article className="space-y-20">
-          <section id="what-is-base64" className="scroll-mt-24">
-            <h2 className="text-2xl sm:text-3xl font-bold text-theme-heading mb-5">What is a Base64 image?</h2>
+          <section
+            id="what-is-base64"
+            className="scroll-mt-24"
+          >
+            <h2 className="text-2xl sm:text-3xl font-bold text-theme-heading mb-5">
+              What is a Base64 image?
+            </h2>
             <p className="text-theme-body leading-relaxed mb-4">
               Here’s the short version: a Base64 image is a regular image file, rewritten as text.
             </p>
             <p className="text-theme-body leading-relaxed mb-4">
-              A PNG or JPG on your disk is binary, a long run of bytes that only makes sense to an image decoder. Base64 takes those bytes
-              and spells them out using just 64 “safe” characters: A to Z, a to z, 0 to 9, plus <code className={inlineCode}>+</code> and{" "}
-              <code className={inlineCode}>/</code>, with <code className={inlineCode}>=</code> as padding at the end. The result is a
-              string you can paste anywhere text is allowed.
+              A PNG or JPG on your disk is binary, a long run of bytes that only makes sense to an
+              image decoder. Base64 takes those bytes and spells them out using just 64 “safe”
+              characters: A to Z, a to z, 0 to 9, plus <code className={inlineCode}>+</code> and{" "}
+              <code className={inlineCode}>/</code>, with <code className={inlineCode}>=</code> as
+              padding at the end. The result is a string you can paste anywhere text is allowed.
             </p>
             <p className="text-theme-body leading-relaxed mb-4">
-              Wrap that string in a <strong className="text-theme-heading font-medium">data URI</strong> and a browser treats it like an
-              image URL:
+              Wrap that string in a{" "}
+              <strong className="text-theme-heading font-medium">data URI</strong> and a browser
+              treats it like an image URL:
             </p>
             <Code>{`data:image/png;base64,${PIXEL_PNG}`}</Code>
             <p className="text-theme-body leading-relaxed mb-4">
-              That’s a complete, working <strong className="text-theme-heading font-medium">base64 image example</strong>: a single blue
-              pixel. The parts are simple:
+              That’s a complete, working{" "}
+              <strong className="text-theme-heading font-medium">base64 image example</strong>: a
+              single blue pixel. The parts are simple:
             </p>
             <ul className="space-y-2.5 text-theme-body leading-relaxed list-disc pl-5">
               <li>
-                <code className={inlineCode}>data:</code> tells the browser the content is right here, not at another address.
+                <code className={inlineCode}>data:</code> tells the browser the content is right
+                here, not at another address.
               </li>
               <li>
-                <code className={inlineCode}>image/png</code> is the MIME type. A JPEG would say <code className={inlineCode}>image/jpeg</code>
-                , an SVG <code className={inlineCode}>image/svg+xml</code>.
+                <code className={inlineCode}>image/png</code> is the MIME type. A JPEG would say{" "}
+                <code className={inlineCode}>image/jpeg</code>, an SVG{" "}
+                <code className={inlineCode}>image/svg+xml</code>.
               </li>
               <li>
-                <code className={inlineCode}>;base64,</code> says the text after the comma is Base64.
+                <code className={inlineCode}>;base64,</code> says the text after the comma is
+                Base64.
               </li>
               <li>The rest is the image itself, encoded.</li>
             </ul>
           </section>
 
-          <section id="how-it-works" className="scroll-mt-24">
-            <h2 className="text-2xl sm:text-3xl font-bold text-theme-heading mb-5">How Base64 encoding works (the 60-second version)</h2>
+          <section
+            id="how-it-works"
+            className="scroll-mt-24"
+          >
+            <h2 className="text-2xl sm:text-3xl font-bold text-theme-heading mb-5">
+              How Base64 encoding works (the 60-second version)
+            </h2>
             <p className="text-theme-body leading-relaxed mb-4">
-              Computers store everything in bytes, and a byte is 8 bits. Base64 regroups those bits into chunks of 6. Six bits can hold
-              64 different values, and each value maps to one character in the Base64 alphabet. That’s where the name comes from.
+              Computers store everything in bytes, and a byte is 8 bits. Base64 regroups those bits
+              into chunks of 6. Six bits can hold 64 different values, and each value maps to one
+              character in the Base64 alphabet. That’s where the name comes from.
             </p>
             <p className="text-theme-body leading-relaxed mb-4">
               The classic example is the word “Man”. Three bytes in, four characters out:
             </p>
             <Code>{encodingSnippet}</Code>
             <p className="text-theme-body leading-relaxed mb-4">
-              Notice the ratio: <strong className="text-theme-heading font-medium">every 3 bytes become 4 characters</strong>. That’s why a
-              Base64 image is always about 33% larger than the original file. When the input isn’t a multiple of 3 bytes, the end gets
-              padded with one or two <code className={inlineCode}>=</code> signs (“Ma” becomes <code className={inlineCode}>TWE=</code>, “M”
-              becomes <code className={inlineCode}>TQ==</code>).
+              Notice the ratio:{" "}
+              <strong className="text-theme-heading font-medium">
+                every 3 bytes become 4 characters
+              </strong>
+              . That’s why a Base64 image is always about 33% larger than the original file. When
+              the input isn’t a multiple of 3 bytes, the end gets padded with one or two{" "}
+              <code className={inlineCode}>=</code> signs (“Ma” becomes{" "}
+              <code className={inlineCode}>TWE=</code>, “M” becomes{" "}
+              <code className={inlineCode}>TQ==</code>).
             </p>
             <p className="text-theme-body leading-relaxed">
-              The rules live in an internet standard, RFC 4648, and data URIs are defined in RFC 2397. That’s why a string made by any
-              tool decodes the same way in every browser and every language.
+              The rules live in an internet standard, RFC 4648, and data URIs are defined in RFC
+              2397. That’s why a string made by any tool decodes the same way in every browser and
+              every language.
             </p>
           </section>
 
-          <section id="why-base64-exists" className="scroll-mt-24">
-            <h2 className="text-2xl sm:text-3xl font-bold text-theme-heading mb-5">Why Base64 exists at all</h2>
+          <section
+            id="why-base64-exists"
+            className="scroll-mt-24"
+          >
+            <h2 className="text-2xl sm:text-3xl font-bold text-theme-heading mb-5">
+              Why Base64 exists at all
+            </h2>
             <p className="text-theme-body leading-relaxed mb-4">
-              If Base64 makes files bigger, why does anyone use it? Because a lot of the internet was built to carry{" "}
-              <em>text</em>, not raw bytes.
+              If Base64 makes files bigger, why does anyone use it? Because a lot of the internet
+              was built to carry <em>text</em>, not raw bytes.
             </p>
             <p className="text-theme-body leading-relaxed mb-4">
-              Email is the original reason. Early mail systems only reliably passed plain 7-bit text, and some would mangle anything
-              else. So when you attach a photo to an email today, your mail app still quietly Base64 encodes it behind the scenes.
+              Email is the original reason. Early mail systems only reliably passed plain 7-bit
+              text, and some would mangle anything else. So when you attach a photo to an email
+              today, your mail app still quietly Base64 encodes it behind the scenes.
             </p>
-            <p className="text-theme-body leading-relaxed mb-4">The same problem shows up all over modern tech:</p>
+            <p className="text-theme-body leading-relaxed mb-4">
+              The same problem shows up all over modern tech:
+            </p>
             <ul className="space-y-2.5 text-theme-body leading-relaxed list-disc pl-5 mb-4">
               <li>
-                <strong className="text-theme-heading font-medium">JSON and XML</strong> are text formats. They have no way to hold raw
-                image bytes, so APIs send images as Base64 strings.
+                <strong className="text-theme-heading font-medium">JSON and XML</strong> are text
+                formats. They have no way to hold raw image bytes, so APIs send images as Base64
+                strings.
               </li>
               <li>
-                <strong className="text-theme-heading font-medium">HTML and CSS</strong> are text too. A data URI lets you put an image
-                right inside the markup or stylesheet.
+                <strong className="text-theme-heading font-medium">HTML and CSS</strong> are text
+                too. A data URI lets you put an image right inside the markup or stylesheet.
               </li>
               <li>
-                <strong className="text-theme-heading font-medium">URLs, cookies, and tokens</strong> can only use certain characters. A
-                URL-safe flavour of Base64 (it swaps <code className={inlineCode}>+</code> and <code className={inlineCode}>/</code> for{" "}
-                <code className={inlineCode}>-</code> and <code className={inlineCode}>_</code>) is what makes JWTs work.
+                <strong className="text-theme-heading font-medium">
+                  URLs, cookies, and tokens
+                </strong>{" "}
+                can only use certain characters. A URL-safe flavour of Base64 (it swaps{" "}
+                <code className={inlineCode}>+</code> and <code className={inlineCode}>/</code> for{" "}
+                <code className={inlineCode}>-</code> and <code className={inlineCode}>_</code>) is
+                what makes JWTs work.
               </li>
               <li>
-                <strong className="text-theme-heading font-medium">Config files and environment variables</strong> are one line of text,
-                and Base64 squeezes a certificate or an image into that line.
+                <strong className="text-theme-heading font-medium">
+                  Config files and environment variables
+                </strong>{" "}
+                are one line of text, and Base64 squeezes a certificate or an image into that line.
               </li>
             </ul>
             <p className="text-theme-body leading-relaxed">
-              One thing Base64 is <em>not</em>: encryption. Anyone can decode it instantly. If you’re hiding something, Base64 hides it
-              about as well as writing it in pencil.
+              One thing Base64 is <em>not</em>: encryption. Anyone can decode it instantly. If
+              you’re hiding something, Base64 hides it about as well as writing it in pencil.
             </p>
           </section>
 
-          <section id="base64-vs-png-jpg" className="scroll-mt-24">
-            <h2 className="text-2xl sm:text-3xl font-bold text-theme-heading mb-5">Base64 vs PNG and JPG: the honest comparison</h2>
+          <section
+            id="base64-vs-png-jpg"
+            className="scroll-mt-24"
+          >
+            <h2 className="text-2xl sm:text-3xl font-bold text-theme-heading mb-5">
+              Base64 vs PNG and JPG: the honest comparison
+            </h2>
             <p className="text-theme-body leading-relaxed mb-4">
-              Quick reality check first: Base64 isn’t a competitor to PNG or JPG. A <strong className="text-theme-heading font-medium">PNG
-              base64</strong> string <em>is</em> a PNG, just packaged as text. The real question is whether to ship your image as a separate
-              file or tucked inline inside something else.
+              Quick reality check first: Base64 isn’t a competitor to PNG or JPG. A{" "}
+              <strong className="text-theme-heading font-medium">PNG base64</strong> string{" "}
+              <em>is</em> a PNG, just packaged as text. The real question is whether to ship your
+              image as a separate file or tucked inline inside something else.
             </p>
-            <p className="text-theme-body leading-relaxed mb-6">Here’s how the two approaches stack up:</p>
-            <Table headings={["", "Base64 (inline)", "Regular image file"]} rows={comparison} />
+            <p className="text-theme-body leading-relaxed mb-6">
+              Here’s how the two approaches stack up:
+            </p>
+            <Table
+              headings={["", "Base64 (inline)", "Regular image file"]}
+              rows={comparison}
+            />
             <p className="text-theme-body leading-relaxed">
-              The pattern is clear. Base64 wins on <em>portability</em>: one self-contained thing, no extra request, works anywhere text
-              works. Regular files win on <em>performance at scale</em>: caching, lazy loading, smaller payloads, and better SEO.
+              The pattern is clear. Base64 wins on <em>portability</em>: one self-contained thing,
+              no extra request, works anywhere text works. Regular files win on{" "}
+              <em>performance at scale</em>: caching, lazy loading, smaller payloads, and better
+              SEO.
             </p>
           </section>
 
-          <section id="real-size-test" className="scroll-mt-24">
-            <h2 className="text-2xl sm:text-3xl font-bold text-theme-heading mb-5">We measured it: how much bigger is Base64?</h2>
+          <section
+            id="real-size-test"
+            className="scroll-mt-24"
+          >
+            <h2 className="text-2xl sm:text-3xl font-bold text-theme-heading mb-5">
+              We measured it: how much bigger is Base64?
+            </h2>
             <p className="text-theme-body leading-relaxed mb-6">
-              “About 33% bigger” gets repeated a lot, so we tested it on real images from this very site. We encoded each one, then
-              gzipped the Base64 text the way a web server would compress HTML or CSS.
+              “About 33% bigger” gets repeated a lot, so we tested it on real images from this very
+              site. We encoded each one, then gzipped the Base64 text the way a web server would
+              compress HTML or CSS.
             </p>
-            <Table headings={["File", "Original", "As Base64", "Base64 after gzip"]} rows={sizeTest} />
+            <Table
+              headings={["File", "Original", "As Base64", "Base64 after gzip"]}
+              rows={sizeTest}
+            />
             <p className="text-theme-body leading-relaxed mb-4">Two takeaways:</p>
             <ul className="space-y-2.5 text-theme-body leading-relaxed list-disc pl-5 mb-4">
               <li>
-                The raw overhead is a rock-solid <strong className="text-theme-heading font-medium">33%</strong>. Tiny files land slightly
-                above it because of padding.
+                The raw overhead is a rock-solid{" "}
+                <strong className="text-theme-heading font-medium">33%</strong>. Tiny files land
+                slightly above it because of padding.
               </li>
               <li>
-                Server compression wins most of it back. Inside a gzipped HTML or CSS file, the Base64 version was only{" "}
-                <strong className="text-theme-heading font-medium">1.6% to 4.7%</strong> bigger than the original image.
+                Server compression wins most of it back. Inside a gzipped HTML or CSS file, the
+                Base64 version was only{" "}
+                <strong className="text-theme-heading font-medium">1.6% to 4.7%</strong> bigger than
+                the original image.
               </li>
             </ul>
             <p className="text-theme-body leading-relaxed">
-              So size isn’t the dealbreaker people think it is. The bigger costs are the ones in the comparison table: no separate
-              caching, no lazy loading, and render blocking. Those are what slow a page down when you inline the wrong images.
+              So size isn’t the dealbreaker people think it is. The bigger costs are the ones in the
+              comparison table: no separate caching, no lazy loading, and render blocking. Those are
+              what slow a page down when you inline the wrong images.
             </p>
           </section>
 
-          <section id="when-to-use" className="scroll-mt-24">
-            <h2 className="text-2xl sm:text-3xl font-bold text-theme-heading mb-5">When a Base64 image is the right call</h2>
+          <section
+            id="when-to-use"
+            className="scroll-mt-24"
+          >
+            <h2 className="text-2xl sm:text-3xl font-bold text-theme-heading mb-5">
+              When a Base64 image is the right call
+            </h2>
             <p className="text-theme-body leading-relaxed mb-6">
-              The sweet spot is <strong className="text-theme-heading font-medium">small and self-contained</strong>. Even build tools agree:
-              Vite inlines assets under 4 KB as Base64 by default, and webpack’s cut-off is 8 KB.
+              The sweet spot is{" "}
+              <strong className="text-theme-heading font-medium">small and self-contained</strong>.
+              Even build tools agree: Vite inlines assets under 4 KB as Base64 by default, and
+              webpack’s cut-off is 8 KB.
             </p>
             <CardGrid items={goodUses} />
           </section>
 
-          <section id="when-not-to-use" className="scroll-mt-24">
-            <h2 className="text-2xl sm:text-3xl font-bold text-theme-heading mb-5">When to stick with regular image files</h2>
+          <section
+            id="when-not-to-use"
+            className="scroll-mt-24"
+          >
+            <h2 className="text-2xl sm:text-3xl font-bold text-theme-heading mb-5">
+              When to stick with regular image files
+            </h2>
             <p className="text-theme-body leading-relaxed mb-6">
-              Base64 gets misused most with big, shared, or searchable images. If any of these sound like your case, keep it as a file.
+              Base64 gets misused most with big, shared, or searchable images. If any of these sound
+              like your case, keep it as a file.
             </p>
             <div className="mb-6">
               <CardGrid items={badUses} />
             </div>
             <p className="text-theme-body leading-relaxed">
               For those, the fastest path is a properly sized, compressed file. Use the{" "}
-              <Link to="/image-compressor" className={linkClass}>
+              <Link
+                to="/image-compressor"
+                className={linkClass}
+              >
                 Image Compressor
               </Link>{" "}
               and convert to a modern format with the{" "}
-              <Link to="/image-format-converter" className={linkClass}>
+              <Link
+                to="/image-format-converter"
+                className={linkClass}
+              >
                 Image Format Converter
               </Link>
               . Our guide to{" "}
-              <Link to="/compress-image-for-web-without-quality-loss" className={linkClass}>
+              <Link
+                to="/compress-image-for-web-without-quality-loss"
+                className={linkClass}
+              >
                 compressing images for the web without losing quality
               </Link>{" "}
               walks through the settings.
             </p>
           </section>
 
-          <section id="convert-online" className="scroll-mt-24">
-            <h2 className="text-2xl sm:text-3xl font-bold text-theme-heading mb-5">How to convert an image to Base64 online</h2>
+          <section
+            id="convert-online"
+            className="scroll-mt-24"
+          >
+            <h2 className="text-2xl sm:text-3xl font-bold text-theme-heading mb-5">
+              How to convert an image to Base64 online
+            </h2>
             <p className="text-theme-body leading-relaxed mb-8">
-              Whether it’s <strong className="text-theme-heading font-medium">PNG to Base64</strong>,{" "}
-              <strong className="text-theme-heading font-medium">JPG to Base64</strong>, or a WebP, SVG, or GIF, the steps are the same.
+              Whether it’s <strong className="text-theme-heading font-medium">PNG to Base64</strong>
+              , <strong className="text-theme-heading font-medium">JPG to Base64</strong>, or a
+              WebP, SVG, or GIF, the steps are the same.
             </p>
             <div className="mb-8">
               <StepList items={steps} />
             </div>
             <p className="text-theme-body leading-relaxed mb-6">
-              Most “convert image to Base64 online” sites upload your file to their server to do this. That’s overkill for a job your
-              browser can do on its own, and a bad idea for screenshots, IDs, or anything private. SnapBit’s converter reads the file
-              locally with the browser’s own FileReader, so the image never leaves your device.
+              Most “convert image to Base64 online” sites upload your file to their server to do
+              this. That’s overkill for a job your browser can do on its own, and a bad idea for
+              screenshots, IDs, or anything private. SnapBit’s converter reads the file locally with
+              the browser’s own FileReader, so the image never leaves your device.
             </p>
-            <Link to="/image-to-base64" className={cn(tc.btnPrimary, "inline-flex items-center gap-2 font-semibold px-6 py-3 group")}>
+            <Link
+              to="/image-to-base64"
+              className={cn(
+                tc.btnPrimary,
+                "inline-flex items-center gap-2 font-semibold px-6 py-3 group",
+              )}
+            >
               Convert image to Base64
               <IconChevronRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
             </Link>
             <p className="text-theme-body leading-relaxed mt-6 text-sm">
-              Searching for a “64 by 64 image converter”? That’s a different job: resizing an image to 64×64 pixels. Use the{" "}
-              <Link to="/image-resizer" className={linkClass}>
+              Searching for a “64 by 64 image converter”? That’s a different job: resizing an image
+              to 64×64 pixels. Use the{" "}
+              <Link
+                to="/image-resizer"
+                className={linkClass}
+              >
                 Image Resizer
               </Link>{" "}
               for that, then encode the result here if you need it inline.
             </p>
           </section>
 
-          <section id="base64-to-image" className="scroll-mt-24">
-            <h2 className="text-2xl sm:text-3xl font-bold text-theme-heading mb-5">How to convert Base64 to an image (PNG, JPG and more)</h2>
+          <section
+            id="base64-to-image"
+            className="scroll-mt-24"
+          >
+            <h2 className="text-2xl sm:text-3xl font-bold text-theme-heading mb-5">
+              How to convert Base64 to an image (PNG, JPG and more)
+            </h2>
             <p className="text-theme-body leading-relaxed mb-4">
-              Going the other way, <strong className="text-theme-heading font-medium">Base64 to image</strong>, is just as quick. Paste the
-              string into the{" "}
-              <Link to="/base64-to-file" className={linkClass}>
+              Going the other way,{" "}
+              <strong className="text-theme-heading font-medium">Base64 to image</strong>, is just
+              as quick. Paste the string into the{" "}
+              <Link
+                to="/base64-to-file"
+                className={linkClass}
+              >
                 Base64 to File converter
               </Link>{" "}
-              and download the result. If your string starts with a data URI like <code className={inlineCode}>data:image/png;base64,</code>
-              , the file type is picked up automatically, so <strong className="text-theme-heading font-medium">Base64 to PNG</strong> or{" "}
-              <strong className="text-theme-heading font-medium">Base64 to JPG</strong> just works. It handles PDFs, ZIPs, and Office files
-              too.
+              and download the result. If your string starts with a data URI like{" "}
+              <code className={inlineCode}>data:image/png;base64,</code>, the file type is picked up
+              automatically, so{" "}
+              <strong className="text-theme-heading font-medium">Base64 to PNG</strong> or{" "}
+              <strong className="text-theme-heading font-medium">Base64 to JPG</strong> just works.
+              It handles PDFs, ZIPs, and Office files too.
             </p>
             <p className="text-theme-body leading-relaxed mb-6">
-              Got raw Base64 with no prefix? You can usually tell what it is from the first few characters, because every file format
-              starts with the same “magic bytes”. We encoded each format’s header to build this cheat sheet:
+              Got raw Base64 with no prefix? You can usually tell what it is from the first few
+              characters, because every file format starts with the same “magic bytes”. We encoded
+              each format’s header to build this cheat sheet:
             </p>
-            <Table headings={["Format", "Base64 starts with", "MIME type to use"]} rows={signatures} mono={1} />
+            <Table
+              headings={["Format", "Base64 starts with", "MIME type to use"]}
+              rows={signatures}
+              mono={1}
+            />
             <p className="text-theme-body leading-relaxed">
-              Match the start of your string to the table, set that MIME type in the converter, and download. If the downloaded file
-              won’t open, the string was probably cut off when it was copied. Check that it ends where it should, often with{" "}
+              Match the start of your string to the table, set that MIME type in the converter, and
+              download. If the downloaded file won’t open, the string was probably cut off when it
+              was copied. Check that it ends where it should, often with{" "}
               <code className={inlineCode}>=</code> or <code className={inlineCode}>==</code>.
             </p>
           </section>
 
-          <section id="html-css" className="scroll-mt-24">
-            <h2 className="text-2xl sm:text-3xl font-bold text-theme-heading mb-5">Using Base64 images in HTML and CSS</h2>
+          <section
+            id="html-css"
+            className="scroll-mt-24"
+          >
+            <h2 className="text-2xl sm:text-3xl font-bold text-theme-heading mb-5">
+              Using Base64 images in HTML and CSS
+            </h2>
             <p className="text-theme-body leading-relaxed mb-4">
-              A <strong className="text-theme-heading font-medium">Base64 img tag</strong> looks exactly like a normal one. The data URI just
-              goes where the file path would be:
+              A <strong className="text-theme-heading font-medium">Base64 img tag</strong> looks
+              exactly like a normal one. The data URI just goes where the file path would be:
             </p>
             <Code>{imgTagSnippet}</Code>
             <p className="text-theme-body leading-relaxed mb-4">
-              Keep the <code className={inlineCode}>width</code>, <code className={inlineCode}>height</code>, and{" "}
-              <code className={inlineCode}>alt</code> attributes. They matter for layout and accessibility no matter where the image comes
-              from.
+              Keep the <code className={inlineCode}>width</code>,{" "}
+              <code className={inlineCode}>height</code>, and{" "}
+              <code className={inlineCode}>alt</code> attributes. They matter for layout and
+              accessibility no matter where the image comes from.
             </p>
             <p className="text-theme-body leading-relaxed mb-4">
-              For a <strong className="text-theme-heading font-medium">background image in Base64</strong>, use the same string inside{" "}
-              <code className={inlineCode}>url()</code>:
+              For a{" "}
+              <strong className="text-theme-heading font-medium">background image in Base64</strong>
+              , use the same string inside <code className={inlineCode}>url()</code>:
             </p>
             <Code>{cssSnippet}</Code>
             <p className="text-theme-body leading-relaxed">
-              CSS is usually the better home. Your stylesheet is cached across pages, so the inlined icon is downloaded once instead of
-              with every HTML page. One heads-up: if your site uses a Content Security Policy, <code className={inlineCode}>img-src</code>{" "}
-              has to allow <code className={inlineCode}>data:</code> or the image will be blocked.
+              CSS is usually the better home. Your stylesheet is cached across pages, so the inlined
+              icon is downloaded once instead of with every HTML page. One heads-up: if your site
+              uses a Content Security Policy, <code className={inlineCode}>img-src</code> has to
+              allow <code className={inlineCode}>data:</code> or the image will be blocked.
             </p>
           </section>
 
-          <section id="code" className="scroll-mt-24">
-            <h2 className="text-2xl sm:text-3xl font-bold text-theme-heading mb-5">Image to Base64 in JavaScript, Node, and Python</h2>
+          <section
+            id="code"
+            className="scroll-mt-24"
+          >
+            <h2 className="text-2xl sm:text-3xl font-bold text-theme-heading mb-5">
+              Image to Base64 in JavaScript, Node, and Python
+            </h2>
             <p className="text-theme-body leading-relaxed mb-4">
               Need to do it in code? Here are copy-paste versions for the most common setups.
             </p>
@@ -802,10 +997,13 @@ function BlogPage() {
             <p className="text-theme-body leading-relaxed mb-4">
               <code className={inlineCode}>FileReader.readAsDataURL()</code> turns a file from an{" "}
               <code className={inlineCode}>&lt;input type="file"&gt;</code> into an{" "}
-              <strong className="text-theme-heading font-medium">image to Base64 string</strong>, data URI included:
+              <strong className="text-theme-heading font-medium">image to Base64 string</strong>,
+              data URI included:
             </p>
             <Code>{jsEncodeSnippet}</Code>
-            <p className="text-theme-body leading-relaxed mb-4">And to turn a Base64 string back into a downloadable image:</p>
+            <p className="text-theme-body leading-relaxed mb-4">
+              And to turn a Base64 string back into a downloadable image:
+            </p>
             <Code>{jsDecodeSnippet}</Code>
 
             <h3 className="text-xl font-semibold text-theme-heading mb-3">Node.js</h3>
@@ -814,140 +1012,217 @@ function BlogPage() {
             <h3 className="text-xl font-semibold text-theme-heading mb-3">Python</h3>
             <Code>{pythonSnippet}</Code>
             <p className="text-theme-body leading-relaxed">
-              Want to be sure the round trip didn’t change a single byte? Hash the original and the decoded copy with the{" "}
-              <Link to="/hash-generator" className={linkClass}>
+              Want to be sure the round trip didn’t change a single byte? Hash the original and the
+              decoded copy with the{" "}
+              <Link
+                to="/hash-generator"
+                className={linkClass}
+              >
                 Hash Generator
               </Link>
               . Matching SHA-256 checksums mean identical files.
             </p>
           </section>
 
-          <section id="svg" className="scroll-mt-24">
-            <h2 className="text-2xl sm:text-3xl font-bold text-theme-heading mb-5">SVG to Base64 (and why you might skip it)</h2>
+          <section
+            id="svg"
+            className="scroll-mt-24"
+          >
+            <h2 className="text-2xl sm:text-3xl font-bold text-theme-heading mb-5">
+              SVG to Base64 (and why you might skip it)
+            </h2>
             <p className="text-theme-body leading-relaxed mb-4">
-              <strong className="text-theme-heading font-medium">SVG to Base64</strong> works fine, and the{" "}
-              <Link to="/image-to-base64" className={linkClass}>
+              <strong className="text-theme-heading font-medium">SVG to Base64</strong> works fine,
+              and the{" "}
+              <Link
+                to="/image-to-base64"
+                className={linkClass}
+              >
                 Image to Base64
               </Link>{" "}
-              tool handles SVG files. But here’s a trick most guides miss: SVG is already text, so you don’t need Base64 at all. You can
-              URL-encode it and put it straight into a data URI.
+              tool handles SVG files. But here’s a trick most guides miss: SVG is already text, so
+              you don’t need Base64 at all. You can URL-encode it and put it straight into a data
+              URI.
             </p>
-            <p className="text-theme-body leading-relaxed mb-4">We tried both with the same 138-character check-mark icon:</p>
+            <p className="text-theme-body leading-relaxed mb-4">
+              We tried both with the same 138-character check-mark icon:
+            </p>
             <Code>{svgSnippet}</Code>
             <p className="text-theme-body leading-relaxed mb-4">
-              The URL-encoded version is about 17% shorter, it compresses better, and you can still read and tweak it (change the colour
-              right in the string!). Use Base64 for SVG only when a tool or system insists on it.
+              The URL-encoded version is about 17% shorter, it compresses better, and you can still
+              read and tweak it (change the colour right in the string!). Use Base64 for SVG only
+              when a tool or system insists on it.
             </p>
             <p className="text-theme-body leading-relaxed">
-              The same logic applies to <strong className="text-theme-heading font-medium">HTML to Base64</strong>. You can encode a whole
-              HTML snippet as <code className={inlineCode}>data:text/html;base64,…</code>, which is handy for email templates and test
-              fixtures, but run it through the{" "}
-              <Link to="/html-minifier" className={linkClass}>
+              The same logic applies to{" "}
+              <strong className="text-theme-heading font-medium">HTML to Base64</strong>. You can
+              encode a whole HTML snippet as{" "}
+              <code className={inlineCode}>data:text/html;base64,…</code>, which is handy for email
+              templates and test fixtures, but run it through the{" "}
+              <Link
+                to="/html-minifier"
+                className={linkClass}
+              >
                 HTML Minifier
               </Link>{" "}
               first so you’re not encoding whitespace.
             </p>
           </section>
 
-          <section id="mistakes" className="scroll-mt-24">
-            <h2 className="text-2xl sm:text-3xl font-bold text-theme-heading mb-5">Common Base64 image mistakes</h2>
+          <section
+            id="mistakes"
+            className="scroll-mt-24"
+          >
+            <h2 className="text-2xl sm:text-3xl font-bold text-theme-heading mb-5">
+              Common Base64 image mistakes
+            </h2>
             <p className="text-theme-body leading-relaxed mb-6">
               If your Base64 image shows up as a broken icon, it’s almost always one of these.
             </p>
             <CardGrid items={mistakes} />
           </section>
 
-          <section id="related-tools" className="scroll-mt-24">
-            <h2 className="text-2xl sm:text-3xl font-bold text-theme-heading mb-5">Related free tools</h2>
+          <section
+            id="related-tools"
+            className="scroll-mt-24"
+          >
+            <h2 className="text-2xl sm:text-3xl font-bold text-theme-heading mb-5">
+              Related free tools
+            </h2>
             <p className="text-theme-body leading-relaxed mb-6">
               Everything below runs in your browser, is free, and never uploads your files.
             </p>
             <ul className="space-y-4 text-theme-body leading-relaxed mb-6">
               <li>
-                <Link to="/image-to-base64" className={cn(linkClass, "font-medium")}>
+                <Link
+                  to="/image-to-base64"
+                  className={cn(linkClass, "font-medium")}
+                >
                   Image to Base64
                 </Link>{" "}
                 converts PNG, JPG, WebP, SVG, and GIF into a ready-to-paste data URI.
               </li>
               <li>
-                <Link to="/base64-to-file" className={cn(linkClass, "font-medium")}>
+                <Link
+                  to="/base64-to-file"
+                  className={cn(linkClass, "font-medium")}
+                >
                   Base64 to File
                 </Link>{" "}
                 turns a Base64 string back into an image, PDF, or any other file you can download.
               </li>
               <li>
-                <Link to="/image-compressor" className={cn(linkClass, "font-medium")}>
+                <Link
+                  to="/image-compressor"
+                  className={cn(linkClass, "font-medium")}
+                >
                   Image Compressor
                 </Link>{" "}
                 shrinks the image before you encode it, so the string is as short as possible.
               </li>
               <li>
-                <Link to="/image-resizer" className={cn(linkClass, "font-medium")}>
+                <Link
+                  to="/image-resizer"
+                  className={cn(linkClass, "font-medium")}
+                >
                   Image Resizer
                 </Link>{" "}
                 scales icons down to the size they’ll actually be shown at, like 64×64.
               </li>
               <li>
-                <Link to="/image-cropper" className={cn(linkClass, "font-medium")}>
+                <Link
+                  to="/image-cropper"
+                  className={cn(linkClass, "font-medium")}
+                >
                   Image Cropper
                 </Link>{" "}
                 trims empty borders that would otherwise be encoded for nothing.
               </li>
               <li>
-                <Link to="/image-format-converter" className={cn(linkClass, "font-medium")}>
+                <Link
+                  to="/image-format-converter"
+                  className={cn(linkClass, "font-medium")}
+                >
                   Image Format Converter
                 </Link>{" "}
                 switches between PNG, JPG, WebP, and AVIF when a smaller format will do.
               </li>
               <li>
-                <Link to="/favicon-generator" className={cn(linkClass, "font-medium")}>
+                <Link
+                  to="/favicon-generator"
+                  className={cn(linkClass, "font-medium")}
+                >
                   Favicon Generator
                 </Link>{" "}
                 makes proper favicon files, which beat Base64 favicons for caching.
               </li>
               <li>
-                <Link to="/html-minifier" className={cn(linkClass, "font-medium")}>
+                <Link
+                  to="/html-minifier"
+                  className={cn(linkClass, "font-medium")}
+                >
                   HTML Minifier
                 </Link>{" "}
                 strips whitespace from markup before you encode or inline it.
               </li>
               <li>
-                <Link to="/json-formatter" className={cn(linkClass, "font-medium")}>
+                <Link
+                  to="/json-formatter"
+                  className={cn(linkClass, "font-medium")}
+                >
                   JSON Formatter
                 </Link>{" "}
                 makes API payloads with Base64 fields readable and checks they’re valid.
               </li>
               <li>
-                <Link to="/hash-generator" className={cn(linkClass, "font-medium")}>
+                <Link
+                  to="/hash-generator"
+                  className={cn(linkClass, "font-medium")}
+                >
                   Hash Generator
                 </Link>{" "}
                 confirms a decoded file is byte-for-byte identical to the original.
               </li>
             </ul>
             <p className="text-theme-body leading-relaxed">
-              Choosing between WebP, AVIF, PNG, and JPG for the images you <em>don’t</em> inline? Read{" "}
-              <Link to="/best-free-image-format-converter-2026" className={linkClass}>
+              Choosing between WebP, AVIF, PNG, and JPG for the images you <em>don’t</em> inline?
+              Read{" "}
+              <Link
+                to="/best-free-image-format-converter-2026"
+                className={linkClass}
+              >
                 WebP vs AVIF vs JPEG
               </Link>
               , or browse all{" "}
-              <Link to="/image-tools" className={linkClass}>
+              <Link
+                to="/image-tools"
+                className={linkClass}
+              >
                 image tools
               </Link>{" "}
               and{" "}
-              <Link to="/data-tools" className={linkClass}>
+              <Link
+                to="/data-tools"
+                className={linkClass}
+              >
                 data tools
               </Link>
               .
             </p>
           </section>
 
-          <section id="faqs" className="scroll-mt-24">
-            <h2 className="text-2xl sm:text-3xl font-bold text-theme-heading mb-8">Frequently asked questions</h2>
+          <section
+            id="faqs"
+            className="scroll-mt-24"
+          >
+            <h2 className="text-2xl sm:text-3xl font-bold text-theme-heading mb-8">
+              Frequently asked questions
+            </h2>
             <div className="space-y-4">
               {faqs.map((faq) => (
                 <details
                   key={faq.question}
-                  className="group bg-theme-surface-muted border border-theme-border rounded-lg p-6 cursor-pointer hover:border-brand-primary/50 transition-all"
+                  className="group bg-theme-surface-muted  rounded-lg p-6 cursor-pointer transition-all"
                 >
                   <summary className="font-semibold text-base flex items-center justify-between text-theme-heading cursor-pointer list-none">
                     {faq.question}
@@ -960,26 +1235,44 @@ function BlogPage() {
           </section>
 
           <section>
-            <h2 className="text-2xl sm:text-3xl font-bold text-theme-heading mb-5">The bottom line</h2>
+            <h2 className="text-2xl sm:text-3xl font-bold text-theme-heading mb-5">
+              The bottom line
+            </h2>
             <p className="text-theme-body leading-relaxed mb-4">
-              A Base64 image is just your PNG, JPG, or SVG written out as text. It costs about a third more bytes (less once your server
-              compresses it), and in return you get an image that fits anywhere text does: HTML, CSS, JSON, a config file, a single-file
-              export.
+              A Base64 image is just your PNG, JPG, or SVG written out as text. It costs about a
+              third more bytes (less once your server compresses it), and in return you get an image
+              that fits anywhere text does: HTML, CSS, JSON, a config file, a single-file export.
             </p>
             <p className="text-theme-body leading-relaxed mb-8">
-              Use it for tiny, one-off images where skipping a request actually helps. For photos, shared logos, and anything you want
-              ranking in Google Images, a compressed regular file is still the faster, friendlier choice.
+              Use it for tiny, one-off images where skipping a request actually helps. For photos,
+              shared logos, and anything you want ranking in Google Images, a compressed regular
+              file is still the faster, friendlier choice.
             </p>
             <div className="p-6 bg-brand-primary/10 border border-brand-primary/30 rounded-lg text-center">
-              <h2 className="text-lg sm:text-xl font-bold text-theme-heading mb-3">Convert images to Base64 and back, privately</h2>
+              <h2 className="text-lg sm:text-xl font-bold text-theme-heading mb-3">
+                Convert images to Base64 and back, privately
+              </h2>
               <p className="text-theme-muted mb-5 text-sm max-w-lg mx-auto leading-relaxed">
-                PNG, JPG, WebP, SVG, and GIF in, ready-to-paste data URI out. Or paste a string and get the file back. Nothing is uploaded.
+                PNG, JPG, WebP, SVG, and GIF in, ready-to-paste data URI out. Or paste a string and
+                get the file back. Nothing is uploaded.
               </p>
               <div className="flex flex-wrap justify-center gap-3">
-                <Link to="/image-to-base64" className={cn(tc.btnPrimary, "inline-flex items-center gap-2 font-semibold px-6 py-3")}>
+                <Link
+                  to="/image-to-base64"
+                  className={cn(
+                    tc.btnPrimary,
+                    "inline-flex items-center gap-2 font-semibold px-6 py-3",
+                  )}
+                >
                   Image to Base64
                 </Link>
-                <Link to="/base64-to-file" className={cn(tc.btnSecondary, "inline-flex items-center gap-2 font-semibold px-6 py-3")}>
+                <Link
+                  to="/base64-to-file"
+                  className={cn(
+                    tc.btnSecondary,
+                    "inline-flex items-center gap-2 font-semibold px-6 py-3",
+                  )}
+                >
                   Base64 to File
                 </Link>
               </div>
@@ -989,14 +1282,26 @@ function BlogPage() {
           <aside className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 p-6 bg-theme-surface border border-theme-border rounded-lg">
             <div>
               <p className="font-semibold text-theme-heading mb-1">Found this guide useful?</p>
-              <p className="text-sm text-theme-muted">Share it with someone who could use it, or copy the link for later.</p>
+              <p className="text-sm text-theme-muted">
+                Share it with someone who could use it, or copy the link for later.
+              </p>
             </div>
-            <ShareArticle title={TITLE} description={DESCRIPTION} path={PATH} label="Share article" className="shrink-0 self-start sm:self-auto" />
+            <ShareArticle
+              title={TITLE}
+              description={DESCRIPTION}
+              path={PATH}
+              label="Share article"
+              className="shrink-0 self-start sm:self-auto"
+            />
           </aside>
         </article>
 
         <div className="mt-20">
-          <RelatedTools currentToolSlug="image-to-base64" category="Images" maxTools={6} />
+          <RelatedTools
+            currentToolSlug="image-to-base64"
+            category="Images"
+            maxTools={6}
+          />
         </div>
       </div>
     </div>
