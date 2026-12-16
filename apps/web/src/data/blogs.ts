@@ -1,5 +1,14 @@
 export const blogPosts = [
   {
+    title: "How to Convert CSV to XLSX: Why You Need It, Use Cases, and a Free Method (2026)",
+    description:
+      "Why convert CSV to XLSX, when you need it, and how to do it free. CSV vs XLSX, real examples, Excel and Google Sheets steps, and batch conversion with no upload.",
+    href: "/how-to-convert-csv-to-xlsx",
+    category: "Data Tools",
+    publishedAt: "December 16, 2026",
+    readTime: "10 min read",
+  },
+  {
     title: "What Is an HTML Minifier? How It Works, Benefits, and When to Use One (2026)",
     description:
       "What an HTML minifier does, what it removes, and when to use one. Online minifier vs html-minifier-terser on npm, HTML email tips, and how to un-minify HTML.",

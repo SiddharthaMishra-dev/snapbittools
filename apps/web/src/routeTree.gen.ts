@@ -47,6 +47,7 @@ import { Route as WrapFreeQrCodeGeneratorGuideRouteImport } from './routes/_wrap
 import { Route as WrapHashGeneratorRouteImport } from './routes/_wrap.hash-generator'
 import { Route as WrapHeicToJpgRouteImport } from './routes/_wrap.heic-to-jpg'
 import { Route as WrapHowOcrWorksInTheBrowserRouteImport } from './routes/_wrap.how-ocr-works-in-the-browser'
+import { Route as WrapHowToConvertCsvToXlsxRouteImport } from './routes/_wrap.how-to-convert-csv-to-xlsx'
 import { Route as WrapHtmlMinifierRouteImport } from './routes/_wrap.html-minifier'
 import { Route as WrapImageBackgroundRemoverRouteImport } from './routes/_wrap.image-background-remover'
 import { Route as WrapImageCompressorRouteImport } from './routes/_wrap.image-compressor'
@@ -288,6 +289,12 @@ const WrapHowOcrWorksInTheBrowserRoute =
   WrapHowOcrWorksInTheBrowserRouteImport.update({
     id: '/how-ocr-works-in-the-browser',
     path: '/how-ocr-works-in-the-browser',
+    getParentRoute: () => WrapRoute,
+  } as any)
+const WrapHowToConvertCsvToXlsxRoute =
+  WrapHowToConvertCsvToXlsxRouteImport.update({
+    id: '/how-to-convert-csv-to-xlsx',
+    path: '/how-to-convert-csv-to-xlsx',
     getParentRoute: () => WrapRoute,
   } as any)
 const WrapHtmlMinifierRoute = WrapHtmlMinifierRouteImport.update({
@@ -545,6 +552,7 @@ export interface FileRoutesByFullPath {
   '/hash-generator': typeof WrapHashGeneratorRoute
   '/heic-to-jpg': typeof WrapHeicToJpgRoute
   '/how-ocr-works-in-the-browser': typeof WrapHowOcrWorksInTheBrowserRoute
+  '/how-to-convert-csv-to-xlsx': typeof WrapHowToConvertCsvToXlsxRoute
   '/html-minifier': typeof WrapHtmlMinifierRoute
   '/image-background-remover': typeof WrapImageBackgroundRemoverRoute
   '/image-compressor': typeof WrapImageCompressorRoute
@@ -626,6 +634,7 @@ export interface FileRoutesByTo {
   '/hash-generator': typeof WrapHashGeneratorRoute
   '/heic-to-jpg': typeof WrapHeicToJpgRoute
   '/how-ocr-works-in-the-browser': typeof WrapHowOcrWorksInTheBrowserRoute
+  '/how-to-convert-csv-to-xlsx': typeof WrapHowToConvertCsvToXlsxRoute
   '/html-minifier': typeof WrapHtmlMinifierRoute
   '/image-background-remover': typeof WrapImageBackgroundRemoverRoute
   '/image-compressor': typeof WrapImageCompressorRoute
@@ -709,6 +718,7 @@ export interface FileRoutesById {
   '/_wrap/hash-generator': typeof WrapHashGeneratorRoute
   '/_wrap/heic-to-jpg': typeof WrapHeicToJpgRoute
   '/_wrap/how-ocr-works-in-the-browser': typeof WrapHowOcrWorksInTheBrowserRoute
+  '/_wrap/how-to-convert-csv-to-xlsx': typeof WrapHowToConvertCsvToXlsxRoute
   '/_wrap/html-minifier': typeof WrapHtmlMinifierRoute
   '/_wrap/image-background-remover': typeof WrapImageBackgroundRemoverRoute
   '/_wrap/image-compressor': typeof WrapImageCompressorRoute
@@ -792,6 +802,7 @@ export interface FileRouteTypes {
     | '/hash-generator'
     | '/heic-to-jpg'
     | '/how-ocr-works-in-the-browser'
+    | '/how-to-convert-csv-to-xlsx'
     | '/html-minifier'
     | '/image-background-remover'
     | '/image-compressor'
@@ -873,6 +884,7 @@ export interface FileRouteTypes {
     | '/hash-generator'
     | '/heic-to-jpg'
     | '/how-ocr-works-in-the-browser'
+    | '/how-to-convert-csv-to-xlsx'
     | '/html-minifier'
     | '/image-background-remover'
     | '/image-compressor'
@@ -955,6 +967,7 @@ export interface FileRouteTypes {
     | '/_wrap/hash-generator'
     | '/_wrap/heic-to-jpg'
     | '/_wrap/how-ocr-works-in-the-browser'
+    | '/_wrap/how-to-convert-csv-to-xlsx'
     | '/_wrap/html-minifier'
     | '/_wrap/image-background-remover'
     | '/_wrap/image-compressor'
@@ -1282,6 +1295,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WrapHowOcrWorksInTheBrowserRouteImport
       parentRoute: typeof WrapRoute
     }
+    '/_wrap/how-to-convert-csv-to-xlsx': {
+      id: '/_wrap/how-to-convert-csv-to-xlsx'
+      path: '/how-to-convert-csv-to-xlsx'
+      fullPath: '/how-to-convert-csv-to-xlsx'
+      preLoaderRoute: typeof WrapHowToConvertCsvToXlsxRouteImport
+      parentRoute: typeof WrapRoute
+    }
     '/_wrap/html-minifier': {
       id: '/_wrap/html-minifier'
       path: '/html-minifier'
@@ -1606,6 +1626,7 @@ interface WrapRouteChildren {
   WrapHashGeneratorRoute: typeof WrapHashGeneratorRoute
   WrapHeicToJpgRoute: typeof WrapHeicToJpgRoute
   WrapHowOcrWorksInTheBrowserRoute: typeof WrapHowOcrWorksInTheBrowserRoute
+  WrapHowToConvertCsvToXlsxRoute: typeof WrapHowToConvertCsvToXlsxRoute
   WrapHtmlMinifierRoute: typeof WrapHtmlMinifierRoute
   WrapImageBackgroundRemoverRoute: typeof WrapImageBackgroundRemoverRoute
   WrapImageCompressorRoute: typeof WrapImageCompressorRoute
@@ -1680,6 +1701,7 @@ const WrapRouteChildren: WrapRouteChildren = {
   WrapHashGeneratorRoute: WrapHashGeneratorRoute,
   WrapHeicToJpgRoute: WrapHeicToJpgRoute,
   WrapHowOcrWorksInTheBrowserRoute: WrapHowOcrWorksInTheBrowserRoute,
+  WrapHowToConvertCsvToXlsxRoute: WrapHowToConvertCsvToXlsxRoute,
   WrapHtmlMinifierRoute: WrapHtmlMinifierRoute,
   WrapImageBackgroundRemoverRoute: WrapImageBackgroundRemoverRoute,
   WrapImageCompressorRoute: WrapImageCompressorRoute,

@@ -120,13 +120,6 @@ export const Route = createRootRoute({
         rel: "manifest",
         href: "/manifest.json",
       },
-      {
-        rel: "preload",
-        href: "/fonts/woff2/Roobert-Variable.woff2",
-        as: "font",
-        type: "font/woff2",
-        crossOrigin: "anonymous",
-      },
     ],
     scripts: [
       {
