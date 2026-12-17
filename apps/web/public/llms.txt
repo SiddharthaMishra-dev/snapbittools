@@ -4,6 +4,13 @@ Site: https://snapbittools.com
 Sitemap: https://snapbittools.com/sitemap.xml
 Robots: https://snapbittools.com/robots.txt
 
+## About
+- SnapBit Tools is a free, open-source set of image, PDF, and data tools that run in the browser.
+- About page: https://snapbittools.com/about
+- Source code: https://github.com/SiddharthaMishra-dev/snapbittools
+- Product Hunt: https://www.producthunt.com/products/snapbit-tools
+- Built by Siddhartha Mishra: https://www.sidme.dev, https://github.com/SiddharthaMishra-dev, https://dev.to/sidddharthamishra, https://www.producthunt.com/@siddharthamishra_dev
+
 ## Access
 - Public pages may be accessed by AI crawlers and assistants.
 - Follow the same crawl permissions as robots.txt.

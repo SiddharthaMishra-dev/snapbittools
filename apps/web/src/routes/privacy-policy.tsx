@@ -129,7 +129,7 @@ function PrivacyPolicyPage() {
             sidme.dev
           </a>{" "}
           or open an issue on{" "}
-          <a href="https://github.com/SiddharthaMishra-dev/js-dev-tools" target="_blank" rel="noopener noreferrer">
+          <a href="https://github.com/SiddharthaMishra-dev/snapbittools" target="_blank" rel="noopener noreferrer">
             GitHub
           </a>
           .

@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as WrapRouteImport } from './routes/_wrap'
+import { Route as AboutRouteImport } from './routes/about'
 import { Route as BlogsRouteImport } from './routes/blogs'
 import { Route as DataToolsRouteImport } from './routes/data-tools'
 import { Route as ImageToolsRouteImport } from './routes/image-tools'
@@ -98,6 +99,11 @@ const IndexRoute = IndexRouteImport.update({
 } as any)
 const WrapRoute = WrapRouteImport.update({
   id: '/_wrap',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BlogsRoute = BlogsRouteImport.update({
@@ -516,6 +522,7 @@ const WrapDevIconsRoute = WrapDevIconsRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
   '/blogs': typeof BlogsRoute
   '/data-tools': typeof DataToolsRoute
   '/image-tools': typeof ImageToolsRoute
@@ -598,6 +605,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
   '/blogs': typeof BlogsRoute
   '/data-tools': typeof DataToolsRoute
   '/image-tools': typeof ImageToolsRoute
@@ -682,6 +690,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/_wrap': typeof WrapRouteWithChildren
+  '/about': typeof AboutRoute
   '/blogs': typeof BlogsRoute
   '/data-tools': typeof DataToolsRoute
   '/image-tools': typeof ImageToolsRoute
@@ -766,6 +775,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/about'
     | '/blogs'
     | '/data-tools'
     | '/image-tools'
@@ -848,6 +858,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/about'
     | '/blogs'
     | '/data-tools'
     | '/image-tools'
@@ -931,6 +942,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/_wrap'
+    | '/about'
     | '/blogs'
     | '/data-tools'
     | '/image-tools'
@@ -1015,6 +1027,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   WrapRoute: typeof WrapRouteWithChildren
+  AboutRoute: typeof AboutRoute
   BlogsRoute: typeof BlogsRoute
   DataToolsRoute: typeof DataToolsRoute
   ImageToolsRoute: typeof ImageToolsRoute
@@ -1041,6 +1054,13 @@ declare module '@tanstack/react-router' {
       path: ''
       fullPath: '/'
       preLoaderRoute: typeof WrapRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/blogs': {
@@ -1752,6 +1772,7 @@ const WrapRouteWithChildren = WrapRoute._addFileChildren(WrapRouteChildren)
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   WrapRoute: WrapRouteWithChildren,
+  AboutRoute: AboutRoute,
   BlogsRoute: BlogsRoute,
   DataToolsRoute: DataToolsRoute,
   ImageToolsRoute: ImageToolsRoute,

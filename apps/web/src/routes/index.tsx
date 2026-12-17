@@ -87,7 +87,7 @@ function App() {
         <div className="relative max-w-4xl sm:h-screen mx-auto space-y-6 flex flex-col items-center sm:justify-center">
           {/* Open-source pill (decoration: fades in place) */}
           <a
-            href="https://github.com/SiddharthaMishra-dev/js-dev-tools"
+            href="https://github.com/SiddharthaMishra-dev/snapbittools"
             target="_blank"
             rel="noopener noreferrer"
             style={d(0)}
@@ -314,7 +314,7 @@ function App() {
                     Go to all tools
                   </ButtonLink>
                   <a
-                    href="https://github.com/SiddharthaMishra-dev/js-dev-tools"
+                    href="https://github.com/SiddharthaMishra-dev/snapbittools"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center justify-center gap-2 px-6 py-2.5 bg-linear-to-b from-theme-surface to-theme-surface-muted ring-2 ring-theme-border/80 shadow-lg hover:from-theme-surface-muted hover:to-theme-surface hover:shadow-xl text-theme-body rounded-xl text-sm font-semibold transition-all duration-300 no-underline"

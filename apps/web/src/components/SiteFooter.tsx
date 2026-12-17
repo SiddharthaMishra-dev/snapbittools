@@ -1,6 +1,8 @@
 import { TOOL_CATEGORY_ORDER, toolCategories } from "@/data/tools";
-import { IconBrandGithub, IconBrandProducthunt, IconGhost2, IconRocket, IconWorld } from "@tabler/icons-react";
+import { IconArticle, IconBrandGithub, IconBrandProducthunt, IconGhost2, IconRocket, IconWorld } from "@tabler/icons-react";
 import { Link } from "@tanstack/react-router";
+
+import { PROFILES } from "@/lib/seo";
 
 const LAUNCH_BADGES = [
   {
@@ -26,8 +28,15 @@ const LAUNCH_BADGES = [
   },
 ];
 
-const GITHUB_URL = "https://github.com/SiddharthaMishra-dev/snapbittools";
-const AUTHOR_URL = "https://www.sidme.dev/";
+const GITHUB_URL = PROFILES.githubRepo;
+const AUTHOR_URL = PROFILES.website;
+
+const SOCIAL_LINKS = [
+  { label: "SnapBit Tools on GitHub", href: GITHUB_URL, Icon: IconBrandGithub, rel: "noopener noreferrer" },
+  { label: "Siddhartha on dev.to", href: PROFILES.devTo, Icon: IconArticle, rel: "me noopener" },
+  { label: "Siddhartha on Product Hunt", href: PROFILES.productHunt, Icon: IconBrandProducthunt, rel: "me noopener" },
+  { label: "Siddhartha’s website", href: AUTHOR_URL, Icon: IconWorld, rel: "me noopener" },
+];
 
 type FooterLink = { label: string } & ({ to: string } | { href: string });
 
@@ -54,6 +63,7 @@ const COLUMNS: { heading: string; links: FooterLink[] }[] = [
   {
     heading: "Company",
     links: [
+      { label: "About", to: "/about" },
       { label: "GitHub", href: GITHUB_URL },
       { label: "Privacy Policy", to: "/privacy-policy" },
       { label: "Terms of Use", to: "/terms" },
@@ -168,24 +178,19 @@ export default function SiteFooter() {
             .
           </p>
           <div className="flex items-center gap-1">
-            <a
-              href={GITHUB_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="SnapBit Tools on GitHub"
-              className="rounded-md p-2 text-theme-muted transition-colors hover:text-theme-heading"
-            >
-              <IconBrandGithub className="w-4 h-4" stroke={1.75} />
-            </a>
-            <a
-              href={AUTHOR_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Siddhartha’s website"
-              className="rounded-md p-2 text-theme-muted transition-colors hover:text-theme-heading"
-            >
-              <IconWorld className="w-4 h-4" stroke={1.75} />
-            </a>
+            {SOCIAL_LINKS.map(({ label, href, Icon, rel }) => (
+              <a
+                key={href}
+                href={href}
+                target="_blank"
+                rel={rel}
+                aria-label={label}
+                title={label}
+                className="rounded-md p-2 text-theme-muted transition-colors hover:text-theme-heading"
+              >
+                <Icon className="w-4 h-4" stroke={1.75} />
+              </a>
+            ))}
           </div>
         </div>
 

@@ -53,7 +53,7 @@ function TermsPage() {
         <h2>Open source</h2>
         <p>
           The project is released under the MIT License. Source is available on{" "}
-          <a href="https://github.com/SiddharthaMishra-dev/js-dev-tools" target="_blank" rel="noopener noreferrer">
+          <a href="https://github.com/SiddharthaMishra-dev/snapbittools" target="_blank" rel="noopener noreferrer">
             GitHub
           </a>
           . Third-party libraries (for example image codecs, PDF libraries, and the background-removal model) remain under their own
@@ -94,7 +94,7 @@ function TermsPage() {
             sidme.dev
           </a>{" "}
           or{" "}
-          <a href="https://github.com/SiddharthaMishra-dev/js-dev-tools" target="_blank" rel="noopener noreferrer">
+          <a href="https://github.com/SiddharthaMishra-dev/snapbittools" target="_blank" rel="noopener noreferrer">
             GitHub
           </a>
           .
