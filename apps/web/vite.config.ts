@@ -8,6 +8,7 @@ import { nitro } from "nitro/vite";
 
 import tailwindcss from "@tailwindcss/vite";
 import { CANONICAL_TARGETS } from "./src/lib/seo.ts";
+import { lastmodFor } from "./sitemap-lastmod.ts";
 
 /** Paths that stay reachable but must not be advertised in sitemap.xml. */
 const SITEMAP_EXCLUDED_PATHS = [...Object.keys(CANONICAL_TARGETS), "/privacy"];
@@ -52,7 +53,8 @@ const config = defineConfig({
         })),
         // The file counter is read from Redis. A static homepage would keep the
         // count from the last build until the next deploy.
-        { path: "/", prerender: { enabled: false } },
+        // Not prerendered, so onSuccess below never sees it: set its lastmod here.
+        { path: "/", prerender: { enabled: false }, sitemap: { lastmod: lastmodFor("/") } },
         ...DEV_ONLY_PATHS.map((path) => ({
           path,
           prerender: { enabled: false },
@@ -67,6 +69,12 @@ const config = defineConfig({
         filter: (page) => {
           const path = prerenderPath(page.path);
           return path !== "/privacy" && path !== "/" && !path.startsWith("/dev/");
+        },
+        // Without a lastmod, TanStack writes the build date for every page on every deploy.
+        // Use the date of the last commit that touched the page's route file instead.
+        onSuccess: ({ page }) => {
+          const lastmod = lastmodFor(prerenderPath(page.path));
+          return lastmod ? { sitemap: { ...page.sitemap, lastmod } } : undefined;
         },
       },
       sitemap: {
